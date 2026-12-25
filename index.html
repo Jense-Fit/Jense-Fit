@@ -104,9 +104,11 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 #gate{display:none}
 .locked #gate{display:block;max-width:420px;margin:8vh auto 0}
 .locked main>.card:not(#gate),.locked #tabbar,.locked .top,.locked #trb,.locked #trdot{display:none}
+#trl,#trldot{display:none}.locked #trl,.locked #trldot{display:inline}
+.locked.nm #trl,.locked.nm #trldot{display:none}.locked.nm #trb,.locked.nm #trdot{display:inline}
 #gate .glogo{display:block;height:120px;width:auto;margin:0 auto 8px}
 #gate h1{text-align:center;margin-bottom:14px}
-#gate .chips{display:grid;grid-template-columns:1fr 1fr}
+#gate .chips:not(.hide){display:grid;grid-template-columns:1fr 1fr}
 .lnk{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 /* Umschalter hell/dunkel: gilt erst, wenn jemand ihn benutzt */
 :root[data-mode="dark"]{color-scheme:dark;--bg:#0b0f17;--card:#141a26;--tx:#eef2f8;--mut:#8b97ab;--bd:#243044;--ac:#fb923c;--acx:#111827;--ok:#4ade80;--soft:#2a1d14;--sh:0 1px 2px rgba(0,0,0,.4)}
@@ -151,9 +153,9 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 </nav>
 <main>
 <div id="gate" class="card">
-<img class="glogo" id="glogo" alt="JENSE Logo"><h1>Jense–Fit</h1>
+<img class="glogo" id="glogo" alt="JENSE Logo"><h1 id="gtitle">Jense–Fit</h1>
 <div class="chips" id="gtabs"><button type="button" class="chip on" data-gm="in">Anmelden</button><button type="button" class="chip" data-gm="up">Registrieren</button></div>
-<form id="gf"><div id="gmr"><label for="gm">E-Mail</label><input id="gm" type="email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+<form id="gf"><div id="gnr" class="hide"><div>Wie möchtest du heißen? Dein Trainer sieht dich unter diesem Benutzernamen.</div><label for="gn">Benutzername</label><input id="gn" maxlength="30" autocomplete="nickname" spellcheck="false" placeholder="3 bis 30 Zeichen"></div><div id="gmr"><label for="gm">E-Mail</label><input id="gm" type="email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
 <div id="gpr"><label for="gp" id="gpl">Passwort</label><input id="gp" type="password" name="password" autocomplete="current-password"></div>
 <div id="gp2r" class="hide"><label for="gp2">Passwort wiederholen</label><input id="gp2" type="password" autocomplete="new-password"></div>
 <div class="mut hide" id="ghint" style="margin-top:10px">Mindestens 8 Zeichen. Wie deine Daten verarbeitet werden, steht im <button type="button" class="lnk" id="gds">Datenschutz</button>.</div>
@@ -255,13 +257,13 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <label>Aufruf der App</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Die App wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA). Beim Aufruf erhält GitHub technisch notwendige Daten wie deine IP-Adresse und speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Dabei können Daten in die USA übertragen werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist die sichere und zuverlässige Bereitstellung der App. Näheres, auch zu Speicherdauer und Übermittlung in die USA, steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung von GitHub</a>.</div>
 <label>Dein Konto</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Bei der Registrierung verarbeite ich deine E-Mail-Adresse und dein Passwort. Das Passwort wird nur als Hashwert gespeichert, ich kann es nicht lesen. In deinem Konto liegen außerdem dein Profil (Name, Trainingsziel, Zugangscode), deine eigenen Pläne mit Feedback, eingefügte Pläne, abgehakte Übungen und Video-Links. Das Konto liegt bei Supabase (Serverstandort Frankfurt am Main). Supabase verarbeitet dabei auch technisch notwendige Daten wie deine IP-Adresse und den Zeitpunkt der Anmeldung. Als Betreiber der Datenbank habe ich technisch Zugriff auf diese Daten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du dein Konto löschst. Das geht jederzeit im Tab „Profil“ über „Konto löschen“.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Bei der Registrierung verarbeite ich deine E-Mail-Adresse und dein Passwort. Das Passwort wird nur als Hashwert gespeichert, ich kann es nicht lesen. In deinem Konto liegen außerdem dein Benutzername, dein Profil (Trainingsziel, Zugangscode), deine eigenen Pläne mit Feedback, eingefügte Pläne, abgehakte Übungen und Video-Links. Das Konto liegt bei Supabase (Serverstandort Frankfurt am Main). Supabase verarbeitet dabei auch technisch notwendige Daten wie deine IP-Adresse und den Zeitpunkt der Anmeldung. Deinen Benutzernamen sehe ich in meiner Trainer-Ansicht, damit ich dir Pläne zuordnen kann. Als Betreiber der Datenbank habe ich technisch Zugriff auf diese Daten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Daten bleiben gespeichert, bis du dein Konto löschst. Das geht jederzeit im Tab „Profil“ über „Konto löschen“.</div>
 <label>Speicherung auf deinem Gerät</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Im Speicher deines Browsers legt die App deine Anmeldung, eine Kopie deiner Kontodaten, die zuletzt geladenen Pläne deines Trainers und Anzeigeeinstellungen ab, damit sie auch ohne Verbindung funktioniert. Selbst ausgewählte Videos bleiben nur auf deinem Gerät und werden nicht übertragen. Die Speicherung ist nötig, damit die App wie von dir gewünscht funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG). Beim Abmelden werden deine Anmeldung und die Kopie der Kontodaten von diesem Gerät entfernt. Videos und Anzeigeeinstellungen löschst du über die Browserdaten, einzelne Videos auch in der App.</div>
 <label>Pläne mit dem Zugangscode laden</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Gibst du einen Zugangscode ein, fragt die App damit deine Pläne in einer Datenbank ab, die bei Supabase liegt (Serverstandort Frankfurt am Main). Das passiert auch, wenn du die App später wieder öffnest. Supabase verarbeitet dabei technisch notwendige Daten wie deine IP-Adresse. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei falschen Codes speichert die Datenbank einen aus der IP-Adresse berechneten, nicht im Klartext lesbaren Wert mit Uhrzeit, um das Durchprobieren von Codes zu bremsen. Einträge, die älter als eine Stunde sind, werden bei der nächsten Code-Abfrage gelöscht. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse ist der Schutz der Pläne. Näheres steht in der <a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung von Supabase</a>.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Gibst du einen Zugangscode ein, fragt die App damit deine Pläne in einer Datenbank ab, die bei Supabase liegt (Serverstandort Frankfurt am Main). Das passiert auch, wenn du die App später wieder öffnest. Pläne, die ich deinem Konto zuordne, lädt die App ohne Code. Supabase verarbeitet dabei technisch notwendige Daten wie deine IP-Adresse. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei falschen Codes speichert die Datenbank einen aus der IP-Adresse berechneten, nicht im Klartext lesbaren Wert mit Uhrzeit, um das Durchprobieren von Codes zu bremsen. Einträge, die älter als eine Stunde sind, werden bei der nächsten Code-Abfrage gelöscht. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse ist der Schutz der Pläne. Näheres steht in der <a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung von Supabase</a>.</div>
 <label>Trainingspläne, die ich für dich schreibe</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Wenn ich dich trainiere, speichere ich deinen Namen, deine Trainingspläne und von mir notiertes Feedback in der Datenbank dieser App bei Supabase (Frankfurt am Main) oder in meiner Trainer-Ansicht auf claude.ai (Anthropic). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag oder dessen Vorbereitung). Ich lösche die Daten, wenn ich sie für die Betreuung nicht mehr brauche und keine gesetzlichen Aufbewahrungspflichten bestehen. Bitte teile mir über die App keine Diagnosen oder andere Gesundheitsdaten mit.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Wenn ich dich trainiere, speichere ich deinen Namen oder Benutzernamen, deine Trainingspläne und von mir notiertes Feedback in der Datenbank dieser App bei Supabase (Frankfurt am Main) oder in meiner Trainer-Ansicht auf claude.ai (Anthropic). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag oder dessen Vorbereitung). Ich lösche die Daten, wenn ich sie für die Betreuung nicht mehr brauche und keine gesetzlichen Aufbewahrungspflichten bestehen. Pläne, die ich deinem Konto zugeordnet habe, werden mit deinem Konto gelöscht. Bitte teile mir über die App keine Diagnosen oder andere Gesundheitsdaten mit.</div>
 <label>WhatsApp und E-Mail</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Trainingspläne verschicke ich auf Wunsch per WhatsApp oder E-Mail. Die Nachricht enthält deinen Namen und den Plan und ist innerhalb des Textes nicht zusätzlich verschlüsselt. Dabei gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Möchtest du WhatsApp nicht nutzen, sag mir Bescheid.</div>
 <label>Links zu Videos</label>
@@ -299,9 +301,9 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div id="cust">
 <div class="mut">Lege dein Profil an und erstelle eigene Pläne. Beides wird in deinem Konto gespeichert, andere Kunden sehen davon nichts.</div>
 <div class="blk" id="a2hs" style="margin-top:10px"><b>App auf den Homescreen legen</b><div class="mut">iPhone: In Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen. Android: Im Menü von Chrome „Zum Startbildschirm hinzufügen“ wählen. Öffne die App danach über das Symbol und melde dich dort an.</div></div>
-<label for="prn">Name</label><input id="prn" maxlength="60" autocomplete="name" placeholder="Dein Name">
+<label for="prn">Benutzername (sieht dein Trainer)</label><input id="prn" maxlength="30" autocomplete="nickname" spellcheck="false" placeholder="3 bis 30 Zeichen">
 <label for="prg">Trainingsziel (optional)</label><input id="prg" maxlength="140" placeholder="z. B. Kraft aufbauen">
-<div><label for="prc">Zugangscode von deinem Trainer</label>
+<div><label for="prc">Zugangscode (nur falls dein Trainer dir einen gibt)</label>
 <div class="row"><div><input id="prc" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="6 Zeichen"></div><div style="flex:none"><button class="btn" id="prl" style="margin-top:0">Plan laden</button></div></div>
 <div class="mut" id="coinfo" role="status" style="margin-top:8px"></div>
 </div>
@@ -316,8 +318,8 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <label>Meine eigenen Pläne</label>
 </div>
 <div id="coach" class="hide">
-<div class="mut">Hier liegen alle gespeicherten Pläne, sortiert nach Kunde. „Meine Pläne“ sind deine eigenen.</div>
-<div id="anewrow" class="hide"><label>Neuer Kunde</label>
+<div class="mut">Registrierte Kunden erscheinen hier automatisch mit ihrem Benutzernamen. „Meine Pläne“ sind deine eigenen.</div>
+<div id="anewrow" class="hide"><label>Kunde ohne Konto anlegen</label>
 <div class="row"><div><input id="anew" placeholder="Name des Kunden"></div><div style="flex:none"><button class="btn" id="aadd" style="margin-top:0">Anlegen</button></div></div></div>
 <label>Kunde</label>
 <select id="tsel"></select>
@@ -340,7 +342,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div id="exlist"></div>
 <div class="mut" style="margin-top:8px">Lerne die Technik zuerst mit leichtem Gewicht. Bei Schmerzen abbrechen und Rat einholen.</div>
 </div>
-<p class="mut" style="text-align:center;margin:14px 0 0"><button id="impb" style="background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:0">Impressum</button> · <button id="dsb" style="background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:0">Datenschutz</button><span id="trdot"> · </span><button id="trb" style="background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:0">Abmelden</button><br> Alle Rechte vorbehalten</p>
+<p class="mut" style="text-align:center;margin:14px 0 0"><button id="impb" style="background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:0">Impressum</button> · <button id="dsb" style="background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:0">Datenschutz</button><span id="trldot"> · </span><button id="trl" class="lnk">Trainer-Login</button><span id="trdot"> · </span><button id="trb" style="background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:0">Abmelden</button><br> Alle Rechte vorbehalten</p>
 </main>
 
 <script>
@@ -695,7 +697,7 @@ function addFb(i,txt){
 function fillSels(want){
   ["tsel","tfor"].forEach(function(id){
     var sel=$(id);sel.innerHTML="";
-    [{id:"self",name:"Meine Pläne"}].concat(aths).forEach(function(a){var o=document.createElement("option");o.value=a.id;o.textContent=a.name;sel.appendChild(o)});
+    [{id:"self",name:"Meine Pläne"}].concat(aths).forEach(function(a){var o=document.createElement("option");o.value=a.id;o.textContent=a.name+(a.reg?" · registriert":"");sel.appendChild(o)});
     sel.value=want||cAid||"self";
   });
 }
@@ -718,7 +720,7 @@ function savePlanTo(n){
   var aid=cAid,who=athName();
   aRef.doc(aid).collection("plans").doc(pkey(n)).set({name:n,target:num("target",0),bj:JSON.stringify(blocks),ts:Date.now(),fb:((cPlans.filter(function(x){return x.name===n})[0]||{}).fb)||[]})
     .then(function(){
-      if(!athCode(aid)){note("Plan \u201e"+n+"\u201c gespeichert. Erstelle unter \u201eKunden\u201c einen Zugangscode, damit "+who+" ihn laden kann.");return}
+      if(!athCode(aid)&&!athReg(aid)){note("Plan \u201e"+n+"\u201c gespeichert. Erstelle unter \u201eKunden\u201c einen Zugangscode, damit "+who+" ihn laden kann.");return}
       return shareSync(aid).then(function(){note("Plan \u201e"+n+"\u201c gespeichert. "+who+" kann ihn jetzt laden.")},function(){note("Plan gespeichert, aber noch nicht f\u00fcr "+who+" freigegeben. Bitte noch einmal speichern.")});
     })
     .catch(function(){note("Speichern war nicht m\u00f6glich.")});
@@ -746,7 +748,7 @@ $("tlist").addEventListener("keydown",function(e){var q=e.target.closest("[data-
 function initTrainer(ref){
   aRef=ref;trainerOn=true;$("anewrow").classList.remove("hide");
   ref.onSnapshot(function(sn){
-    aths=[];sn.docs.forEach(function(d){var v=d.data()||{};if(v.name)aths.push({id:d.id,name:v.name,code:v.code||""})});
+    aths=[];sn.docs.forEach(function(d){var v=d.data()||{};if(v.name)aths.push({id:d.id,name:v.name,code:v.code||"",reg:!!v.user_id})});
     aths.sort(function(a,b){return a.name.localeCompare(b.name,"de")});
     var want=cAid;
     if(pend&&aths.some(function(a){return a.id===pend})){want=pend;pend=""}
@@ -817,10 +819,12 @@ function planTab(cid){return planTabs[cid]||(planTabs[cid]=sbTable("plans","key"
 /* Kunden laden direkt aus der Datenbank, eine eigene Freigabe je Code ist nicht noetig. */
 function shareSync(){return Promise.resolve()}
 function athCode(id){var a=aths.filter(function(x){return x.id===id})[0];return a?a.code:""}
+function athReg(id){return aths.some(function(x){return x.id===id&&x.reg})}
 var codeArm=0;
 function drawCode(){
   var b=$("codebox"),a=aths.filter(function(x){return x.id===cAid})[0];codeArm=0;
   b.classList.toggle("hide",!isCoach||!a);if(!a)return;
+  if(a.reg&&!a.code){b.innerHTML='<b>'+esc(a.name)+' ist registriert</b><div class="mut">Pläne, die du hier speicherst, erscheinen automatisch in diesem Konto. Ein Zugangscode ist nicht nötig.</div>';return}
   b.innerHTML=a.code?'<b>Zugangscode für '+esc(a.name)+'</b><div style="font:600 1rem ui-monospace,Menlo,monospace;margin:6px 0;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere">'+esc(a.code)+'</div><div class="mut">Schick den Code nur an '+esc(a.name)+'. Wer ihn hat, kann diese Pläne lesen.</div><div class="acts"><button class="btn sec" data-cc="copy">Code kopieren</button><button class="btn sec" data-cc="new">Neuer Code</button></div>'
     :'<b>Noch kein Zugangscode</b><div class="mut">Mit einem Code kann '+esc(a.name)+' die hier gespeicherten Pläne laden.</div><div class="acts"><button class="btn sec" data-cc="make">Zugangscode erstellen</button></div>';
 }
@@ -839,7 +843,7 @@ var wantLoad=false;
 function coDone(m){if(!wantLoad)return;wantLoad=false;$("prl").disabled=false;$("coinfo").textContent=m}
 var prof={},coPlans=[],coUnsub=null,coSeq=0;
 try{prof=JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){}
-try{if(prof.code)coPlans=JSON.parse(localStorage.getItem("trainerplaene")||"[]")||[]}catch(e){}
+try{coPlans=JSON.parse(localStorage.getItem("trainerplaene")||"[]")||[]}catch(e){}
 /* Plan-Nachricht: der Plan steckt komplett im Text, ohne Datenbank und ohne Anmeldung. */
 var APP="https://jense-fit.github.io/Jense-Fit/",msgPlans=[];
 try{msgPlans=JSON.parse(localStorage.getItem("nachrichtplaene")||"[]")||[]}catch(e){}
@@ -913,38 +917,39 @@ function msgTake(){
 }
 $("pmb").onclick=msgTake;
 $("pmt").addEventListener("input",function(){$("pminfo").textContent="";if(msgDec(this.value))msgTake()});
+function uname(){return (konto&&konto.n)||prof.name||""}
 function drawProf(){
-  [["prn","name"],["prg","goal"],["prc","code"]].forEach(function(f){if(document.activeElement!==$(f[0]))$(f[0]).value=prof[f[1]]||""});
-  if(!isCoach)$("whoami").textContent=prof.name?"Profil: "+prof.name:(ses&&ses.m)||"";
+  [["prn",uname()],["prg",prof.goal],["prc",prof.code]].forEach(function(f){if(document.activeElement!==$(f[0]))$(f[0]).value=f[1]||""});
+  if(!isCoach)$("whoami").textContent=uname()?"Profil: "+uname():(ses&&ses.m)||"";
 }
 function drawCo(m){
   if(m&&m.slice(-1)!=="\u2026")coDone(m);
-  $("colist").innerHTML=coAll().map(function(x,i){return '<div class="blk"><span class="tag">TRAINER</span><b>'+esc(x.name)+'</b> <span class="mut">· '+x.blocks.length+' Übungen</span><div class="acts"><button class="btn sec" data-col="'+i+'">Laden</button><button class="btn sec" data-cop="'+i+'">Als PDF</button>'+(i>=coPlans.length?'<button class="btn sec" data-cod="'+(i-coPlans.length)+'">L\u00f6schen</button>':'')+'</div></div>'}).join("")+(m||!coAll().length?'<div class="mut">'+esc(m||(prof.code?"Noch keine Pläne von deinem Trainer.":"Trage oben deinen Zugangscode ein oder füge eine Plan-Nachricht ein."))+'</div>':"");
+  $("colist").innerHTML=coAll().map(function(x,i){return '<div class="blk"><span class="tag">TRAINER</span><b>'+esc(x.name)+'</b> <span class="mut">· '+x.blocks.length+' Übungen</span><div class="acts"><button class="btn sec" data-col="'+i+'">Laden</button><button class="btn sec" data-cop="'+i+'">Als PDF</button>'+(i>=coPlans.length?'<button class="btn sec" data-cod="'+(i-coPlans.length)+'">L\u00f6schen</button>':'')+'</div></div>'}).join("")+(m||!coAll().length?'<div class="mut">'+esc(m||"Noch keine Pläne von deinem Trainer. Sobald er einen für dich speichert, erscheint er hier.")+'</div>':"");
 }
 function setCo(p){coPlans=p;try{localStorage.setItem("trainerplaene",JSON.stringify(p))}catch(e){}}
 $("colist").addEventListener("click",function(e){
   var l=e.target.closest("[data-col]"),p=e.target.closest("[data-cop]");
   if(l){loadPlan(coAll()[+l.getAttribute("data-col")]);go(2)}
-  if(p){var x=coAll()[+p.getAttribute("data-cop")];if(x)sharePdf(x.name,x.blocks,prof.name||"")}
+  if(p){var x=coAll()[+p.getAttribute("data-cop")];if(x)sharePdf(x.name,x.blocks,uname())}
   var dd=e.target.closest("[data-cod]");if(dd){msgPlans.splice(+dd.getAttribute("data-cod"),1);msgStore();drawCo()}
 });
 function coListen(){
   var q=++coSeq;
-  if(isCoach)return;
-  if(!prof.code){setCo([]);drawCo();return}
+  if(isCoach||!ses)return;
   if(!coPlans.length)drawCo("Pl\u00e4ne werden geladen \u2026");
-  sb("rpc/plans_by_code",{method:"POST",body:{p_code:prof.code}}).then(function(j){
+  function li(p){var a=[];(p||[]).forEach(function(v){try{a.push({name:v.name,target:v.target||0,blocks:JSON.parse(v.bj||"[]"),ts:v.ts||0})}catch(e){}});return a}
+  Promise.all([sb("rpc/my_plans",{method:"POST",body:{}}),prof.code?sb("rpc/plans_by_code",{method:"POST",body:{p_code:prof.code}}):{status:"ok"}]).then(function(z){
     if(q!==coSeq)return;
-    if(!j||j.status==="limited"){drawCo("Zu viele falsche Versuche. Bitte warte 15 Minuten und probier es dann noch einmal.");return}
-    if(j.status!=="ok"){setCo([]);drawCo("Zu diesem Code gibt es keine Pl\u00e4ne. Pr\u00fcfe den Code oder frag deinen Trainer nach einem neuen.");return}
-    var a=[];(j.plans||[]).forEach(function(v){try{a.push({name:v.name,target:v.target||0,blocks:JSON.parse(v.bj||"[]"),ts:v.ts||0})}catch(e){}});
-    setCo(a);var n=a.length,w=wantLoad;drawCo();
+    var mine=li(z[0]),j=z[1];
+    if(!j||j.status==="limited"){if(!coPlans.length)setCo(mine);drawCo("Zu viele falsche Versuche. Bitte warte 15 Minuten und probier es dann noch einmal.");return}
+    if(j.status!=="ok"){setCo(mine);drawCo("Zu diesem Code gibt es keine Pl\u00e4ne. Pr\u00fcfe den Code oder frag deinen Trainer nach einem neuen.");return}
+    var a=li(j.plans);setCo(mine.concat(a));var n=a.length,w=wantLoad;drawCo();
     if(!w)return;
     if(n===1){coDone("Plan \u201e"+a[0].name+"\u201c geladen.");loadPlan(a[0]);go(2)}
     else coDone(n?n+" Pl\u00e4ne gefunden. W\u00e4hle unten einen aus.":"Dein Trainer hat noch keinen Plan f\u00fcr dich gespeichert.");
   }).catch(function(){if(q===coSeq)drawCo("Die Pl\u00e4ne sind gerade nicht erreichbar. Pr\u00fcfe deine Verbindung."+(coPlans.length?" Zu sehen ist der zuletzt geladene Stand.":""))});
 }
-document.addEventListener("visibilitychange",function(){if(document.hidden)return;if(isCoach){if(aRef&&aRef.reload)aRef.reload()}else if(prof.code&&!wantLoad)coListen()});
+document.addEventListener("visibilitychange",function(){if(document.hidden)return;if(isCoach){if(aRef&&aRef.reload)aRef.reload()}else if(ses&&!wantLoad)coListen()});
 $("prl").onclick=function(){
   var c=$("prc").value.trim();
   if(!codeOk(c)){$("coinfo").textContent="Gib den Zugangscode mit 6 Zeichen ein.";$("prc").focus();return}
@@ -959,15 +964,20 @@ $("prl").onclick=function(){
 $("prc").addEventListener("keydown",function(e){if(e.key==="Enter")$("prl").click()});
 $("prs").onclick=function(){
   var n=$("prn").value.trim(),c=$("prc").value.trim();
-  if(!n){$("prinfo").textContent="Gib bitte deinen Namen ein.";$("prn").focus();return}
   if(c&&!codeOk(c)){$("prinfo").textContent="Der Zugangscode hat 6 Zeichen. Bitte prüfe ihn.";$("prc").focus();return}
-  c=fmtCode(c);
-  var ch=normCode(c)!==normCode(prof.code);
-  prof={name:n,goal:$("prg").value.trim(),code:c};if(ch)setCo([]);
-  var ok=true;try{accPut("profil",JSON.stringify(prof))}catch(e){ok=false}
-  $("prc").value=c;drawProf();coListen();
-  $("prinfo").textContent=ok?"Profil gespeichert.":"Speichern war nicht möglich.";
+  var b=this;b.disabled=true;$("prinfo").textContent="Wird gespeichert …";
+  (n===uname()&&konto&&konto.n?Promise.resolve("ok"):nameSet(n)).then(function(x){
+    if(x!=="ok"){$("prinfo").textContent=nameMsg(x);$("prn").focus();return}
+    c=fmtCode(c);var ch=normCode(c)!==normCode(prof.code);
+    prof={name:konto.n,goal:$("prg").value.trim(),code:c};if(ch)setCo([]);
+    var ok=true;try{accPut("profil",JSON.stringify(prof))}catch(e){ok=false}
+    $("prc").value=c;$("prn").value=konto.n;drawProf();coListen();
+    $("prinfo").textContent=ok?"Profil gespeichert.":"Speichern war nicht möglich.";
+  },function(){$("prinfo").textContent="Speichern ist gerade nicht möglich. Prüfe deine Verbindung."}).then(function(){b.disabled=false});
 };
+function nameSet(n){n=n.trim().replace(/\s+/g," ");return sb("rpc/set_username",{method:"POST",body:{p_name:n}}).then(function(x){if(x==="ok"){konto.n=n;kontoSet(konto)}return x})}
+function nameMsg(x){return x==="taken"?"Dieser Benutzername ist schon vergeben. Wähle einen anderen.":"Der Benutzername braucht 3 bis 30 Zeichen. Erlaubt sind Buchstaben, Zahlen, Leerzeichen, Punkt, Binde- und Unterstrich."}
+function nameGet(t){return sbFetch("/rest/v1/profiles?select=username",{token:t}).then(function(w){return w&&w[0]?w[0].username:""})}
 function role(c){
   isCoach=c;
   $("navk").textContent=c?"Kunden":"Profil";$("ttitle").textContent=c?"Kunden":"Mein Profil";
@@ -979,7 +989,9 @@ function role(c){
 function coachOn(){
   role(true);$("whoami").textContent=ses.m?"Angemeldet als "+ses.m:"Angemeldet";
   $("syncst").textContent="Kundenpl\u00e4ne werden online gespeichert. \u201eMeine Pl\u00e4ne\u201c liegen in deinem Konto.";
-  initTrainer(sbTable("customers","id",{},function(v){return v},function(x){return x}));
+  var t=sbTable("customers","id",{},function(v){return v},function(x){return x}),rl=t.reload;
+  function users(){return sb("rpc/sync_users",{method:"POST",body:{}}).catch(function(){})}
+  t.reload=function(){users().then(rl)};initTrainer(t);t.reload();
 }
 /* Konto: Profil, eigene Plaene, eingefuegte Plaene, Haken und Video-Links liegen als ein Datensatz in "accounts".
    Lokal bleibt eine Kopie, damit die App auch ohne Netz laeuft. konto = {u: Benutzer, v: letzter Stand vom Server, d: noch nicht hochgeladen} */
@@ -1023,33 +1035,41 @@ function accRun(){
 addEventListener("online",function(){if(ses)accSync()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&ses)accSync()});
 
-/* Login-Fenster: in = anmelden, up = registrieren, mail = Passwort vergessen, pw = neues Passwort setzen */
+/* Login-Fenster: tr = Trainer, name = Benutzername festlegen, in = anmelden, up = registrieren, mail = Passwort vergessen, pw = neues Passwort setzen */
 var gMode="in",booted=false,gTok="";
 function gate(m,t){
-  gMode=m;document.documentElement.classList.add("locked");
+  gMode=m;var tr=m==="tr",nm=m==="name";
+  document.documentElement.classList.add("locked");document.documentElement.classList.toggle("nm",nm);
+  $("gtitle").textContent=tr?"Trainer-Login":nm?"Willkommen!":"Jense–Fit";$("gtabs").classList.toggle("hide",tr||nm||m==="pw");$("gnr").classList.toggle("hide",!nm);
+  $("trl").textContent=tr?"Kunden-Login":"Trainer-Login";
   Array.prototype.forEach.call($("gtabs").children,function(b){b.classList.toggle("on",b.getAttribute("data-gm")===m)});
-  $("gmr").classList.toggle("hide",m==="pw");$("gpr").classList.toggle("hide",m==="mail");
+  $("gmr").classList.toggle("hide",m==="pw"||nm);$("gpr").classList.toggle("hide",m==="mail"||nm);
   $("gp2r").classList.toggle("hide",m!=="up"&&m!=="pw");$("ghint").classList.toggle("hide",m!=="up");
-  $("gforgot").classList.toggle("hide",m!=="in");$("gpl").textContent=m==="pw"?"Neues Passwort":"Passwort";
-  $("gp").setAttribute("autocomplete",m==="in"?"current-password":"new-password");
-  $("ggo").textContent={in:"Anmelden",up:"Konto erstellen",mail:"Link per E-Mail schicken",pw:"Passwort speichern"}[m];
+  $("gforgot").classList.toggle("hide",m!=="in"&&!tr);$("gpl").textContent=m==="pw"?"Neues Passwort":"Passwort";
+  $("gp").setAttribute("autocomplete",m==="in"||tr?"current-password":"new-password");
+  $("ggo").textContent={in:"Anmelden",tr:"Als Trainer anmelden",name:"Weiter",up:"Konto erstellen",mail:"Link per E-Mail schicken",pw:"Passwort speichern"}[m];
   $("ginfo").textContent=t||"";
 }
 $("glogo").src=$("logo").src;
 $("gtabs").onclick=function(e){var b=e.target.closest("[data-gm]");if(b)gate(b.getAttribute("data-gm"))};
 $("gforgot").onclick=function(){gate("mail","Gib deine E-Mail-Adresse ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.")};
+$("trl").onclick=function(){gate(gMode==="tr"?"in":"tr");window.scrollTo(0,0)};
 $("gds").onclick=function(){$("dsheet").className="sheet"};
 function enter(j){
   return sbFetch("/rest/v1/rpc/am_coach",{method:"POST",body:{},token:j.access_token}).then(function(c){
-    var u=uid(j.access_token);if(konto&&konto.u!==u)accWipe();
-    j.coach=c===true;sesSet(j);if(!konto)kontoSet({u:u,v:"",d:0});
+    if(gMode==="tr"&&c!==true)throw {kein:1};
+    return c===true?[true,""]:nameGet(j.access_token).then(function(n){return [false,n]});
+  }).then(function(z){
+    var c=z[0],u=uid(j.access_token);if(konto&&konto.u!==u)accWipe();
+    j.coach=c===true;sesSet(j);if(!konto)kontoSet({u:u,v:"",d:0});konto.n=z[1];kontoSet(konto);
     $("gp").value=$("gp2").value="";
-    if(booted&&konto.u===booted&&isCoach===j.coach){document.documentElement.classList.remove("locked");if(isCoach)aRef.reload();else coListen();accSync()}
+    if(booted&&konto.u===booted&&isCoach===j.coach&&(isCoach||konto.n)){document.documentElement.classList.remove("locked");if(isCoach)aRef.reload();else coListen();accSync()}
     else location.reload();
   });
 }
 function gErr(x){
   var c=x.code||"";
+  if(x.kein)return "Dieses Konto ist nicht als Trainer freigeschaltet.";
   if(c==="invalid_credentials")return "E-Mail-Adresse oder Passwort stimmt nicht.";
   if(c==="email_not_confirmed")return "Bitte bestätige zuerst deine E-Mail-Adresse. Den Link findest du in deinem Postfach.";
   if(c==="user_already_exists"||c==="email_exists")return "Zu dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich an.";
@@ -1059,19 +1079,28 @@ function gErr(x){
   if(c==="email_address_invalid"||c==="validation_failed")return "Diese E-Mail-Adresse ist nicht gültig.";
   if(c==="email_address_not_authorized"||c==="over_email_send_rate_limit"||c==="unexpected_failure")return "Die E-Mail konnte nicht verschickt werden. Bitte wende dich an deinen Trainer.";
   if(x.status===429)return "Zu viele Versuche. Bitte warte ein paar Minuten.";
-  if(x.status===400&&gMode==="in")return "E-Mail-Adresse oder Passwort stimmt nicht.";
+  if(x.status===400&&(gMode==="in"||gMode==="tr"))return "E-Mail-Adresse oder Passwort stimmt nicht.";
   return "Das ist gerade nicht möglich. Prüfe deine Verbindung und versuch es noch einmal.";
 }
 $("gf").onsubmit=function(e){
   e.preventDefault();
   var m=$("gm").value.trim(),p=$("gp").value,b=$("ggo"),md=gMode,q;
   function say(t,f){$("ginfo").textContent=t;if(f)$(f).focus()}
+  if(md==="name"){
+    b.disabled=true;say("Einen Moment …");
+    nameSet($("gn").value).then(function(x){
+      if(x!=="ok")return say(nameMsg(x),"gn");
+      prof.name=konto.n;try{accPut("profil",JSON.stringify(prof))}catch(e){}
+      document.documentElement.classList.remove("locked","nm");drawProf();go(4);
+    }).catch(function(x){$("ginfo").textContent=gErr(x)}).then(function(){b.disabled=false});
+    return;
+  }
   if(md!=="pw"&&!/^\S+@\S+\.\S+$/.test(m))return say("Gib deine E-Mail-Adresse ein.","gm");
   if(md!=="mail"&&!p)return say("Gib dein Passwort ein.","gp");
   if(md==="up"||md==="pw"){if(p.length<8)return say("Das Passwort braucht mindestens 8 Zeichen.","gp");if(p!==$("gp2").value)return say("Die beiden Passwörter sind nicht gleich.","gp2")}
   b.disabled=true;say("Einen Moment …");
   var to="redirect_to="+encodeURIComponent(APP);
-  if(md==="in")q=sbFetch("/auth/v1/token?grant_type=password",{method:"POST",body:{email:m,password:p}}).then(enter);
+  if(md==="in"||md==="tr")q=sbFetch("/auth/v1/token?grant_type=password",{method:"POST",body:{email:m,password:p}}).then(enter);
   else if(md==="up")q=sbFetch("/auth/v1/signup?"+to,{method:"POST",body:{email:m,password:p}}).then(function(j){
     if(j&&j.access_token)return enter(j);
     gate("in","Fast fertig: Wir haben dir eine E-Mail geschickt. Tippe auf den Link darin und melde dich dann hier an.");
@@ -1107,7 +1136,12 @@ $("kdel").onclick=function(){
   if(!ses){role(false);gate("in",err?"Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.":ty==="signup"?"Deine E-Mail-Adresse ist bestätigt. Melde dich jetzt an.":"");return}
   document.documentElement.classList.remove("locked");
   booted=uid(ses.a);if(!konto||konto.u!==booted)kontoSet({u:booted,v:"",d:0});
-  if(ses.c!==false)coachOn();else{role(false);coListen()}
+  function ask(){$("gn").value=prof.name||"";gate("name")}
+  if(ses.c!==false)coachOn();else{
+    role(false);coListen();
+    if(konto.n==="")ask();
+    else if(!konto.n)token().then(nameGet).then(function(n){konto.n=n;kontoSet(konto);if(n)drawProf();else ask()},function(){});
+  }
   setTimeout(accSync,0);
   sb("rpc/am_coach",{method:"POST",body:{}}).then(function(c){if(ses&&(c===true)!==isCoach){ses.c=c===true;localStorage.setItem("trainer_session",JSON.stringify(ses));location.reload()}},function(){});
 })();
