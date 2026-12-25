@@ -778,7 +778,7 @@ var prof={},coPlans=[],coUnsub=null,coSeq=0;
 try{prof=JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){}
 try{if(prof.code)coPlans=JSON.parse(localStorage.getItem("trainerplaene")||"[]")||[]}catch(e){}
 /* Plan-Nachricht: der Plan steckt komplett im Text, ohne Datenbank und ohne Anmeldung. */
-var APP="https://claude.ai/artifact/RDNhWP7UUfUJp9zba74Qd3",msgPlans=[];
+var APP="https://jense-fit.github.io/Jense-Fit/",msgPlans=[];
 try{msgPlans=JSON.parse(localStorage.getItem("nachrichtplaene")||"[]")||[]}catch(e){}
 function msgStore(){try{localStorage.setItem("nachrichtplaene",JSON.stringify(msgPlans));return true}catch(e){return false}}
 function coAll(){return coPlans.concat(msgPlans)}
@@ -818,7 +818,7 @@ function msgDec(txt){
 function msgOpen(x,who){
   if(!x.blocks.length){note("Der Plan hat noch keine \u00dcbungen.");return}
   $("mtitle").textContent="Plan \u201e"+x.name+"\u201c"+(who?" f\u00fcr "+who:"")+" verschicken";
-  $("mtext").value="Hallo"+(who?" "+who:"")+"! Hier ist dein Trainingsplan \u201e"+x.name+"\u201c.\n\n1. Kopiere diese ganze Nachricht.\n2. \u00d6ffne die App: "+APP+"#profil\n3. F\u00fcge die Nachricht im Tab \u201eProfil\u201c bei \u201ePlan-Nachricht einf\u00fcgen\u201c ein.\n\n"+msgEnc(x);
+  $("mtext").value="Hallo"+(who?" "+who:"")+"! Hier ist dein Trainingsplan \u201e"+x.name+"\u201c.\n\n1. Kopiere diese ganze Nachricht.\n2. Öffne Jense–Fit über das Symbol auf deinem Homescreen oder hier: "+APP+"#profil\n3. F\u00fcge die Nachricht im Tab \u201eProfil\u201c bei \u201ePlan-Nachricht einf\u00fcgen\u201c ein.\n\n"+msgEnc(x);
   var q=encodeURIComponent($("mtext").value);
   $("mwa").href="https://wa.me/?text="+q;
   $("mmail").href="mailto:?subject="+encodeURIComponent("Dein Trainingsplan: "+x.name)+"&body="+q.replace(/%0A/g,"%0D%0A");
