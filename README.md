@@ -1,6 +1,6 @@
 # Jense–Fit
 
-Trainingsplaner als Web-App. `index.html` läuft ohne Server und speichert alles auf dem Gerät.
+Trainingsplaner als Web-App. `index.html` läuft im Browser. Kundenpläne liegen bei Supabase, der Zugriff ist dort über Row Level Security geregelt.
 
 Website einschalten: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
