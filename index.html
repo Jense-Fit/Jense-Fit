@@ -113,7 +113,10 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 /* Umschalter hell/dunkel: gilt erst, wenn jemand ihn benutzt */
 :root[data-mode="dark"]{color-scheme:dark;--bg:#0b0f17;--card:#141a26;--tx:#eef2f8;--mut:#8b97ab;--bd:#243044;--ac:#fb923c;--acx:#111827;--ok:#4ade80;--soft:#2a1d14;--sh:0 1px 2px rgba(0,0,0,.4)}
 :root[data-mode="light"]{color-scheme:light;--bg:#f3f4f6;--card:#fff;--tx:#111827;--mut:#4b5563;--bd:#d9dce2;--ac:#c2410c;--acx:#fff;--ok:#15803d;--soft:#ffedd5;--sh:0 1px 2px rgba(17,24,39,.05),0 6px 18px rgba(17,24,39,.06)}
-[data-mode="light"] .card{--bg:#f3f4f6;--card:#fff;--tx:#111827;--mut:#4b5563;--bd:#d9dce2;--ac:#c2410c;--acx:#fff;--ok:#15803d;--soft:#ffedd5;--sh:0 1px 2px rgba(17,24,39,.05),0 6px 18px rgba(17,24,39,.06);background:rgba(255,255,255,.9);border-color:var(--bd);box-shadow:var(--sh)}
+[data-mode="light"] .card{--bg:rgba(255,255,255,.12);--card:rgba(255,255,255,.1);--tx:#fff;--mut:rgba(255,255,255,.88);--bd:rgba(255,255,255,.3);--ac:#fdba74;--acx:#111827;--ok:#4ade80;--soft:rgba(0,0,0,.28);--sh:none;color:var(--tx);background:rgba(215,219,226,.33);border-color:var(--bd);box-shadow:none}
+[data-mode="light"] .card :is(input,select,textarea,.chip:not(.on),.btn.sec){background:rgba(240,242,245,.92);color:#111827;border-color:transparent}
+[data-mode="light"] .card ::placeholder{color:#5b6472}
+[data-mode="light"] .card :is(.btn:not(.sec),.chip.on){background:#fb923c;border-color:#fb923c}
 #modeb{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
 .top>div:nth-of-type(1){min-width:0}#whoami{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:400px){.top{gap:9px}.top h1{font-size:1.08rem}}
