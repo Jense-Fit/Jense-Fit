@@ -22,6 +22,7 @@
 :root[data-theme="dark"]{--bg:#0b0f17;--card:#141a26;--tx:#eef2f8;--mut:#8b97ab;--bd:#243044;--ac:#fb923c;--acx:#111827;--ok:#4ade80;--soft:#2a1d14;--sh:0 1px 2px rgba(0,0,0,.4)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
+details>*,details>* *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:640px;margin:0 auto;padding:12px 14px 96px}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
@@ -386,7 +387,7 @@ function drawChips(){
 var LB=["Kreuzheben","Rudern","Schulterdrücken","Bankdrücken","Backsquats","Frontsquats","Rumänisches Kreuzheben","Schrägbankdrücken","Hip Thrusts","Ausfallschritte","Good Mornings","Bizepscurls","Trizepsdrücken","Power Clean","Snatch","Clean & Jerk","Thruster"];
 var KH=["Kreuzheben","Rudern","Schulterdrücken","Bankdrücken","Backsquats","Schrägbankdrücken","Arnold Press","Seitheben","Frontheben","Fliegende","Bizepscurls","Hammer Curls","Trizepsdrücken","Goblet Squat","Ausfallschritte","Bulgarian Split Squats","Rumänisches Kreuzheben","Thruster","Farmer Walk"];
 var BW=["Burpees","Squats","Box Jumps","Push Ups","Pull Ups","Chin Ups","Dips","Sit Ups","Crunches","Leg Raises","Hanging Knee Raises","Plank","Lunges","Jump Squats","Mountain Climbers","Jumping Jacks","High Knees","Glute Bridge","Pike Push Ups","Handstand Push Ups","Inverted Rows","Bear Crawl","Wall Sit"];
-var KB=["Swing","Goblet Squat","Turkish Get-up","Clean","Snatch","Clean & Press","Clean & Jerk","Shoulderpress","Rudern","Thruster","Windmill","Manmaker"];
+var KB=["Swing","Goblet Squat","Turkish Get-up","Clean","Snatch","Clean & Press","Clean & Jerk","Shoulderpress","Rudern","Thruster","Windmill","Manmaker","Pullover","Halo","Around the World"];
 function togEx(){$("ex").className=$("exsel").value==="__c"?"":"hide"}
 function drawEx(){
   var s=$("exsel"),o=eq==="Kettlebell"?KB:eq==="Körpergewicht"?BW:eq==="Kurzhantel"?KH:LB;
@@ -1240,7 +1241,10 @@ var EXS=[
 {n:"Rudern",c:["Hüfte nach hinten schieben, Rücken gerade, Blick zum Boden.","Bell zur Hüfte ziehen, Ellbogen nah am Körper, Schulterblatt zusammenführen.","Kontrolliert wieder strecken, ohne den Rücken zu runden."]},
 {n:"Thruster",c:["Bell(s) in der Rack-Position, tiefe Kniebeuge mit aufrechtem Oberkörper.","Explosiv aufstehen und die Bell in einer Bewegung über den Kopf drücken.","Oben fixieren, dann kontrolliert zurück in die Rack-Position und die nächste Hocke."]},
 {n:"Windmill",c:["Bell mit gestrecktem Arm über dem Kopf, Blick bleibt an der Bell.","Hüfte zur Seite der Bell schieben, Oberkörper kippt, Beine bleiben gestreckt.","Freie Hand gleitet am Bein nach unten, danach über die Hüfte wieder aufrichten."]},
-{n:"Manmaker",c:["Mit je einer Bell in der Hand in die Liegestütz-Position, Liegestütz machen.","Rudern links und rechts, dann die Füße zu den Händen springen.","Aufstehen, Bells bis über den Kopf bringen und kontrolliert zurück."]}
+{n:"Manmaker",c:["Mit je einer Bell in der Hand in die Liegestütz-Position, Liegestütz machen.","Rudern links und rechts, dann die Füße zu den Händen springen.","Aufstehen, Bells bis über den Kopf bringen und kontrolliert zurück."]},
+{n:"Pullover",c:["Auf dem Rücken, Knie angestellt, Bell mit beiden Händen an den Hörnern über der Brust halten.","Mit leicht gebeugten Armen die Bell langsam hinter den Kopf führen, so weit es ohne Schmerz geht. Der untere Rücken bleibt am Boden.","Bauch anspannen und die Bell kontrolliert zurück über die Brust ziehen."]},
+{n:"Halo",c:["Aufrecht stehen, Bell mit beiden Händen an den Hörnern vor der Brust halten, Boden der Bell zeigt nach oben.","Die Bell eng und langsam um den Kopf kreisen, die Ellbogen bleiben nah am Kopf.","Rumpf und Gesäß anspannen, nicht ins Hohlkreuz fallen. Nach jeder Runde die Richtung wechseln."]},
+{n:"Around the World",c:["Hüftbreit stehen, Bell mit einer Hand vor der Hüfte halten, Schultern tief.","Die Bell um die Hüfte kreisen lassen und vor und hinter dem Körper von Hand zu Hand übergeben.","Rumpf fest, die Hüfte bleibt ruhig. Nach der Hälfte die Richtung wechseln."]}
 ];
 var vdb=null,vTarget="",vUrl={};
 function vOpen(){return new Promise(function(res){try{var r=indexedDB.open("trainingsplaner",1);r.onupgradeneeded=function(){r.result.createObjectStore("videos")};r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)}}catch(e){res(null)}})}
