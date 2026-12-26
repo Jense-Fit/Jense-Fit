@@ -272,9 +272,9 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <label>7. Zugangscode</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Gibst du einen Zugangscode ein, fragt die App damit deine Pläne in der Datenbank ab, auch wenn du sie später wieder öffnest. Bei falschen Codes speichert die Datenbank einen aus der IP-Adresse berechneten, nicht im Klartext lesbaren Wert mit Uhrzeit, um das Durchprobieren von Codes zu bremsen. Einträge, die älter als eine Stunde sind, werden bei der nächsten Code-Abfrage gelöscht. Rechtsgrundlage ist dafür Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse ist der Schutz der Pläne.</div>
 <label>8. Datenbank bei Supabase</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Konten und Pläne liegen in einer Datenbank von Supabase. Supabase verarbeitet die Daten in meinem Auftrag. Anbieter ist die Supabase Pte. Ltd. (Singapur), unterstützt von der Supabase, Inc. (USA). Die Datenbank steht in Frankfurt am Main. Protokolldaten und Zugriffe für den Support können nach Angaben von Supabase auch außerhalb der EU verarbeitet werden, insbesondere in Singapur und den USA. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission. Näheres steht in der <a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung</a> und den <a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq" target="_blank" rel="noopener" style="color:inherit">Hinweisen zu Speicherort und Übermittlung</a> von Supabase. Eine Kopie der Klauseln findest du im <a href="https://supabase.com/legal/customer-resources/data-processing-addendum" target="_blank" rel="noopener" style="color:inherit">Vertrag zur Auftragsverarbeitung</a>, auf Wunsch schicke ich sie dir.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Konten und Pläne liegen in einer Datenbank von Supabase. Dort liegen auch die Übungsvideos, die ich bereitstelle. Öffnest du ein Video, wird es von Supabase abgerufen. Supabase verarbeitet die Daten in meinem Auftrag. Anbieter ist die Supabase Pte. Ltd. (Singapur), unterstützt von der Supabase, Inc. (USA). Die Datenbank steht in Frankfurt am Main. Protokolldaten und Zugriffe für den Support können nach Angaben von Supabase auch außerhalb der EU verarbeitet werden, insbesondere in Singapur und den USA. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission. Näheres steht in der <a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung</a> und den <a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq" target="_blank" rel="noopener" style="color:inherit">Hinweisen zu Speicherort und Übermittlung</a> von Supabase. Eine Kopie der Klauseln findest du im <a href="https://supabase.com/legal/customer-resources/data-processing-addendum" target="_blank" rel="noopener" style="color:inherit">Vertrag zur Auftragsverarbeitung</a>, auf Wunsch schicke ich sie dir.</div>
 <label>9. Speicherung auf deinem Gerät</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Im Speicher deines Browsers legt die App deine Anmeldung, eine Kopie deiner Kontodaten, die zuletzt geladenen Pläne deines Trainers und Anzeigeeinstellungen ab, damit sie auch ohne Verbindung funktioniert. Selbst ausgewählte Videos bleiben nur auf deinem Gerät und werden nicht übertragen. Die Speicherung ist nötig, damit die App wie von dir gewünscht funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG).</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Im Speicher deines Browsers legt die App deine Anmeldung, eine Kopie deiner Kontodaten, die zuletzt geladenen Pläne deines Trainers und Anzeigeeinstellungen ab, damit sie auch ohne Verbindung funktioniert. Videos, die du in einer früheren Version der App selbst ausgewählt hast, bleiben nur auf deinem Gerät und werden nicht übertragen. Die Speicherung ist nötig, damit die App wie von dir gewünscht funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG).</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Beim Abmelden werden deine Anmeldung und die Kopie der Kontodaten von diesem Gerät entfernt. Videos und Anzeigeeinstellungen löschst du über die Browserdaten, einzelne Videos auch in der App.</div>
 <label>10. WhatsApp und E-Mail</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Trainingspläne verschicke ich auf Wunsch per WhatsApp oder E-Mail. Die Nachricht enthält deinen Namen und den Plan. Schreibst du mir, verarbeite ich deine Angaben, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Mein E-Mail-Postfach liegt bei GMX. Bei WhatsApp gelten die Datenschutzbestimmungen von WhatsApp, dabei können Daten in die USA übertragen werden. Möchtest du WhatsApp nicht nutzen, sag mir Bescheid.</div>
@@ -355,8 +355,8 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 </div>
 <div class="card" id="vcard">
 <h2><span class="hi"><svg class="ic"><use href="#i-play"/></svg></span>Ausführung</h2>
-<div class="mut">Kettlebell-Übungen mit den wichtigsten Technikhinweisen. Zu jeder Übung kannst du ein eigenes Video hochladen (bleibt nur auf diesem Gerät) oder einen Video-Link speichern.</div>
-<div class="mut" id="vinfo" style="margin:8px 0"></div>
+<div class="mut">Kettlebell-Übungen mit den wichtigsten Technikhinweisen. <span id="vhint"></span></div>
+<div class="mut" id="vinfo" role="status" style="margin:8px 0"></div>
 <input type="file" id="vfile" accept="video/*" class="hide">
 <div id="exlist"></div>
 <div class="mut" style="margin-top:8px">Lerne die Technik zuerst mit leichtem Gewicht. Bei Schmerzen abbrechen und Rat einholen.</div>
@@ -1252,35 +1252,76 @@ function vLinks(){try{return JSON.parse(localStorage.getItem("vlinks")||"{}")||{
 function vSaveLinks(l){try{accPut("vlinks",JSON.stringify(l))}catch(e){}}
 function drawEx2(){
   var L=vLinks();
+  $("vhint").textContent=isCoach?"Deine Videos sehen alle angemeldeten Kunden. Möglich sind bis zu 50 MB je Video, am besten als MP4.":"Zu den Übungen findest du hier die Videos deines Trainers. Eigene Video-Links kannst du zusätzlich speichern.";
   $("exlist").innerHTML=EXS.map(function(x){
     var n=esc(x.n),lk=L[x.n];
     return '<details class="blk" data-ex="'+n+'"><summary><b>'+n+'</b></summary>'+
       '<ul class="cues">'+x.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul>'+
       '<div class="vbox" data-vbox="'+n+'"></div>'+
-      '<div class="acts"><button class="btn sec" data-vup="'+n+'">Video hochladen</button><button class="btn sec" data-vdel="'+n+'">Video entfernen</button></div>'+
+      ''+(isCoach?'<div class="acts"><button class="btn sec" data-vup="'+n+'">Video hochladen</button></div>':'')+
       '<label>Video-Link</label><div class="row"><div><input data-vurl="'+n+'" placeholder="https://\u2026" value="'+esc(lk||"")+'"></div><div style="flex:none"><button class="btn sec" data-vsave="'+n+'">Speichern</button></div></div>'+
       (lk?'<div style="margin-top:8px"><a href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer" style="color:var(--ac)">Link-Video ansehen</a></div>':'')+
       '</details>';
   }).join("");
   Array.prototype.forEach.call($("exlist").querySelectorAll("details"),function(d){d.addEventListener("toggle",function(){if(d.open)loadVid(d.getAttribute("data-ex"))})});
 }
+/* Videos des Trainers liegen im Speicher "videos" (hochladen darf laut Datenbank nur der Trainer).
+   Frueher auf dem Geraet abgelegte Videos bleiben dort sichtbar, bis man sie entfernt. */
+var VM=50*1024*1024,vRem=null,vBusy=false;
+function vKey(n){return pkey(n)}
+function vApi(path,o){return token().then(function(t){o=o||{};o.token=t;return sbFetch("/storage/v1/object/"+path,o)})}
+function vList(){return vApi("list/videos",{method:"POST",body:{prefix:"",limit:200}}).then(function(w){vRem={};(w||[]).forEach(function(x){vRem[x.name]=1});return vRem})}
+function vPlay(box,src,del,txt){
+  box.innerHTML="";
+  var v=document.createElement("video");v.controls=true;v.setAttribute("playsinline","");v.preload="metadata";v.src=src;
+  v.onerror=function(){$("vinfo").textContent="Dieses Video kann auf deinem Gerät nicht abgespielt werden."+(isCoach?" Lade es am besten als MP4 hoch.":" Sag deinem Trainer Bescheid.")};
+  box.appendChild(v);
+  if(txt)box.insertAdjacentHTML("beforeend",'<div class="mut">'+txt+'</div>');
+  if(del)box.insertAdjacentHTML("beforeend",'<div class="acts">'+del+'</div>');
+}
 function loadVid(n){
-  var box=$("exlist").querySelector('[data-vbox="'+n+'"]');if(!box)return;
+  var box=$("exlist").querySelector('[data-vbox="'+n+'"]');if(!box||!ses)return;
   if(vUrl[n]){try{URL.revokeObjectURL(vUrl[n])}catch(e){}delete vUrl[n]}
-  vGet(n).then(function(b){
-    box.innerHTML="";
-    if(b&&b!==true){
-      var v=document.createElement("video");v.controls=true;v.setAttribute("playsinline","");v.preload="metadata";
-      vUrl[n]=URL.createObjectURL(b);v.src=vUrl[n];
-      v.onerror=function(){$("vinfo").textContent="Das Video kann hier nicht abgespielt werden. Speichere stattdessen einen Link."};
-      box.appendChild(v);
-    }else box.innerHTML='<div class="mut">Noch kein eigenes Video hochgeladen.</div>';
+  box.innerHTML='<div class="mut">Video wird geladen …</div>';
+  var bad=false,en=esc(n);
+  (vRem?Promise.resolve(vRem):vList()).then(function(m){
+    if(!m[vKey(n)])return "";
+    return vApi("sign/videos/"+vKey(n),{method:"POST",body:{expiresIn:7200}}).then(function(j){return SB+"/storage/v1"+j.signedURL});
+  }).catch(function(){bad=true;vRem=null;return ""}).then(function(u){
+    if(u){vPlay(box,u,isCoach?'<button class="btn sec" data-vdel="'+en+'">Video löschen</button>':"");return}
+    return vGet(n).then(function(b){
+      if(b&&b!==true){
+        vUrl[n]=URL.createObjectURL(b);
+        vPlay(box,vUrl[n],(isCoach?'<button class="btn sec" data-vshare="'+en+'">Für Kunden bereitstellen</button>':'')+'<button class="btn sec" data-vloc="'+en+'">Vom Gerät entfernen</button>',"Dieses Video liegt nur auf diesem Gerät.");
+      }else box.innerHTML='<div class="mut">'+(bad?"Das Video ist gerade nicht erreichbar. Prüfe deine Verbindung.":isCoach?"Noch kein Video hochgeladen.":"Dein Trainer hat zu dieser Übung noch kein Video hochgeladen.")+'</div>';
+    });
   });
+}
+function vUpload(n,f){
+  if(!isCoach||vBusy)return;
+  if(f.type&&f.type.indexOf("video/")!==0){$("vinfo").textContent="Bitte wähle eine Videodatei aus.";return}
+  if(f.size>VM){$("vinfo").textContent="Das Video ist mit "+Math.ceil(f.size/1048576)+" MB zu groß. Erlaubt sind 50 MB. Kürze es oder nimm es in geringerer Auflösung auf.";return}
+  vBusy=true;$("vinfo").textContent="Video wird hochgeladen … 0 %";
+  token().then(function(t){return new Promise(function(ok,no){
+    var x=new XMLHttpRequest();x.open("POST",SB+"/storage/v1/object/videos/"+vKey(n));
+    x.setRequestHeader("apikey",SBK);x.setRequestHeader("Authorization","Bearer "+t);x.setRequestHeader("x-upsert","true");x.setRequestHeader("Content-Type",f.type||"video/mp4");
+    x.upload.onprogress=function(e){if(e.lengthComputable)$("vinfo").textContent="Video wird hochgeladen … "+Math.round(e.loaded/e.total*100)+" %"};
+    x.onload=function(){x.status<300?ok():no(new Error(x.responseText))};x.onerror=function(){no(new Error("netz"))};x.send(f);
+  })}).then(function(){
+    return vDel(n).then(function(){if(vRem)vRem[vKey(n)]=1;$("vinfo").textContent="Video zu „"+n+"“ hochgeladen. Deine Kunden können es jetzt ansehen.";loadVid(n)});
+  }).catch(function(e){$("vinfo").textContent=/size|large/i.test(e.message)?"Das Video ist zu groß. Erlaubt sind 50 MB.":"Das Hochladen hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal."}).then(function(){vBusy=false});
 }
 $("exlist").addEventListener("click",function(e){
   var up=e.target.closest("[data-vup]"),del=e.target.closest("[data-vdel]"),sv=e.target.closest("[data-vsave]");
-  if(up){vTarget=up.getAttribute("data-vup");$("vfile").click()}
-  if(del){var n=del.getAttribute("data-vdel");vDel(n).then(function(){loadVid(n);$("vinfo").textContent="Video entfernt."})}
+  if(up&&isCoach){if(vBusy){$("vinfo").textContent="Warte bitte, bis das laufende Video hochgeladen ist.";return}vTarget=up.getAttribute("data-vup");$("vfile").click()}
+  var sh=e.target.closest("[data-vshare]"),lo=e.target.closest("[data-vloc]");
+  if(sh){var sn=sh.getAttribute("data-vshare");vGet(sn).then(function(b){if(b&&b!==true)vUpload(sn,b)})}
+  if(lo){var ln=lo.getAttribute("data-vloc");vDel(ln).then(function(){loadVid(ln);$("vinfo").textContent="Video von diesem Gerät entfernt."})}
+  if(del){
+    if(!del.getAttribute("data-arm")){del.setAttribute("data-arm","1");del.textContent="Für alle löschen? Nochmal tippen";setTimeout(function(){del.removeAttribute("data-arm");del.textContent="Video löschen"},4000);return}
+    var n=del.getAttribute("data-vdel");del.disabled=true;
+    vApi("videos/"+vKey(n),{method:"DELETE"}).then(function(){if(vRem)delete vRem[vKey(n)];$("vinfo").textContent="Video gelöscht.";loadVid(n)},function(){del.disabled=false;$("vinfo").textContent="Löschen war nicht möglich. Prüfe deine Verbindung."});
+  }
   if(sv){
     var k=sv.getAttribute("data-vsave"),inp=$("exlist").querySelector('[data-vurl="'+k+'"]'),u=(inp.value||"").trim(),L=vLinks();
     if(u&&!/^https?:\/\//i.test(u)){$("vinfo").textContent="Der Link muss mit https:// beginnen.";return}
@@ -1295,13 +1336,10 @@ $("exlist").addEventListener("click",function(e){
 $("vfile").onchange=function(){
   var f=this.files&&this.files[0],t=vTarget;this.value="";
   if(!f||!t)return;
-  $("vinfo").textContent="Video wird gespeichert \u2026";
-  vPut(t,f).then(function(r){
-    if(r){$("vinfo").textContent="Video gespeichert (nur auf diesem Ger\u00e4t).";loadVid(t)}
-    else $("vinfo").textContent="Speichern war nicht m\u00f6glich. Das Video ist vielleicht zu gro\u00df oder der Speicher ist gesperrt."
-  });
+  vUpload(t,f);
 };
 vOpen().then(function(d){vdb=d});
+document.addEventListener("visibilitychange",function(){if(document.hidden)vRem=null});
 drawEx2();
 var page=4,trainerOn=false;
 function go(i){
