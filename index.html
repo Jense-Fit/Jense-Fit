@@ -433,7 +433,7 @@ $("add").onclick=function(){
 };
 $("target").oninput=render;
 $("pname").oninput=drawWk;
-$("clr").onclick=function(){blocks=[];render()};
+$("clr").onclick=function(){blocks=[];wkWho="";render()};
 $("txt").onclick=function(){
   var s=($("pname").value||"Trainingsplan")+" ("+$("stime").textContent+" Min., "+$("svol").textContent+" kg)\n\n";
   s+=blocks.slice().sort(function(a,b){return DAYS.indexOf(dayOf(a))-DAYS.indexOf(dayOf(b))}).map(function(b){return dayOf(b).slice(0,2)+" – "+b.name+" ["+b.eq+"] "+desc(b)}).join("\n");
@@ -547,10 +547,10 @@ function drawWk(){
   var h='<div class="wkn"><button class="btn sec" data-wn="-1" aria-label="Vorherige Woche"><svg class="ic" style="transform:rotate(90deg)"><use href="#i-chev"/></svg></button><div class="t">KW '+isoWeek(mon)+'<span class="s">'+f(days[0],{day:"numeric",month:"short"})+' – '+f(days[6],{day:"numeric",month:"short",year:"numeric"})+'</span></div><button class="btn sec" data-wn="1" aria-label="Nächste Woche"><svg class="ic" style="transform:rotate(-90deg)"><use href="#i-chev"/></svg></button></div>';
   h+='<div class="strip">'+days.map(function(d,i){return '<div class="dc'+(ymd(d)===tdy?' today':'')+(i===wkSel?' sel':'')+'" data-ds="'+i+'"><small>'+DAYS[i].slice(0,2).toUpperCase()+'</small><span class="n">'+d.getDate()+'</span><i class="'+(has(i)?'on':'')+'"></i></div>'}).join("")+'</div>';
   var sd=days[wkSel],dn=DAYS[wkSel],any=false;
-  h+='<div style="font-weight:600;margin-bottom:8px">'+f(sd,{weekday:"long",day:"numeric",month:"long"})+(plans.length?'<span class="mut" style="font-weight:400"> · '+esc(plans[0].name)+'</span>':'')+'</div>';
+  h+='<div style="font-weight:600;margin-bottom:8px">'+f(sd,{weekday:"long",day:"numeric",month:"long"})+(plans.length?'<span class="mut" style="font-weight:400"> · '+esc(plans[0].name)+(wkWho?' von '+esc(wkWho):'')+'</span>':'')+'</div>';
   plans.forEach(function(pl){
     var bs=(pl.blocks||[]).filter(function(b){return dayOf(b)===dn});if(!bs.length)return;
-    any=true;var done=0,key=ymd(sd)+"|"+pl.name+"|";
+    any=true;var done=0,key=ymd(sd)+"|"+pl.name+"|"+(wkWho?wkWho+"|":"");
     var rows=bs.map(function(x,i){var ok=!!wkDone[key+i];if(ok)done++;
       return '<div class="ex'+(ok?' ok':'')+'"><button class="l" data-dk="'+esc(key+i)+'" aria-label="Erledigt">'+(ok?CHECK:String.fromCharCode(65+i))+'</button><div><div class="nm">'+esc(x.name)+'</div><div class="pr">'+(x.fm==="God"?godLines(x):x.fm==="Standard"?setLines(x):esc(x.eq)+' · '+esc(desc(x)))+'</div></div></div>'}).join("");
     h+='<div class="wc"><header><b>'+esc(pl.name)+'</b><span class="mut">'+done+' / '+bs.length+'</span></header>'+rows+'</div>';
@@ -566,7 +566,9 @@ $("wk").addEventListener("click",function(e){
   drawWk();
 });
 function planList(sn){var a=[];sn.docs.forEach(function(d){var v=d.data()||{};try{a.push({name:v.name,target:v.target||0,blocks:JSON.parse(v.bj||"[]"),ts:v.ts||0,key:d.id,fb:v.fb||[]})}catch(e){}});a.sort(function(x,y){return y.ts-x.ts});return a}
-function loadPlan(x){if(!x)return;$("pname").value=x.name;$("target").value=x.target;blocks=JSON.parse(JSON.stringify(x.blocks));render();window.scrollTo(0,0)}
+/* who: Name des Kunden, wenn der Trainer dessen eigenen Plan ansieht */
+var wkWho="";
+function loadPlan(x,who){if(!x)return;wkWho=who||"";$("pname").value=x.name;$("target").value=x.target;blocks=JSON.parse(JSON.stringify(x.blocks));render();window.scrollTo(0,0)}
 function planText(n,bl,who){
   return n+(who?" – "+who:"")+"\n\n"+bl.slice().sort(function(a,b){return DAYS.indexOf(dayOf(a))-DAYS.indexOf(dayOf(b))}).map(function(b){return dayOf(b).slice(0,2)+" – "+b.name+" ["+b.eq+"] "+desc(b)}).join("\n");
 }
@@ -716,14 +718,18 @@ function ownLoad(){
   sb("rpc/customer_own_plans",{method:"POST",body:{p_customer:id}}).then(function(w){
     if(q!==ownSeq)return;
     ownP=[];(w||[]).forEach(function(x){try{var y=msgDec(msgEnc(x));if(y)ownP.push(y)}catch(e){}});
-    $("ownlist").innerHTML=ownP.length?ownP.map(function(x,i){return '<div class="blk"><span class="tag">KUNDE</span><b>'+esc(x.name)+'</b> <span class="mut">· '+x.blocks.length+' Übungen</span><div class="acts"><button class="btn sec" data-ov="'+i+'">Ansehen</button><button class="btn sec" data-ol="'+i+'">Als Vorlage laden</button><button class="btn sec" data-op="'+i+'">Als PDF</button></div><pre class="hide" style="margin:10px 0 0"></pre></div>'}).join(""):'<div class="mut">Dieser Kunde hat noch keine eigenen Pläne gespeichert.</div>';
+    $("ownlist").innerHTML=ownP.length?ownP.map(function(x,i){return '<div class="blk"><span class="tag">KUNDE</span><b>'+esc(x.name)+'</b> <span class="mut">· '+x.blocks.length+' Übungen</span><div class="acts"><button class="btn sec" data-ol="'+i+'">Laden</button><button class="btn sec" data-ov="'+i+'">Als Text</button><button class="btn sec" data-op="'+i+'">Als PDF</button></div><pre class="hide" style="margin:10px 0 0"></pre></div>'}).join(""):'<div class="mut">Dieser Kunde hat noch keine eigenen Pläne gespeichert.</div>';
   },function(){if(q===ownSeq){ownP=[];$("ownlist").innerHTML='<div class="mut">Die eigenen Pläne sind gerade nicht erreichbar. Prüfe deine Verbindung.</div>'}});
 }
 $("ownlist").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   var x=ownP[+(b.getAttribute("data-ov")||b.getAttribute("data-ol")||b.getAttribute("data-op"))];if(!x)return;
-  if(b.hasAttribute("data-ov")){var p=b.closest(".blk").querySelector("pre"),h=p.classList.toggle("hide");p.textContent=h?"":planText(x.name,x.blocks,athName());b.textContent=h?"Ansehen":"Schließen"}
-  else if(b.hasAttribute("data-ol")){loadPlan(x);go(1)}
+  if(b.hasAttribute("data-ov")){var p=b.closest(".blk").querySelector("pre"),h=p.classList.toggle("hide");p.textContent=h?"":planText(x.name,x.blocks,athName());b.textContent=h?"Als Text":"Schließen"}
+  else if(b.hasAttribute("data-ol")){
+    /* Woche oeffnen, bei einem Ruhetag gleich den ersten Trainingstag zeigen */
+    var ds=x.blocks.map(function(k){return DAYS.indexOf(dayOf(k))}),td=(new Date().getDay()+6)%7;
+    wkOff=0;wkSel=ds.indexOf(td)>-1?td:Math.min.apply(null,ds);loadPlan(x,athName());go(2);
+  }
   else sharePdf(x.name,x.blocks,athName());
 });
 function pick(){
