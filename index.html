@@ -196,8 +196,9 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 
 <div id="f-rnd" class="hide">
 <div class="row"><div><label>Runden</label><input id="rn" type="number" min="1" value="3" inputmode="numeric"></div>
-<div><label>Dauer pro Runde (Min.)</label><input id="rmin" type="number" min="0" step="0.5" value="3" inputmode="decimal"></div></div>
-<label>Pause zwischen den Runden (Sek.)</label><input id="rrest" type="number" min="0" value="60" inputmode="numeric">
+<div><label for="rreps">Wdh. pro Runde</label><input id="rreps" type="number" min="0" value="10" inputmode="numeric"></div></div>
+<div class="row" style="align-items:flex-end"><div><label>Dauer pro Runde (Min.)</label><input id="rmin" type="number" min="0" step="0.5" value="3" inputmode="decimal"></div>
+<div><label>Pause zwischen Runden (Sek.)</label><input id="rrest" type="number" min="0" value="60" inputmode="numeric"></div></div>
 </div>
 
 <button class="btn" id="add">Zum Plan hinzufügen</button>
@@ -391,8 +392,8 @@ function drawChips(){
     $("rl").textContent=fm==="EMOM"?"Wdh. pro Minute":"Wdh. pro Runde";
   });
 }
-var LB=["Kreuzheben","Rudern","Schulterdrücken","Bankdrücken","Backsquats","Frontsquats","Rumänisches Kreuzheben","Schrägbankdrücken","Hip Thrusts","Ausfallschritte","Good Mornings","Bizepscurls","Trizepsdrücken","Power Clean","Snatch","Clean & Jerk","Thruster"];
-var KH=["Kreuzheben","Rudern","Schulterdrücken","Bankdrücken","Backsquats","Schrägbankdrücken","Arnold Press","Seitheben","Frontheben","Fliegende","Bizepscurls","Hammer Curls","Trizepsdrücken","Goblet Squat","Ausfallschritte","Bulgarian Split Squats","Rumänisches Kreuzheben","Thruster","Farmer Walk"];
+var LB=["Kreuzheben","Rudern","Schulterdrücken","Bankdrücken","Backsquats","Frontsquats","Rumänisches Kreuzheben","Schrägbankdrücken","Hip Thrusts","Bizepscurls","Trizepsdrücken","Power Clean","Snatch","Clean & Jerk","Thruster"];
+var KH=["Kreuzheben","Rudern","Schulterdrücken","Bankdrücken","Backsquats","Schrägbankdrücken","Arnold Press","Seitheben","Frontheben","Bizepscurls","Hammer Curls","Trizepsdrücken","Goblet Squat","Ausfallschritte","Bulgarian Split Squats","Rumänisches Kreuzheben","Thruster","Farmer Walk"];
 var BW=["Burpees","Squats","Box Jumps","Push Ups","Pull Ups","Chin Ups","Dips","Sit Ups","Crunches","Leg Raises","Hanging Knee Raises","Plank","Lunges","Jump Squats","Mountain Climbers","Jumping Jacks","High Knees","Glute Bridge","Pike Push Ups","Handstand Push Ups","Inverted Rows","Bear Crawl","Wall Sit"];
 var KB=["Swing","Goblet Squat","Turkish Get-up","Clean","Snatch","Clean & Press","Clean & Jerk","Shoulderpress","Rudern","Thruster","Windmill","Manmaker","Pullover","Halo","Around the World"];
 function togEx(){$("ex").className=$("exsel").value==="__c"?"":"hide"}
@@ -416,7 +417,7 @@ function calc(b){
 function desc(b){
   if(b.fm==="God")return b.i+": "+b.e.map(function(x){return x[0]+" "+x[1]}).join(", ");
   if(b.fm==="Standard")return sl(b).map(function(x){return x.r+" × "+x.k+" kg"}).join(" · ")+", "+b.rest+" Sek. Pause";
-  if(b.fm==="Runden")return b.rounds+(b.rounds===1?" Runde":" Runden")+(b.rmin?", je "+b.rmin+" Min.":"")+(b.rest?", "+b.rest+" Sek. Pause":"");
+  if(b.fm==="Runden")return b.rounds+(b.rounds===1?" Runde":" Runden")+(b.reps?" × "+b.reps+" Wdh.":"")+(b.rmin?", je "+b.rmin+" Min.":"")+(b.rest?", "+b.rest+" Sek. Pause":"");
   if(b.fm==="EMOM")return "EMOM "+b.min+" Min.: "+b.reps+" Wdh. @ "+b.kg+" kg jede Minute";
   return "AMRAP "+b.min+" Min.: "+b.reps+" Wdh. @ "+b.kg+" kg pro Runde";
 }
@@ -450,7 +451,7 @@ $("add").onclick=function(){
   if(!name){$("ex").focus();return}
   var b={name:name,eq:eq,fm:fm};
   if(fm==="Standard"){b.sets=Math.max(1,num("sets",1));b.reps=Math.max(1,num("reps",1));b.kg=num("kg",0);b.rest=num("rest",0)}
-  else if(fm==="Runden"){b.rounds=Math.max(1,num("rn",1));b.rmin=num("rmin",0);b.rest=num("rrest",0)}
+  else if(fm==="Runden"){b.rounds=Math.max(1,num("rn",1));b.rmin=num("rmin",0);b.rest=num("rrest",0);b.reps=Math.max(0,num("rreps",0))}
   else{b.min=Math.max(1,num("min",1));b.reps=Math.max(1,num("treps",1));b.kg=num("tkg",0)}
   (sel.length?sel:["Montag"]).forEach(function(d){var c=JSON.parse(JSON.stringify(b));c.d=d;blocks.push(c)});$("ex").value="";render();
 };
@@ -947,7 +948,7 @@ function msgEnc(x){
   var bl=x.blocks.map(function(b){
     var a=[MF.indexOf(b.fm),b.name,EQ.indexOf(b.eq),DAYS.indexOf(dayOf(b))];
     if(b.fm==="Standard"){var l=[];sl(b).forEach(function(t){l.push(t.r,t.k)});a.push(b.rest||0,l)}
-    else if(b.fm==="Runden")a.push(b.rounds,b.rmin||0,b.rest||0);
+    else if(b.fm==="Runden")a.push(b.rounds,b.rmin||0,b.rest||0,b.reps||0);
     else if(b.fm==="God")a.push(b.i,b.e);
     else a.push(b.min,b.reps,b.kg||0);
     return a;
@@ -966,7 +967,7 @@ function msgDec(txt){
     p[2].slice(0,200).forEach(function(a){
       var b={name:s(a[1]),eq:EQ[a[2]]||"K\u00f6rpergewicht",fm:MF[a[0]],d:DAYS[a[3]]||"Montag"};if(!b.fm)return;
       if(b.fm==="Standard"){b.sl=[];for(var i=0;i+1<a[5].length&&i<100;i+=2)b.sl.push({r:n(a[5][i]),k:n(a[5][i+1])});if(!b.sl.length)return;b.sets=b.sl.length;b.reps=b.sl[0].r;b.kg=b.sl[0].k;b.rest=n(a[4])}
-      else if(b.fm==="Runden"){b.rounds=n(a[4])||1;b.rmin=n(a[5]);b.rest=n(a[6])}
+      else if(b.fm==="Runden"){b.rounds=n(a[4])||1;b.rmin=n(a[5]);b.rest=n(a[6]);b.reps=n(a[7])}
       else if(b.fm==="God"){b.i=s(a[4]);if((parseInt(b.i)||1)>100)return;b.e=a[5].slice(0,50).map(function(e){return [s(e[0]),s(e[1])]})}
       else{b.min=n(a[4])||1;b.reps=n(a[5])||1;b.kg=n(a[6])}
       out.push(b);
