@@ -117,6 +117,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 #trn.hide{display:none}
 .trh{position:sticky;top:0;z-index:1;background:var(--tb,#0b0b0c);padding:14px 0 10px;text-align:center;border-bottom:1px solid var(--bd);margin-bottom:12px}
 #trc{font-size:3.4rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#trc.hot{color:var(--ac)}
 #trc.cd{color:var(--ac);font-size:5rem}
 .trf{position:sticky;bottom:0;background:var(--tb,#0b0b0c);padding:10px 0 12px;border-top:1px solid var(--bd)}
 .trf .btn{margin-top:0}.trf .btn+.btn{margin-top:8px;width:100%;padding:11px}
@@ -434,8 +435,8 @@ function sl(b){if(!b.sl){b.sl=[];for(var i=0;i<b.sets;i++)b.sl.push({r:b.reps,k:
 function setsHtml(b,i){
   return sl(b).map(function(x,j){var d=' data-i="'+i+'" data-j="'+j+'"';return '<div class="srow"><span class="mut">Satz '+(j+1)+'</span><input type="number" min="0" inputmode="numeric" value="'+x.r+'"'+d+' data-f="r"><span class="mut">Wdh.</span><input type="number" min="0" step="0.5" inputmode="decimal" value="'+x.k+'"'+d+' data-f="k"><span class="mut">kg</span><button class="btn sec" data-a="rs"'+d+'><svg class="ic"><use href="#i-x"/></svg></button></div>'}).join("")+'<div class="mut" style="margin-top:6px">Pause: '+b.rest+' Sek.</div><button class="btn sec" data-a="as" data-i="'+i+'" style="margin-top:6px">+ Satz</button>';
 }
-/* AMRAP-Uebungen eines Tages mit gleichem Zeitfenster sind ein gemeinsames AMRAP: Zeit nur einmal zaehlen (seen = {}) */
-function calcT(b,seen){if(b.fm==="AMRAP"){var k=dayOf(b)+"|"+b.min;if(seen[k])return 0;seen[k]=1}return calc(b).t}
+/* AMRAP- bzw. EMOM-Uebungen eines Tages mit gleichem Zeitfenster laufen gemeinsam: Zeit nur einmal zaehlen (seen = {}) */
+function calcT(b,seen){if(b.fm==="AMRAP"||b.fm==="EMOM"){var k=b.fm+dayOf(b)+"|"+b.min;if(seen[k])return 0;seen[k]=1}return calc(b).t}
 function calc(b){
   if(b.fm==="God"){var gt=0,gv=0;godBlocks(b).forEach(function(x){var c=calc(x);gt+=c.t;gv+=c.v});return {t:gt,v:gv}}
   if(b.fm==="Standard"){var s=sl(b),v=0;s.forEach(function(x){v+=x.r*x.k});return {t:s.length*(b.rest+40)/60,v:v}}
@@ -660,20 +661,22 @@ function rdsOf(x){return x.fm==="Runden"?Math.min(100,Math.max(1,+x.rounds||1)):
 /* AMRAP im Training: Alle AMRAP-Uebungen eines Plans mit gleichem Zeitfenster (q Minuten) laufen gemeinsam, mit einem Timer und
    einem Rundenzaehler unter der Uebungsliste. trn.am = {k,a,q,s,e}: Start (nach Countdown) und Ende; Runden stehen in wkDone[k+"~"] */
 function amQ(x){return Math.max(1,+x.min||1)}
-function amQs(b){var o=[];b.forEach(function(x){if(x.fm==="AMRAP"&&o.indexOf(amQ(x))<0)o.push(amQ(x))});return o}
-function amIdx(b,q){var o=[];b.forEach(function(x,i){if(x.fm==="AMRAP"&&amQ(x)===q)o.push(i)});return o}
-function amK(pk,q){return pk+"A"+q}
+/* f: Format, "AMRAP" (Standard) oder "EMOM"; EMOM ohne Rundenzaehler, dafuer mit Ton in den letzten 10 Sekunden jeder Minute */
+function amQs(b,f){var o=[];b.forEach(function(x){if(x.fm===(f||"AMRAP")&&o.indexOf(amQ(x))<0)o.push(amQ(x))});return o}
+function amIdx(b,q,f){var o=[];b.forEach(function(x,i){if(x.fm===(f||"AMRAP")&&amQ(x)===q)o.push(i)});return o}
+function amK(pk,q,f){return pk+(f==="EMOM"?"E":"A")+q}
+var emS=0,emM=0;
 function rdN(k){return Math.max(0,+wkDone[k+"~"]||0)}
 function rdT(n){return n+(n===1?" Runde":" Runden")+" geschafft"}
 function rdPut(k,n){if(n>0)wkDone[k+"~"]=Math.min(999,n);else delete wkDone[k+"~"];doneSave()}
-function amGo(a,q,s){
-  var pl=trn.p[a],k=amK(pl.k,q);
-  trn.am={k:k,a:a,q:q,s:s,e:s+q*6e4};if(trn.z)delete trn.z[k];trLast=99;trSave();
-  amIdx(pl.b,q).forEach(function(i){delete wkDone[pl.k+i]});rdPut(k,0);trTone(440,60);trTick();
+function amGo(a,q,s,f){
+  var pl=trn.p[a],k=amK(pl.k,q,f);emS=emM=0;
+  trn.am={k:k,a:a,q:q,f:f||"AMRAP",s:s,e:s+q*6e4};if(trn.z)delete trn.z[k];trLast=99;trSave();
+  amIdx(pl.b,q,f).forEach(function(i){delete wkDone[pl.k+i]});rdPut(k,0);trTone(440,60);trTick();
 }
 function amEnd(full){
   var m=trn.am;if(!m)return;trn.am=null;trn.z=trn.z||{};trn.z[m.k]=full?1:2;trSave();
-  if(full){beep();var pl=trn.p[m.a];amIdx(pl.b,m.q).forEach(function(i){wkDone[pl.k+i]=1});doneSave()}else trDraw();
+  if(full){beep();var pl=trn.p[m.a];amIdx(pl.b,m.q,m.f).forEach(function(i){wkDone[pl.k+i]=1});doneSave()}else trDraw();
 }
 function amHtml(a,q,pl,many){
   var k=amK(pl.k,q),m=trn.am,me=m&&m.k===k,z=(trn.z||{})[k],n=rdN(k),wait=me&&(trn.e||Date.now())<m.s,dis=function(v){return v?" disabled":""},d=a+","+q;
@@ -682,6 +685,21 @@ function amHtml(a,q,pl,many){
     (me||z||n?'<button class="btn amp" data-am="p,'+d+'"'+dis(wait)+'>Runde geschafft</button>':'')+
     (trn.e?'':me?'<button class="btn sec" style="width:100%;padding:11px" data-am="x,'+d+'">AMRAP stoppen</button>':
     '<button class="btn'+(z||n?' sec" style="width:100%;padding:11px':'')+'" data-am="s,'+d+'"'+dis(!!m||trn.s>Date.now())+'>AMRAP '+(z||n?'neu ':'')+'starten ('+q+' Min.)</button>')+'</div>';
+}
+function emHtml(a,q,pl,many){
+  var k=amK(pl.k,q,"EMOM"),m=trn.am,me=m&&m.k===k,z=(trn.z||{})[k],d=a+","+q+",EMOM";
+  return '<div class="am">'+(z===1?'<div class="amz"><b role="status">EMOM geschafft</b></div>':'')+
+    (many?'<div class="mut">EMOM '+q+' Min.: '+amIdx(pl.b,q,"EMOM").map(function(i){return esc(pl.b[i].name)}).join(", ")+'</div>':'')+
+    (trn.e?'':me?'<button class="btn sec" style="width:100%;padding:11px" data-am="x,'+d+'">EMOM stoppen</button>':
+    '<button class="btn amp" data-am="s,'+d+'"'+(m?" disabled":"")+'>EMOM '+(z?'neu ':'')+'starten ('+q+' Min.)</button>')+'</div>';
+}
+/* EMOM: jede der letzten 10 Sekunden einer Minute ein kurzer Ton, zu Beginn der naechsten Minute ein langer */
+function emTick(d){
+  var mi=Math.floor(d/6e4)+1,sec=Math.ceil((6e4-d%6e4)/1000);
+  if(emM&&mi>emM)trTone(990,500);
+  emM=mi;
+  if(sec<=10){if(sec!==emS){emS=sec;trTone(sec<=3?760:620,130)}}else emS=0;
+  return sec<=10;
 }
 var trPh="",trn=null,trInt=0,trLast=0,trWL=null;
 function trSave(){try{if(trn)localStorage.setItem("training",JSON.stringify(trn));else localStorage.removeItem("training")}catch(e){}}
@@ -696,13 +714,14 @@ function trTick(){
   c.classList.toggle("cd",cd);
   var ph=(m?m.k:"")+cd+(trn.s>now);if(ph!==trPh){trPh=ph;trDraw()}
   if(cd){
-    var n=Math.min(10,Math.ceil(-d/1000));c.textContent=n;$("trl2").textContent=m?"Gleich startet das AMRAP":"Gleich geht es los";
+    var n=Math.min(10,Math.ceil(-d/1000));c.textContent=n;$("trl2").textContent=m?"Gleich startet das "+(m.f||"AMRAP"):"Gleich geht es los";
     if(n!==trLast){trLast=n;if(n<=3)trTone(660,150)}
     return;
   }
   if(trLast>0){trLast=0;if(!trn.e&&d<1500){trTone(990,500);try{if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}}
+  var em=m&&m.f==="EMOM";if(em&&!trn.e)c.classList.toggle("hot",emTick(d));else c.classList.remove("hot");
   c.textContent=m?trFmt(Math.ceil((m.e-Math.max(now,m.s))/1000)*1000):trFmt(d);
-  $("trl2").textContent=trn.e?"Training beendet"+(m?" · Trainingszeit "+trFmt(now-trn.s):""):m?"AMRAP "+m.q+" Min. · Trainingszeit "+trFmt(now-trn.s):"Trainingszeit";
+  $("trl2").textContent=trn.e?"Training beendet"+(m?" · Trainingszeit "+trFmt(now-trn.s):""):em?"EMOM · Minute "+Math.min(m.q,Math.floor(d/6e4)+1)+" von "+m.q+" · Trainingszeit "+trFmt(now-trn.s):m?"AMRAP "+m.q+" Min. · Trainingszeit "+trFmt(now-trn.s):"Trainingszeit";
 }
 function trDraw(){
   var all=0,ok=0,CH='<svg class="ic" style="width:18px;height:18px;vertical-align:0"><use href="#i-check"/></svg>';
@@ -710,7 +729,7 @@ function trDraw(){
     var k=pl.k+i,n=rdsOf(x),on=!!wkDone[k],h="";all++;if(on)ok++;
     for(var j=0;j<n;j++){var q=on||!!wkDone[k+"#"+j];h+='<button class="rd'+(q?' on':'')+'" data-r="'+a+','+i+','+j+'" aria-pressed="'+q+'">'+(q?CH:'')+'Runde '+(j+1)+'</button>'}
     return '<div class="ex'+(on?' ok':'')+'"><button class="l" data-e="'+a+','+i+'" aria-pressed="'+on+'" aria-label="'+esc(x.name)+' erledigt">'+(on?CH:String.fromCharCode(65+i%26))+'</button><div><div class="nm">'+esc(x.name)+'</div><div class="pr">'+(x.fm==="God"?godLines(x):x.fm==="Standard"?setLines(x):esc(x.eq)+' · '+esc(desc(x)))+'</div>'+(h?'<div class="rds">'+h+'</div>':'')+'</div></div>';
-  }).join("")+amQs(pl.b).map(function(q,_,o){return amHtml(a,q,pl,o.length>1)}).join("")+'</div>'}).join("");
+  }).join("")+amQs(pl.b).map(function(q,_,o){return amHtml(a,q,pl,o.length>1)}).join("")+amQs(pl.b,"EMOM").map(function(q,_,o){return emHtml(a,q,pl,o.length>1)}).join("")+'</div>'}).join("");
   $("trt").textContent=trn.t;$("trs2").textContent=ok+" von "+all+(all===1?" Übung":" Übungen")+" erledigt";
   $("tre").textContent=trn.e?"Schließen":"Training beenden";$("trw").classList.toggle("hide",!trn.e||trn.e<trn.s);
 }
@@ -745,7 +764,7 @@ $("trb2").addEventListener("click",function(e){
   if(m&&trn){
     var u=m.getAttribute("data-am").split(","),kk=amK(trn.p[+u[1]].k,+u[2]);
     if(u[0]==="p")rdPut(kk,rdN(kk)+1);else if(u[0]==="m")rdPut(kk,rdN(kk)-1);
-    else if(u[0]==="x")amEnd(false);else if(!trn.am&&!trn.e)amGo(+u[1],+u[2],Date.now()+10000);
+    else if(u[0]==="x")amEnd(false);else if(!trn.am&&!trn.e)amGo(+u[1],+u[2],Date.now()+10000,u[3]);
     return;
   }
   var q=e.target.closest("[data-r]"),x=e.target.closest("[data-e]");if(!trn||(!q&&!x))return;
