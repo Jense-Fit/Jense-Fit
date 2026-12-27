@@ -111,6 +111,22 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 #gate h1{text-align:center;margin-bottom:14px}
 #gate .chips:not(.hide){display:grid;grid-template-columns:1fr 1fr}
 .lnk{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+/* Trainingsfenster */
+#trn{position:fixed;inset:0;z-index:28;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px)) 14px calc(env(safe-area-inset-bottom,0px));background:#0b0b0c;color:var(--tx);--bg:#17181b;--card:#1f2024;--tx:#fff;--mut:rgba(255,255,255,.72);--bd:rgba(255,255,255,.18);--soft:rgba(251,146,60,.18);--ac:#fb923c;--acx:#111827;--ok:#4ade80;--sh:none}
+#trn>div{max-width:612px;margin:0 auto}
+#trn.hide{display:none}
+.trh{position:sticky;top:0;z-index:1;background:var(--tb,#0b0b0c);padding:14px 0 10px;text-align:center;border-bottom:1px solid var(--bd);margin-bottom:12px}
+#trc{font-size:3.4rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#trc.cd{color:var(--ac);font-size:5rem}
+.trf{position:sticky;bottom:0;background:var(--tb,#0b0b0c);padding:10px 0 12px;border-top:1px solid var(--bd)}
+.trf .btn{margin-top:0}.trf .btn+.btn{margin-top:8px;width:100%;padding:11px}
+.rds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rd{min-width:88px;min-height:44px;padding:8px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rd.on{background:var(--ok);border-color:var(--ok);color:#0b2414}
+#trn .ex .l{width:36px;height:36px}
+#trn .ex>div{flex:1;min-width:0}
+.locked #trn{display:none}
+[data-mode="light"] #trn{--tb:#f3f4f6;--bg:#e9ebef;--card:#fff;--tx:#111827;--mut:#4b5563;--bd:#d1d5db;--ac:#c2410c;--acx:#fff;--ok:#4ade80;background:#f3f4f6}
 /* Umschalter hell/dunkel: gilt erst, wenn jemand ihn benutzt */
 :root[data-mode="dark"]{color-scheme:dark;--bg:#0b0f17;--card:#141a26;--tx:#eef2f8;--mut:#8b97ab;--bd:#243044;--ac:#fb923c;--acx:#111827;--ok:#4ade80;--soft:#2a1d14;--sh:0 1px 2px rgba(0,0,0,.4)}
 :root[data-mode="light"]{color-scheme:light;--bg:#f3f4f6;--card:#fff;--tx:#111827;--mut:#4b5563;--bd:#d9dce2;--ac:#c2410c;--acx:#fff;--ok:#15803d;--soft:#ffedd5;--sh:0 1px 2px rgba(17,24,39,.05),0 6px 18px rgba(17,24,39,.06)}
@@ -232,6 +248,11 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div id="wk"></div>
 </div>
 
+<div id="trn" class="hide" role="dialog" aria-modal="true" aria-labelledby="trt"><div>
+<div class="trh"><b id="trt"></b><div class="mut" id="trs2"></div><div id="trc" role="timer">00:00</div><div class="mut" id="trl2" role="status"></div></div>
+<div id="trb2"></div>
+<div class="trf"><button class="btn" id="tre">Training beenden</button><button class="btn sec hide" id="trw">Weiter trainieren</button></div>
+</div></div>
 <div id="wsheet" class="sheet hide"><div class="sheetc" role="dialog" aria-labelledby="wq">
 <b id="wq"></b>
 <div class="mut" id="wt" style="margin:6px 0 4px"></div>
@@ -283,7 +304,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <label>8. Datenbank bei Supabase</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Konten und Pläne liegen in einer Datenbank von Supabase. Dort liegen auch die Übungsvideos, die ich bereitstelle. Öffnest du ein Video, wird es von Supabase abgerufen. Supabase verarbeitet die Daten in meinem Auftrag. Anbieter ist die Supabase Pte. Ltd. (Singapur), unterstützt von der Supabase, Inc. (USA). Die Datenbank steht in Frankfurt am Main. Protokolldaten und Zugriffe für den Support können nach Angaben von Supabase auch außerhalb der EU verarbeitet werden, insbesondere in Singapur und den USA. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission. Näheres steht in der <a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung</a> und den <a href="https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq" target="_blank" rel="noopener" style="color:inherit">Hinweisen zu Speicherort und Übermittlung</a> von Supabase. Eine Kopie der Klauseln findest du im <a href="https://supabase.com/legal/customer-resources/data-processing-addendum" target="_blank" rel="noopener" style="color:inherit">Vertrag zur Auftragsverarbeitung</a>, auf Wunsch schicke ich sie dir.</div>
 <label>9. Speicherung auf deinem Gerät</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Im Speicher deines Browsers legt die App deine Anmeldung, eine Kopie deiner Kontodaten, die zuletzt geladenen Pläne deines Trainers und Anzeigeeinstellungen ab, damit sie auch ohne Verbindung funktioniert. Videos, die du in einer früheren Version der App selbst ausgewählt hast, bleiben nur auf deinem Gerät und werden nicht übertragen. Die Speicherung ist nötig, damit die App wie von dir gewünscht funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG).</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Im Speicher deines Browsers legt die App deine Anmeldung, eine Kopie deiner Kontodaten, die zuletzt geladenen Pläne deines Trainers, ein laufendes Training mit Startzeit und Anzeigeeinstellungen ab, damit sie auch ohne Verbindung funktioniert. Videos, die du in einer früheren Version der App selbst ausgewählt hast, bleiben nur auf deinem Gerät und werden nicht übertragen. Die Speicherung ist nötig, damit die App wie von dir gewünscht funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG).</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Beim Abmelden werden deine Anmeldung und die Kopie der Kontodaten von diesem Gerät entfernt. Videos und Anzeigeeinstellungen löschst du über die Browserdaten, einzelne Videos auch in der App.</div>
 <label>10. WhatsApp und E-Mail</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Trainingspläne verschicke ich auf Wunsch per WhatsApp oder E-Mail. Die Nachricht enthält deinen Namen und den Plan. Schreibst du mir, verarbeite ich deine Angaben, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Mein E-Mail-Postfach liegt bei GMX. Bei WhatsApp gelten die Datenschutzbestimmungen von WhatsApp, dabei können Daten in die USA übertragen werden. Möchtest du WhatsApp nicht nutzen, sag mir Bescheid.</div>
@@ -594,13 +615,91 @@ function drawWk(){
     h+='<div class="wc"><header><b>'+esc(pl.name)+'</b><span class="mut">'+done+' / '+bs.length+'</span></header>'+rows+'</div>';
   });
   if(!any)h+='<div class="mut" style="padding:8px 0">'+(plans.length?'Ruhetag – kein Training geplant.':(blocks.length||wkSaved().length)?'Für diese Woche ist kein Plan gespeichert.':'Noch kein Plan geladen. Lade unter „'+(isCoach?"Kunden":"Profil")+'“ einen Plan oder erstelle einen unter „Training“.')+'</div>';
+  if(any)h+='<button class="btn" data-go="1" style="margin-top:4px"><svg class="ic"><use href="#i-play"/></svg>'+(trn?"Zum laufenden Training":"Training starten")+'</button>';
   $("wk").innerHTML=h;
+  if(trn)trDraw();
+}
+/* Haken einer Uebung (k) und ihrer Runden (k#0, k#1 ...) gemeinsam setzen */
+function doneSave(){try{accPut("done",JSON.stringify(wkDone))}catch(x){}drawWk()}
+function doneEx(k,on){Object.keys(wkDone).forEach(function(z){if(z===k||z.indexOf(k+"#")===0)delete wkDone[z]});if(on)wkDone[k]=1;doneSave()}
+function doneRd(k,i,n){
+  if(wkDone[k]){delete wkDone[k];for(var j=0;j<n;j++)wkDone[k+"#"+j]=1}
+  if(wkDone[k+"#"+i])delete wkDone[k+"#"+i];else wkDone[k+"#"+i]=1;
+  for(var a=0;a<n&&wkDone[k+"#"+a];a++);
+  if(a===n)doneEx(k,true);else doneSave();
+}
+function rdsOf(x){return x.fm==="Runden"?Math.min(100,Math.max(1,+x.rounds||1)):x.fm==="God"?Math.min(100,parseInt(x.i)||1):0}
+/* Laufendes Training: s = Start der Uhr (nach 10 Sekunden Countdown), e = Ende. Liegt auch im Speicher,
+   damit die Uhr nach Bildschirmsperre oder Neuladen richtig weiterlaeuft. */
+var trn=null,trInt=0,trLast=0,trWL=null;
+function trSave(){try{if(trn)localStorage.setItem("training",JSON.stringify(trn));else localStorage.removeItem("training")}catch(e){}}
+function trTone(f,ms){try{var C=window.AudioContext||window.webkitAudioContext;if(!AC)AC=new C();if(AC.state==="suspended")AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+ms/1000)}catch(e){}}
+function trLock(){if(trn&&!trn.e&&navigator.wakeLock&&!document.hidden)navigator.wakeLock.request("screen").then(function(w){if(trn&&!trn.e)trWL=w;else w.release()}).catch(function(){})}
+function trFree(){if(trWL){try{trWL.release()}catch(e){}trWL=null}}
+function trFmt(ms){var t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600);function z(n){return ("0"+n).slice(-2)}return (h?h+":":"")+z(Math.floor(t/60)%60)+":"+z(t%60)}
+function trTick(){
+  if(!trn)return;
+  var now=trn.e||Date.now(),d=now-trn.s,c=$("trc"),cd=d<0&&!trn.e;
+  c.classList.toggle("cd",cd);
+  if(cd){
+    var n=Math.min(10,Math.ceil(-d/1000));c.textContent=n;$("trl2").textContent="Gleich geht es los";
+    if(n!==trLast){trLast=n;if(n<=3)trTone(660,150)}
+    return;
+  }
+  if(trLast>0){trLast=0;if(!trn.e&&d<1500){trTone(990,500);try{if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}}
+  c.textContent=trFmt(d);
+  $("trl2").textContent=trn.e?"Training beendet":"Trainingszeit";
+}
+function trDraw(){
+  var all=0,ok=0,CH='<svg class="ic" style="width:18px;height:18px;vertical-align:0"><use href="#i-check"/></svg>';
+  $("trb2").innerHTML=trn.p.map(function(pl,a){return '<div class="wc"><header><b>'+esc(pl.name)+'</b></header>'+pl.b.map(function(x,i){
+    var k=pl.k+i,n=rdsOf(x),on=!!wkDone[k],h="";all++;if(on)ok++;
+    for(var j=0;j<n;j++){var q=on||!!wkDone[k+"#"+j];h+='<button class="rd'+(q?' on':'')+'" data-r="'+a+','+i+','+j+'" aria-pressed="'+q+'">'+(q?CH:'')+'Runde '+(j+1)+'</button>'}
+    return '<div class="ex'+(on?' ok':'')+'"><button class="l" data-e="'+a+','+i+'" aria-pressed="'+on+'" aria-label="'+esc(x.name)+' erledigt">'+(on?CH:String.fromCharCode(65+i%26))+'</button><div><div class="nm">'+esc(x.name)+'</div><div class="pr">'+(x.fm==="God"?godLines(x):x.fm==="Standard"?setLines(x):esc(x.eq)+' · '+esc(desc(x)))+'</div>'+(h?'<div class="rds">'+h+'</div>':'')+'</div></div>';
+  }).join("")+'</div>'}).join("");
+  $("trt").textContent=trn.t;$("trs2").textContent=ok+" von "+all+(all===1?" Übung":" Übungen")+" erledigt";
+  $("tre").textContent=trn.e?"Schließen":"Training beenden";$("trw").classList.toggle("hide",!trn.e||trn.e<trn.s);
+}
+function trOpen(){
+  $("trn").className="";document.body.style.overflow="hidden";trLast=trn.s>Date.now()?99:0;
+  clearInterval(trInt);trInt=setInterval(trTick,200);trDraw();trTick();trLock();
+}
+function trStart(){
+  if(!trn){
+    var d=new Date(monday(wkOff));d.setDate(d.getDate()+wkSel);var dn=DAYS[wkSel],p=[];
+    curPlan(ymd(monday(wkOff))).forEach(function(pl){
+      var b=(pl.blocks||[]).filter(function(x){return dayOf(x)===dn});
+      if(b.length)p.push({name:pl.name,k:ymd(d)+"|"+pl.name+"|"+(wkWho?wkWho+"|":""),b:JSON.parse(JSON.stringify(b))});
+    });
+    if(!p.length)return;
+    trn={s:Date.now()+10000,e:0,t:d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}),p:p};trSave();
+    trTone(440,60);$("trn").scrollTop=0;
+  }
+  trOpen();drawWk();
+}
+function trClose(){clearInterval(trInt);trFree();trn=null;trSave();$("trn").className="hide";document.body.style.overflow="";drawWk()}
+$("tre").onclick=function(){
+  if(!trn)return;
+  if(trn.e){trClose();return}
+  trn.e=Date.now();trSave();clearInterval(trInt);trFree();trTick();trDraw();
+};
+$("trw").onclick=function(){if(!trn||!trn.e)return;trn.s+=Date.now()-trn.e;trn.e=0;trSave();trOpen()};
+$("trb2").addEventListener("click",function(e){
+  var q=e.target.closest("[data-r]"),x=e.target.closest("[data-e]");if(!trn||(!q&&!x))return;
+  var v=(q||x).getAttribute(q?"data-r":"data-e").split(","),pl=trn.p[+v[0]],k=pl.k+v[1];
+  if(q)doneRd(k,+v[2],rdsOf(pl.b[+v[1]]));else doneEx(k,!wkDone[k]);
+});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&trn&&!trn.e){trLock();trTick()}});
+/* Nach dem Neuladen ein laufendes Training wieder oeffnen (hoechstens 6 Stunden alt) */
+function trBack(){
+  try{var x=JSON.parse(localStorage.getItem("training")||"null");if(x&&Array.isArray(x.p)&&Date.now()-x.s<216e5){trn=x;trOpen()}else localStorage.removeItem("training")}catch(e){trn=null}
 }
 $("wk").addEventListener("click",function(e){
-  var t=e.target.closest("[data-wn],[data-ds],[data-dk]");if(!t)return;
+  var t=e.target.closest("[data-wn],[data-ds],[data-dk],[data-go]");if(!t)return;
+  if(t.hasAttribute("data-go")){trStart();return}
   if(t.hasAttribute("data-wn"))wkOff+=+t.getAttribute("data-wn");
   else if(t.hasAttribute("data-ds"))wkSel=+t.getAttribute("data-ds");
-  else{var k=t.getAttribute("data-dk");if(wkDone[k])delete wkDone[k];else wkDone[k]=1;try{accPut("done",JSON.stringify(wkDone))}catch(x){}}
+  else{var k=t.getAttribute("data-dk");doneEx(k,!wkDone[k]);return}
   drawWk();
 });
 function planList(sn){var a=[];sn.docs.forEach(function(d){var v=d.data()||{};try{a.push({name:v.name,target:v.target||0,blocks:JSON.parse(v.bj||"[]"),ts:v.ts||0,key:d.id,fb:v.fb||[],wk:wkOf(v)})}catch(e){}});a.sort(function(x,y){return y.ts-x.ts});return a}
@@ -1093,7 +1192,7 @@ try{konto=JSON.parse(localStorage.getItem("konto")||"null")}catch(e){}
 function kontoSet(k){konto=k;try{if(k)localStorage.setItem("konto",JSON.stringify(k));else localStorage.removeItem("konto")}catch(e){}}
 function accPut(k,v){localStorage.setItem(k,v);accN++;if(konto){konto.d=1;kontoSet(konto)}clearTimeout(accT);accT=setTimeout(accSync,700)}
 function accLocal(){var d={};AK.forEach(function(k){try{var v=JSON.parse(localStorage.getItem(k)||"null");if(v)d[k]=v}catch(e){}});return d}
-function accWipe(){AK.concat(["trainerplaene","foldDays"]).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});kontoSet(null)}
+function accWipe(){AK.concat(["trainerplaene","foldDays","training"]).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});kontoSet(null)}
 function uid(t){try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub||""}catch(e){return ""}}
 /* Beide Staende zusammenfuehren, bei gleichem Namen gewinnt a */
 function accMerge(a,b){
@@ -1406,6 +1505,7 @@ $("tabbar").addEventListener("click",function(e){var b=e.target.closest("[data-p
 fillSels("self");pick();
 if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))$("a2hs").className="hide";
 go(location.hash==="#profil"?4:2);
+if(ses)trBack();
 addEventListener("hashchange",function(){if(location.hash==="#profil")go(4)});
 /* Ungespeicherten Plan über ein Update der Seite retten */
 (function(){
