@@ -123,6 +123,12 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 .rds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .rd{min-width:88px;min-height:44px;padding:8px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .rd.on{background:var(--ok);border-color:var(--ok);color:#0b2414}
+.am{margin-top:10px}
+.am button{touch-action:manipulation}
+.am .amz{display:flex;align-items:center;gap:8px}
+.am .amz b{flex:1;font-size:1.05rem}
+.am .btn{margin-top:8px}.am .amp{min-height:60px;font-size:1.1rem}
+.am .btn:disabled{opacity:.45}
 #trn .ex .l{width:36px;height:36px}
 #trn .ex>div{flex:1;min-width:0}
 .locked #trn{display:none}
@@ -478,7 +484,7 @@ $("add").onclick=function(){
 };
 $("target").oninput=render;
 $("pname").oninput=drawWk;
-$("clr").onclick=function(){blocks=[];wkWho="";ldW=null;ldMix=true;render()};
+$("clr").onclick=function(){blocks=[];wkWho="";ldW=null;ldMix=true;ldEx=false;render()};
 $("txt").onclick=function(){
   var s=($("pname").value||"Trainingsplan")+" ("+$("stime").textContent+" Min., "+$("svol").textContent+" kg)\n\n";
   s+=blocks.slice().sort(function(a,b){return DAYS.indexOf(dayOf(a))-DAYS.indexOf(dayOf(b))}).map(function(b){return dayOf(b).slice(0,2)+" – "+b.name+" ["+b.eq+"] "+desc(b)}).join("\n");
@@ -591,9 +597,27 @@ function wkSaved(){return load().concat(isCoach?[]:coPlans||[]).filter(function(
 function curPlan(k){
   var me=blocks.length?[{name:$("pname").value.trim()||"Aktueller Plan",blocks:blocks}]:[];
   if(ldW&&ldW.length&&ldW.indexOf(k)<0)me=[];
-  if(!ldMix||(ldW&&!ldW.length&&blocks.length))return me;
-  return me.concat(wkSaved().filter(function(x){return wkOf(x).indexOf(k)>-1&&!me.some(function(y){return y.name===x.name})}));
+  if(!ldMix)return me;
+  var o=wkHid["*"]&&planAny(wkHid["*"].b);
+  if(!blocks.length&&o)me=[o];
+  return me.concat(wkSaved().filter(function(x){return wkOf(x).indexOf(k)>-1&&!isHid(x,k)&&!me.some(function(y){return y.name===x.name})}));
 }
+/* Ein geladener Plan (b) ersetzt in seinen Wochen die bis dahin gespeicherten (x); "*" = geladener Plan ohne Wochen, gilt ueberall.
+   Spaeter neu gespeicherte Plaene erscheinen trotzdem. Ist der geladene Plan geloescht, gilt das Ausblenden nicht mehr. */
+var wkHid={},ldEx=false;try{wkHid=JSON.parse(localStorage.getItem("ersetzt")||"{}")||{}}catch(e){}
+function planAny(n){return load().concat(isCoach?[]:coAll()).filter(function(x){return x.name===n})[0]}
+function hidKey(x){return load().some(function(y){return y.name===x.name})?"e|"+x.name:"c|"+x.name+"|"+(x.ts||0)}
+function isHid(x,k){
+  var q=hidKey(x);
+  return ["*",k].some(function(z){var h=wkHid[z];if(!h||h.b===x.name||h.x.indexOf(q)<0)return false;var p=planAny(h.b);return !!p&&(z==="*"||wkOf(p).indexOf(k)>-1)});
+}
+function hidSave(){Object.keys(wkHid).forEach(function(k){if(k!=="*"&&wkDate(k)<monday(-12))delete wkHid[k]});try{localStorage.setItem("ersetzt",JSON.stringify(wkHid))}catch(e){}}
+function hidSet(n,w){
+  var all=wkSaved().filter(function(x){return x.name!==n});delete wkHid["*"];
+  (w.length?w:["*"]).forEach(function(k){wkHid[k]={b:n,x:all.filter(function(x){return k==="*"||wkOf(x).indexOf(k)>-1}).map(hidKey)}});hidSave();
+}
+/* Gespeicherter Plan soll sichtbar sein */
+function hidOff(n){delete wkHid["*"];Object.keys(wkHid).forEach(function(k){wkHid[k].x=wkHid[k].x.filter(function(q){return q!=="e|"+n})});hidSave()}
 function setLines(x){
   return esc(x.eq)+sl(x).map(function(t,i){return '<div>Satz '+(i+1)+': '+(t.k>0?t.r+' × '+t.k+' kg':t.r+' Wdh.')+'</div>'}).join("")+(x.rest?'<div>Pause: '+x.rest+' Sek.</div>':'');
 }
@@ -611,7 +635,7 @@ function drawWk(){
     var bs=(pl.blocks||[]).filter(function(b){return dayOf(b)===dn});if(!bs.length)return;
     any=true;var done=0,key=ymd(sd)+"|"+pl.name+"|"+(wkWho?wkWho+"|":"");
     var rows=bs.map(function(x,i){var ok=!!wkDone[key+i];if(ok)done++;
-      return '<div class="ex'+(ok?' ok':'')+'"><button class="l" data-dk="'+esc(key+i)+'" aria-label="Erledigt">'+(ok?CHECK:String.fromCharCode(65+i))+'</button><div><div class="nm">'+esc(x.name)+'</div><div class="pr">'+(x.fm==="God"?godLines(x):x.fm==="Standard"?setLines(x):esc(x.eq)+' · '+esc(desc(x)))+'</div></div></div>'}).join("");
+      return '<div class="ex'+(ok?' ok':'')+'"><button class="l" data-dk="'+esc(key+i)+'" aria-label="Erledigt">'+(ok?CHECK:String.fromCharCode(65+i))+'</button><div><div class="nm">'+esc(x.name)+'</div><div class="pr">'+(x.fm==="God"?godLines(x):x.fm==="Standard"?setLines(x):esc(x.eq)+' · '+esc(desc(x)))+(x.fm==="AMRAP"&&rdN(key+i)?'<br><b>'+rdT(rdN(key+i))+'</b>':'')+'</div></div></div>'}).join("");
     h+='<div class="wc"><header><b>'+esc(pl.name)+'</b><span class="mut">'+done+' / '+bs.length+'</span></header>'+rows+'</div>';
   });
   if(!any)h+='<div class="mut" style="padding:8px 0">'+(plans.length?'Ruhetag – kein Training geplant.':(blocks.length||wkSaved().length)?'Für diese Woche ist kein Plan gespeichert.':'Noch kein Plan geladen. Lade unter „'+(isCoach?"Kunden":"Profil")+'“ einen Plan oder erstelle einen unter „Training“.')+'</div>';
@@ -631,7 +655,27 @@ function doneRd(k,i,n){
 function rdsOf(x){return x.fm==="Runden"?Math.min(100,Math.max(1,+x.rounds||1)):x.fm==="God"?Math.min(100,parseInt(x.i)||1):0}
 /* Laufendes Training: s = Start der Uhr (nach 10 Sekunden Countdown), e = Ende. Liegt auch im Speicher,
    damit die Uhr nach Bildschirmsperre oder Neuladen richtig weiterlaeuft. */
-var trn=null,trInt=0,trLast=0,trWL=null;
+/* AMRAP im Training: trn.am = {k,a,i,n,s,e} mit Start (nach Countdown) und Ende; Rundenzahl steht in wkDone[k+"~"] */
+function rdN(k){return Math.max(0,+wkDone[k+"~"]||0)}
+function rdT(n){return n+(n===1?" Runde":" Runden")+" geschafft"}
+function rdPut(k,n){if(n>0)wkDone[k+"~"]=Math.min(999,n);else delete wkDone[k+"~"];doneSave()}
+function amGo(a,i,s){
+  var pl=trn.p[a],x=pl.b[i],k=pl.k+i;
+  trn.am={k:k,a:a,i:i,n:x.name,s:s,e:s+Math.max(1,+x.min||1)*6e4};if(trn.z)delete trn.z[k];trLast=99;trSave();
+  delete wkDone[k];rdPut(k,0);trTone(440,60);trTick();
+}
+function amEnd(full){
+  var m=trn.am;if(!m)return;trn.am=null;trn.z=trn.z||{};trn.z[m.k]=full?1:2;trSave();
+  if(full){beep();doneEx(m.k,true)}else trDraw();
+}
+function amHtml(a,i,x,k){
+  var m=trn.am,me=m&&m.k===k,z=(trn.z||{})[k],n=rdN(k),wait=me&&(trn.e||Date.now())<m.s,dis=function(v){return v?" disabled":""},d=a+","+i;
+  return '<div class="am"><div class="amz"><b role="status">'+(z===1?"Zeit um: ":"")+rdT(n)+'</b>'+(n?'<button class="rd" style="min-width:44px" data-am="m,'+d+'" aria-label="Eine Runde abziehen">−1</button>':'')+'</div>'+
+    (me||z||n?'<button class="btn amp" data-am="p,'+d+'"'+dis(wait)+'>Runde geschafft</button>':'')+
+    (trn.e?'':me?'<button class="btn sec" style="width:100%;padding:11px" data-am="x,'+d+'">AMRAP stoppen</button>':
+    '<button class="btn'+(z||n?' sec" style="width:100%;padding:11px':'')+'" data-am="s,'+d+'"'+dis(!!m||trn.s>Date.now())+'>AMRAP '+(z||n?'neu ':'')+'starten ('+(+x.min||1)+' Min.)</button>')+'</div>';
+}
+var trPh="",trn=null,trInt=0,trLast=0,trWL=null;
 function trSave(){try{if(trn)localStorage.setItem("training",JSON.stringify(trn));else localStorage.removeItem("training")}catch(e){}}
 function trTone(f,ms){try{var C=window.AudioContext||window.webkitAudioContext;if(!AC)AC=new C();if(AC.state==="suspended")AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+ms/1000)}catch(e){}}
 function trLock(){if(trn&&!trn.e&&navigator.wakeLock&&!document.hidden)navigator.wakeLock.request("screen").then(function(w){if(trn&&!trn.e)trWL=w;else w.release()}).catch(function(){})}
@@ -639,29 +683,31 @@ function trFree(){if(trWL){try{trWL.release()}catch(e){}trWL=null}}
 function trFmt(ms){var t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600);function z(n){return ("0"+n).slice(-2)}return (h?h+":":"")+z(Math.floor(t/60)%60)+":"+z(t%60)}
 function trTick(){
   if(!trn)return;
-  var now=trn.e||Date.now(),d=now-trn.s,c=$("trc"),cd=d<0&&!trn.e;
+  if(trn.am&&(trn.e||Date.now())>=trn.am.e)amEnd(true);
+  var now=trn.e||Date.now(),m=trn.am,d=now-(m?m.s:trn.s),c=$("trc"),cd=d<0&&!trn.e;
   c.classList.toggle("cd",cd);
+  var ph=(m?m.k:"")+cd+(trn.s>now);if(ph!==trPh){trPh=ph;trDraw()}
   if(cd){
-    var n=Math.min(10,Math.ceil(-d/1000));c.textContent=n;$("trl2").textContent="Gleich geht es los";
+    var n=Math.min(10,Math.ceil(-d/1000));c.textContent=n;$("trl2").textContent=m?"Gleich startet das AMRAP: "+m.n:"Gleich geht es los";
     if(n!==trLast){trLast=n;if(n<=3)trTone(660,150)}
     return;
   }
   if(trLast>0){trLast=0;if(!trn.e&&d<1500){trTone(990,500);try{if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}}
-  c.textContent=trFmt(d);
-  $("trl2").textContent=trn.e?"Training beendet":"Trainingszeit";
+  c.textContent=m?trFmt(Math.ceil((m.e-Math.max(now,m.s))/1000)*1000):trFmt(d);
+  $("trl2").textContent=trn.e?"Training beendet"+(m?" · Trainingszeit "+trFmt(now-trn.s):""):m?"AMRAP "+m.n+" · Trainingszeit "+trFmt(now-trn.s):"Trainingszeit";
 }
 function trDraw(){
   var all=0,ok=0,CH='<svg class="ic" style="width:18px;height:18px;vertical-align:0"><use href="#i-check"/></svg>';
   $("trb2").innerHTML=trn.p.map(function(pl,a){return '<div class="wc"><header><b>'+esc(pl.name)+'</b></header>'+pl.b.map(function(x,i){
     var k=pl.k+i,n=rdsOf(x),on=!!wkDone[k],h="";all++;if(on)ok++;
     for(var j=0;j<n;j++){var q=on||!!wkDone[k+"#"+j];h+='<button class="rd'+(q?' on':'')+'" data-r="'+a+','+i+','+j+'" aria-pressed="'+q+'">'+(q?CH:'')+'Runde '+(j+1)+'</button>'}
-    return '<div class="ex'+(on?' ok':'')+'"><button class="l" data-e="'+a+','+i+'" aria-pressed="'+on+'" aria-label="'+esc(x.name)+' erledigt">'+(on?CH:String.fromCharCode(65+i%26))+'</button><div><div class="nm">'+esc(x.name)+'</div><div class="pr">'+(x.fm==="God"?godLines(x):x.fm==="Standard"?setLines(x):esc(x.eq)+' · '+esc(desc(x)))+'</div>'+(h?'<div class="rds">'+h+'</div>':'')+'</div></div>';
+    return '<div class="ex'+(on?' ok':'')+'"><button class="l" data-e="'+a+','+i+'" aria-pressed="'+on+'" aria-label="'+esc(x.name)+' erledigt">'+(on?CH:String.fromCharCode(65+i%26))+'</button><div><div class="nm">'+esc(x.name)+'</div><div class="pr">'+(x.fm==="God"?godLines(x):x.fm==="Standard"?setLines(x):esc(x.eq)+' · '+esc(desc(x)))+'</div>'+(h?'<div class="rds">'+h+'</div>':'')+(x.fm==="AMRAP"?amHtml(a,i,x,k):'')+'</div></div>';
   }).join("")+'</div>'}).join("");
   $("trt").textContent=trn.t;$("trs2").textContent=ok+" von "+all+(all===1?" Übung":" Übungen")+" erledigt";
   $("tre").textContent=trn.e?"Schließen":"Training beenden";$("trw").classList.toggle("hide",!trn.e||trn.e<trn.s);
 }
 function trOpen(){
-  $("trn").className="";document.body.style.overflow="hidden";trLast=trn.s>Date.now()?99:0;
+  $("trn").className="";document.body.style.overflow="hidden";trLast=(trn.am||trn).s>Date.now()?99:0;
   clearInterval(trInt);trInt=setInterval(trTick,200);trDraw();trTick();trLock();
 }
 function trStart(){
@@ -673,7 +719,9 @@ function trStart(){
     });
     if(!p.length)return;
     trn={s:Date.now()+10000,e:0,t:d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}),p:p};trSave();
-    trTone(440,60);$("trn").scrollTop=0;
+    /* Beginnt der Tag mit einem AMRAP, zaehlt dessen Zeit gleich nach dem gemeinsamen Countdown */
+    if(p[0].b[0].fm==="AMRAP"&&!wkDone[p[0].k+0])amGo(0,0,trn.s);else trTone(440,60);
+    $("trn").scrollTop=0;
   }
   trOpen();drawWk();
 }
@@ -683,8 +731,15 @@ $("tre").onclick=function(){
   if(trn.e){trClose();return}
   trn.e=Date.now();trSave();clearInterval(trInt);trFree();trTick();trDraw();
 };
-$("trw").onclick=function(){if(!trn||!trn.e)return;trn.s+=Date.now()-trn.e;trn.e=0;trSave();trOpen()};
+$("trw").onclick=function(){if(!trn||!trn.e)return;var g=Date.now()-trn.e;trn.s+=g;if(trn.am){trn.am.s+=g;trn.am.e+=g}trn.e=0;trSave();trOpen()};
 $("trb2").addEventListener("click",function(e){
+  var m=e.target.closest("[data-am]");
+  if(m&&trn){
+    var u=m.getAttribute("data-am").split(","),kk=trn.p[+u[1]].k+u[2];
+    if(u[0]==="p")rdPut(kk,rdN(kk)+1);else if(u[0]==="m")rdPut(kk,rdN(kk)-1);
+    else if(u[0]==="x")amEnd(false);else if(!trn.am&&!trn.e)amGo(+u[1],+u[2],Date.now()+10000);
+    return;
+  }
   var q=e.target.closest("[data-r]"),x=e.target.closest("[data-e]");if(!trn||(!q&&!x))return;
   var v=(q||x).getAttribute(q?"data-r":"data-e").split(","),pl=trn.p[+v[0]],k=pl.k+v[1];
   if(q)doneRd(k,+v[2],rdsOf(pl.b[+v[1]]));else doneEx(k,!wkDone[k]);
@@ -706,7 +761,7 @@ function planList(sn){var a=[];sn.docs.forEach(function(d){var v=d.data()||{};tr
 /* who: Name des Kunden, wenn der Trainer dessen eigenen Plan ansieht */
 var wkWho="";
 function loadPlan(x,who){if(!x)return;wkWho=who||"";
-  var w=wkNext(x);ldW=w.length?wkOf(x):[];ldMix=!who&&cAid==="self";wkOff=w.length?Math.round((wkDate(w[0])-monday())/6048e5):0;
+  var w=wkNext(x);ldW=w.length?wkOf(x):[];ldMix=!who&&cAid==="self";ldEx=ldMix;if(ldEx)hidSet(x.name,ldW);wkOff=w.length?Math.round((wkDate(w[0])-monday())/6048e5):0;
   $("pname").value=x.name;$("target").value=x.target;blocks=JSON.parse(JSON.stringify(x.blocks));render();window.scrollTo(0,0)}
 function planText(n,bl,who){
   return n+(who?" – "+who:"")+"\n\n"+bl.slice().sort(function(a,b){return DAYS.indexOf(dayOf(a))-DAYS.indexOf(dayOf(b))}).map(function(b){return dayOf(b).slice(0,2)+" – "+b.name+" ["+b.eq+"] "+desc(b)}).join("\n");
@@ -894,7 +949,8 @@ function savePlanTo(n){
   wkCb=function(both){
     var x=ymd(a),y=ymd(b),lim=monday(-12),old=(cAid==="self"||!aRef?load():cPlans).filter(function(z){return z.name===n})[0];
     var w=wkOf(old).filter(function(k){return k!==x&&k!==y&&wkDate(k)>=lim}).concat(both?[x,y]:[x]);
-    ldW=w;ldMix=cAid==="self";wkWho="";planPut(n,w,both?" für "+ka+" und "+kb:" für "+ka);drawWk();
+    ldW=w;ldMix=cAid==="self";wkWho="";planPut(n,w,both?" für "+ka+" und "+kb:" für "+ka);
+    if(ldMix){hidOff(n);if(ldEx)hidSet(n,both?[x,y]:[x])}drawWk();
   };
   $("wsheet").className="sheet";$("wy").focus();
 }
@@ -1192,7 +1248,7 @@ try{konto=JSON.parse(localStorage.getItem("konto")||"null")}catch(e){}
 function kontoSet(k){konto=k;try{if(k)localStorage.setItem("konto",JSON.stringify(k));else localStorage.removeItem("konto")}catch(e){}}
 function accPut(k,v){localStorage.setItem(k,v);accN++;if(konto){konto.d=1;kontoSet(konto)}clearTimeout(accT);accT=setTimeout(accSync,700)}
 function accLocal(){var d={};AK.forEach(function(k){try{var v=JSON.parse(localStorage.getItem(k)||"null");if(v)d[k]=v}catch(e){}});return d}
-function accWipe(){AK.concat(["trainerplaene","foldDays","training"]).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});kontoSet(null)}
+function accWipe(){AK.concat(["trainerplaene","foldDays","training","ersetzt"]).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});kontoSet(null)}
 function uid(t){try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub||""}catch(e){return ""}}
 /* Beide Staende zusammenfuehren, bei gleichem Namen gewinnt a */
 function accMerge(a,b){
