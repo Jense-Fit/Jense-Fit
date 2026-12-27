@@ -703,7 +703,8 @@ function emTick(d){
 }
 var trPh="",trn=null,trInt=0,trLast=0,trWL=null;
 function trSave(){try{if(trn)localStorage.setItem("training",JSON.stringify(trn));else localStorage.removeItem("training")}catch(e){}}
-function trTone(f,ms){try{var C=window.AudioContext||window.webkitAudioContext;if(!AC)AC=new C();if(AC.state==="suspended")AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+ms/1000)}catch(e){}}
+function trTone(f,ms){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  try{var C=window.AudioContext||window.webkitAudioContext;if(!AC)AC=new C();if(AC.state!=="running")AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+ms/1000)}catch(e){}}
 function trLock(){if(trn&&!trn.e&&navigator.wakeLock&&!document.hidden)navigator.wakeLock.request("screen").then(function(w){if(trn&&!trn.e)trWL=w;else w.release()}).catch(function(){})}
 function trFree(){if(trWL){try{trWL.release()}catch(e){}trWL=null}}
 function trFmt(ms){var t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600);function z(n){return ("0"+n).slice(-2)}return (h?h+":":"")+z(Math.floor(t/60)%60)+":"+z(t%60)}
@@ -746,8 +747,9 @@ function trStart(){
     });
     if(!p.length)return;
     trn={s:Date.now()+10000,e:0,t:d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}),p:p};trSave();
-    /* Beginnt der Tag mit einem AMRAP, zaehlt dessen Zeit gleich nach dem gemeinsamen Countdown */
-    if(p[0].b[0].fm==="AMRAP"&&!wkDone[p[0].k+0])amGo(0,amQ(p[0].b[0]),trn.s);else trTone(440,60);
+    /* Beginnt der Tag mit einem AMRAP oder EMOM, zaehlt dessen Zeit gleich nach dem gemeinsamen Countdown */
+    var b0=p[0].b[0];
+    if((b0.fm==="AMRAP"||b0.fm==="EMOM")&&!wkDone[p[0].k+0])amGo(0,amQ(b0),trn.s,b0.fm);else trTone(440,60);
     $("trn").scrollTop=0;
   }
   trOpen();drawWk();
