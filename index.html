@@ -125,6 +125,9 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 .rds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .rd{min-width:88px;min-height:44px;padding:8px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .rd.on{background:var(--ok);border-color:var(--ok);color:#0b2414}
+.hx{border-top:1px solid var(--bd);padding:10px 0}
+.hx .hc{display:flex;align-items:center;gap:10px;margin:0;font-size:1rem;font-weight:600;color:var(--tx);text-transform:none;letter-spacing:0;min-height:36px;cursor:pointer}
+.hx .hc input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ac)}
 .am{padding:12px;border-top:1px solid var(--bd)}
 .am button{touch-action:manipulation}
 .am .amz{display:flex;align-items:center;gap:8px}
@@ -261,6 +264,18 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div id="trb2"></div>
 <div class="trf"><button class="btn" id="tre">Training beenden</button><button class="btn sec hide" id="trw">Weiter trainieren</button></div>
 </div></div>
+<div id="hsheet" class="sheet hide"><div class="sheetc" role="dialog" aria-modal="true" aria-labelledby="hq">
+<b id="hq">Training bearbeiten</b>
+<div class="mut" id="hpn" style="margin-top:4px"></div>
+<label for="hd">Datum</label><input id="hd" type="date">
+<div class="row"><div><label for="hm">Minuten</label><input id="hm" type="number" min="0" max="1440" inputmode="numeric"></div><div><label for="hs">Sekunden</label><input id="hs" type="number" min="0" max="59" inputmode="numeric"></div></div>
+<label>Übungen</label>
+<div id="hex"></div>
+<label for="hno">Notiz (optional)</label><input id="hno" maxlength="300" placeholder="z. B. nächstes Mal mehr Gewicht">
+<div class="mut" id="herr" role="status" style="margin-top:8px"></div>
+<button class="btn" id="hok">Änderungen speichern</button>
+<button class="btn sec" id="hx" style="width:100%;margin-top:8px;padding:11px">Abbrechen</button>
+</div></div>
 <div id="wsheet" class="sheet hide"><div class="sheetc" role="dialog" aria-labelledby="wq">
 <b id="wq"></b>
 <div class="mut" id="wt" style="margin:6px 0 4px"></div>
@@ -299,11 +314,11 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Die App wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA). Beim Aufruf erhält GitHub technisch notwendige Daten, vor allem deine IP-Adresse, und speichert sie nach eigenen Angaben zu Sicherheitszwecken. Wie lange, legt GitHub fest.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist die sichere und zuverlässige Bereitstellung der App. Dabei können Daten in die USA übertragen werden. GitHub ist nach eigenen Angaben nach dem EU-U.S. Data Privacy Framework zertifiziert und nutzt außerdem Standardvertragsklauseln der EU-Kommission. Näheres steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung von GitHub</a>.</div>
 <label>4. Dein Konto</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Bei der Registrierung und Nutzung verarbeite ich: deine E-Mail-Adresse, dein Passwort (nur als Hashwert, ich kann es nicht lesen), deinen Benutzernamen, dein Trainingsziel und deinen Zugangscode, falls du sie einträgst, deine eigenen Pläne mit deinem Feedback, eingefügte Pläne, abgehakte Übungen und Video-Links. Dazu kommen technische Daten wie IP-Adresse und Zeitpunkt der Anmeldung.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Bei der Registrierung und Nutzung verarbeite ich: deine E-Mail-Adresse, dein Passwort (nur als Hashwert, ich kann es nicht lesen), deinen Benutzernamen, dein Trainingsziel und deinen Zugangscode, falls du sie einträgst, deine eigenen Pläne mit deinem Feedback, eingefügte Pläne, abgehakte Übungen, deine Trainingshistorie (Datum, Dauer, Übungen, Wiederholungen, Gewichte und Notizen) und Video-Links. Dazu kommen technische Daten wie IP-Adresse und Zeitpunkt der Anmeldung.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Ich brauche diese Daten, um dir das Konto bereitzustellen, deine Pläne auf allen deinen Geräten verfügbar zu machen und dich beim Training zu betreuen. Nutzt du „Passwort vergessen“, wird deine E-Mail-Adresse verwendet, um dir einen Link zu schicken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Die Daten bleiben gespeichert, bis du dein Konto löschst. Das geht jederzeit im Tab „Profil“ über „Konto löschen“.</div>
 <label>5. Was ich als Trainer sehe</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">In meiner Trainer-Ansicht sehe ich deinen Benutzernamen und die Pläne, die du selbst erstellst. Ich kann sie ansehen, als PDF ausgeben und als Vorlage für einen neuen Plan nutzen, dein Original ändere ich nicht. Dein Feedback zu eigenen Plänen und deine abgehakten Übungen zeigt mir die App nicht an. Als Betreiber der Datenbank habe ich technisch dennoch Zugriff auf alle Kontodaten außer deinem Passwort und nutze ihn nur, wenn es für Betrieb, Fehlersuche oder deine Anfragen nötig ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">In meiner Trainer-Ansicht sehe ich deinen Benutzernamen und die Pläne, die du selbst erstellst. Ich kann sie ansehen, als PDF ausgeben und als Vorlage für einen neuen Plan nutzen, dein Original ändere ich nicht. Dein Feedback zu eigenen Plänen, deine abgehakten Übungen und deine Trainingshistorie zeigt mir die App nicht an. Als Betreiber der Datenbank habe ich technisch dennoch Zugriff auf alle Kontodaten außer deinem Passwort und nutze ihn nur, wenn es für Betrieb, Fehlersuche oder deine Anfragen nötig ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
 <label>6. Trainingspläne, die ich für dich schreibe</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Wenn ich dich trainiere, speichere ich deinen Namen oder Benutzernamen, deine Trainingspläne und von mir notiertes Feedback. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag oder dessen Vorbereitung). Pläne, die deinem Konto zugeordnet sind, werden mit deinem Konto gelöscht. Alle anderen lösche ich, wenn ich sie für die Betreuung nicht mehr brauche und keine gesetzlichen Aufbewahrungspflichten bestehen.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Einzelne Pläne können auch in meiner Trainer-Ansicht auf claude.ai gespeichert sein, einem Dienst von Anthropic. Dabei können Daten in die USA übertragen werden.</div>
@@ -328,7 +343,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <label>15. Dein Widerspruchsrecht</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px"><b>Du kannst der Verarbeitung deiner Daten, die auf Art. 6 Abs. 1 lit. f DSGVO beruht (Abschnitte 3 und 7), jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO).</b> Eine E-Mail an <a href="mailto:jense-fit@gmx.de" style="color:inherit">jense-fit@gmx.de</a> genügt.</div>
 <label>16. Änderungen</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Ändert sich die App, passe ich diese Erklärung an. Es gilt die hier veröffentlichte Fassung. Stand: 26. Dezember 2026</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Ändert sich die App, passe ich diese Erklärung an. Es gilt die hier veröffentlichte Fassung. Stand: 28. Dezember 2026</div>
 </div></div>
 <div id="ssheet" class="sheet hide"><div class="sheetc">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2><span class="hi"><svg class="ic"><use href="#i-timer"/></svg></span><span id="stitle">Stoppuhr</span></h2><button class="btn sec" id="sclose" aria-label="Schließen"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -385,6 +400,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="mut" id="tinfo" style="margin-top:8px"></div>
 <label id="tll">Gespeicherte Pläne</label>
 <div id="tlist"></div>
+<div id="histw"><label id="histl">Trainingshistorie</label><div class="mut" id="histi" role="status"></div><div id="hist"></div></div>
 <div id="ownw" class="hide"><label id="ownl"></label><div id="ownlist"></div></div>
 <pre id="tshow" class="hide" style="margin-top:10px"></pre>
 <button class="btn sec" id="tdelath" style="margin-top:14px">Kunden löschen</button>
@@ -723,7 +739,7 @@ function trTick(){
   if(trLast>0){trLast=0;if(!trn.e&&d<1500){trTone(990,500);try{if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}}
   var em=m&&m.f==="EMOM";if(em&&!trn.e)c.classList.toggle("hot",emTick(d));else c.classList.remove("hot");
   c.textContent=m?trFmt(Math.ceil((m.e-Math.max(now,m.s))/1000)*1000):trFmt(d);
-  $("trl2").textContent=trn.e?"Training beendet"+(m?" · Trainingszeit "+trFmt(now-trn.s):""):em?"EMOM · Minute "+Math.min(m.q,Math.floor(d/6e4)+1)+" von "+m.q+" · Trainingszeit "+trFmt(now-trn.s):m?"AMRAP "+m.q+" Min. · Trainingszeit "+trFmt(now-trn.s):"Trainingszeit";
+  $("trl2").textContent=trn.e?(trn.h?"Geschafft! In der Trainingshistorie gespeichert":"Training beendet")+(m?" · Trainingszeit "+trFmt(now-trn.s):""):em?"EMOM · Minute "+Math.min(m.q,Math.floor(d/6e4)+1)+" von "+m.q+" · Trainingszeit "+trFmt(now-trn.s):m?"AMRAP "+m.q+" Min. · Trainingszeit "+trFmt(now-trn.s):"Trainingszeit";
 }
 function trDraw(){
   var all=0,ok=0,CH='<svg class="ic" style="width:18px;height:18px;vertical-align:0"><use href="#i-check"/></svg>';
@@ -747,7 +763,7 @@ function trStart(){
       if(b.length)p.push({name:pl.name,k:ymd(d)+"|"+pl.name+"|"+(wkWho?wkWho+"|":""),b:JSON.parse(JSON.stringify(b))});
     });
     if(!p.length)return;
-    trn={s:Date.now()+10000,e:0,t:d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}),p:p};trSave();
+    trn={s:Date.now()+10000,e:0,t:d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}),p:p,w:wkWho||""};trSave();
     /* Beginnt der Tag mit einem AMRAP oder EMOM, zaehlt dessen Zeit gleich nach dem gemeinsamen Countdown */
     var b0=p[0].b[0];
     if((b0.fm==="AMRAP"||b0.fm==="EMOM")&&!wkDone[p[0].k+0])amGo(0,amQ(b0),trn.s,b0.fm);else trTone(440,60);
@@ -755,11 +771,94 @@ function trStart(){
   }
   trOpen();drawWk();
 }
-function trClose(){clearInterval(trInt);trFree();trn=null;trSave();$("trn").className="hide";document.body.style.overflow="";drawWk()}
+/* Trainingshistorie: ein Eintrag je beendetem Training, im Konto unter "historie".
+   {id, m: zuletzt geaendert, d: Datum ISO, t: Sekunden, n: Plan, x: [{n,eq,ok, s:[[Wdh,kg]] | rn,rd: Runden gesamt/geschafft, de: Text}], a: [{q: Minuten, r: Runden}] AMRAP, no: Notiz} */
+var hist=[],hAll=false,hEd=null,hDel="";try{hist=JSON.parse(localStorage.getItem("historie")||"[]");if(!Array.isArray(hist))hist=[]}catch(e){}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function hSort(a){return a.sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:x.id<y.id?1:-1})}
+function hSave(){hSort(hist);while(hist.length>1&&JSON.stringify(hist).length>5e5)hist.pop();var ok=true;try{accPut("historie",JSON.stringify(hist))}catch(e){ok=false}drawHist();return ok}
+/* 1 = gespeichert, 0 = nicht (Plan eines Kunden, im Countdown beendet, oder unter einer Minute ohne erledigte Uebung) */
+function histPut(){
+  if(!trn||!trn.e||trn.w||trn.e<=trn.s)return 0;
+  if(!trn.id)trn.id=trn.s.toString(36)+Math.random().toString(36).slice(2,6);
+  var x=[],a=[],ok=0,t=Math.floor((trn.e-trn.s)/1000);
+  trn.p.forEach(function(pl){
+    pl.b.forEach(function(b,i){
+      var k=pl.k+i,on=!!wkDone[k],n=rdsOf(b),o={n:b.name,eq:b.eq,ok:on?1:0};if(on)ok++;
+      if(b.fm==="Standard")o.s=JSON.parse(JSON.stringify(sl(b))).map(function(z){return [+z.r||0,+z.k||0]});
+      else{o.de=desc(b);if(n){o.rn=n;o.rd=0;for(var j=0;j<n;j++)if(on||wkDone[k+"#"+j])o.rd++;if(o.rd)ok++}}
+      x.push(o);
+    });
+    amQs(pl.b).forEach(function(q){var n=rdN(amK(pl.k,q));if(n)ok++;a.push({q:q,r:n})});
+  });
+  var old=hist.filter(function(h){return h.id===trn.id})[0];
+  if(!ok&&t<60&&!old)return 0;
+  hist=hist.filter(function(h){return h.id!==trn.id});
+  hist.push({id:trn.id,m:Date.now(),d:old?old.d:iso(new Date(trn.s)),t:t,n:trn.p.map(function(p){return p.name}).join(", "),x:x,a:a,no:old&&old.no||""});
+  return hSave()?1:0;
+}
+function hDate(d){var p=String(d).split("-");return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"long",year:"numeric"})}
+function hTime(t){t=Math.max(0,+t||0);return trFmt(t*1000)+(t<3600?" Min.":" Std.")}
+function drawHist(){
+  var n=hAll?hist.length:Math.min(5,hist.length);
+  $("histl").textContent=isCoach?"Deine eigene Trainingshistorie":"Trainingshistorie";
+  $("hist").innerHTML=hist.length?hist.slice(0,n).map(function(h){
+    var x=h.x||[],ok=x.filter(function(z){return z.ok}).length,am=(h.a||[]).filter(function(z){return z.r}).map(function(z){return " · AMRAP "+(+z.q)+" Min.: "+(+z.r)+(+z.r===1?" Runde":" Runden")}).join("");
+    return '<div class="blk"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(hDate(h.d))+'</b><b style="white-space:nowrap;font-variant-numeric:tabular-nums">'+hTime(h.t)+'</b></div><div>'+esc(h.n)+'</div><div class="mut">'+ok+" von "+x.length+(x.length===1?" Übung":" Übungen")+" erledigt"+am+'</div>'+(h.no?'<div class="mut">Notiz: '+esc(h.no)+'</div>':'')+
+    '<div class="acts"><button class="btn sec" data-he="'+esc(h.id)+'">Bearbeiten</button><button class="btn sec" data-hd="'+esc(h.id)+'">'+(hDel===h.id?"Wirklich löschen?":"Löschen")+'</button></div></div>';
+  }).join("")+(hist.length>5?'<button class="btn sec" data-ha="1" style="width:100%;padding:11px;margin-top:4px">'+(hAll?"Weniger anzeigen":"Alle "+hist.length+" Trainings anzeigen")+'</button>':''):'<div class="mut">Noch keine Trainings. Starte eines unter „Woche“. Nach „Training beenden“ steht es hier mit deiner Zeit.</div>';
+}
+function hOpen(id){
+  var h=hist.filter(function(x){return x.id===id})[0];if(!h)return;
+  hEd=id;$("hpn").textContent=h.n;$("hd").value=h.d;$("hd").max=iso(new Date());$("hm").value=Math.floor(h.t/60);$("hs").value=h.t%60;$("hno").value=h.no||"";$("herr").textContent="";
+  function f(a,v,w,l,st){return '<input type="number" min="0" '+a+' value="'+(+v||0)+'" inputmode="decimal"'+(st?' step="0.5"':'')+' aria-label="'+esc(l)+'"> '+w+' '}
+  $("hex").innerHTML=(h.x||[]).map(function(x,i){
+    return '<div class="hx"><label class="hc"><input type="checkbox" data-ho="'+i+'"'+(x.ok?" checked":"")+'><span>'+esc(x.n)+' <span class="mut">· '+esc(x.eq)+'</span></span></label>'+(x.de?'<div class="mut">'+esc(x.de)+'</div>':'')+
+      (x.s||[]).map(function(z,j){return '<div class="srow"><span class="mut">Satz '+(j+1)+'</span>'+f('data-hr="'+i+','+j+'"',z[0],"Wdh.",x.n+", Satz "+(j+1)+", Wiederholungen")+f('data-hk="'+i+','+j+'"',z[1],"kg",x.n+", Satz "+(j+1)+", Gewicht",1)+'</div>'}).join("")+
+      (x.rn?'<div class="srow"><span class="mut">Geschafft</span>'+f('data-hn="'+i+'" max="'+(+x.rn)+'"',x.rd,"von "+(+x.rn)+(x.rn===1?" Runde":" Runden"),x.n+", geschaffte Runden")+'</div>':'')+'</div>';
+  }).join("")+(h.a||[]).map(function(z,i){return '<div class="hx"><b>AMRAP '+(+z.q)+' Min.</b><div class="srow"><span class="mut">Geschafft</span>'+f('data-ha="'+i+'"',z.r,"Runden","AMRAP, geschaffte Runden")+'</div></div>'}).join("");
+  $("hsheet").className="sheet";$("hsheet").firstElementChild.scrollTop=0;
+}
+function hClose(){$("hsheet").className="sheet hide";hEd=null}
+$("hx").onclick=hClose;
+$("hsheet").onclick=function(e){if(e.target===this)hClose()};
+/* Alle Runden = Uebung erledigt, und umgekehrt */
+$("hex").addEventListener("input",function(e){
+  var n=e.target.getAttribute("data-hn"),o=e.target.getAttribute("data-ho"),c;
+  if(n!==null){c=this.querySelector('[data-ho="'+n+'"]');c.checked=+e.target.value>=+e.target.max}
+  if(o!==null&&(c=this.querySelector('[data-hn="'+o+'"]')))c.value=e.target.checked?c.max:0;
+});
+$("hok").onclick=function(){
+  var h=hist.filter(function(x){return x.id===hEd})[0];if(!h){hClose();return}
+  var d=$("hd").value,t=Math.round(num("hm",0))*60+Math.round(num("hs",0));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>iso(new Date())){$("herr").textContent="Gib ein Datum bis heute ein.";$("hd").focus();return}
+  if(t<1||t>86400){$("herr").textContent="Gib eine Trainingszeit bis 24 Stunden ein.";$("hm").focus();return}
+  function all(a,fn){Array.prototype.forEach.call($("hex").querySelectorAll("["+a+"]"),function(n){var v=parseFloat(n.value);fn(n.getAttribute(a).split(","),isNaN(v)||v<0?0:Math.min(9999,v),n)})}
+  h=JSON.parse(JSON.stringify(h));h.d=d;h.t=t;h.no=$("hno").value.trim();h.m=Date.now();
+  all("data-ho",function(p,v,n){h.x[+p[0]].ok=n.checked?1:0});
+  all("data-hr",function(p,v){h.x[+p[0]].s[+p[1]][0]=Math.round(v)});
+  all("data-hk",function(p,v){h.x[+p[0]].s[+p[1]][1]=v});
+  all("data-hn",function(p,v){var x=h.x[+p[0]];x.rd=Math.min(x.rn,Math.round(v))});
+  all("data-ha",function(p,v){h.a[+p[0]].r=Math.round(v)});
+  hist=hist.filter(function(x){return x.id!==hEd}).concat([h]);
+  if(!hSave()){$("herr").textContent="Speichern war nicht möglich.";return}
+  hClose();$("histi").textContent="Training gespeichert.";
+};
+$("hist").addEventListener("click",function(e){
+  var b=e.target.closest("[data-he],[data-hd],[data-ha]");if(!b)return;$("histi").textContent="";
+  if(b.hasAttribute("data-he"))hOpen(b.getAttribute("data-he"));
+  else if(b.hasAttribute("data-ha")){hAll=!hAll;drawHist()}
+  else{
+    var id=b.getAttribute("data-hd");
+    if(hDel!==id){hDel=id;drawHist();setTimeout(function(){if(hDel===id){hDel="";drawHist()}},4000);return}
+    hDel="";hist=hist.filter(function(x){return x.id!==id});hSave();$("histi").textContent="Training gelöscht.";
+  }
+});
+function trClose(){if(trn&&trn.e)histPut();clearInterval(trInt);trFree();trn=null;trSave();$("trn").className="hide";document.body.style.overflow="";drawWk()}
 $("tre").onclick=function(){
   if(!trn)return;
   if(trn.e){trClose();return}
-  trn.e=Date.now();trSave();clearInterval(trInt);trFree();trTick();trDraw();
+  trn.e=Date.now();clearInterval(trInt);trFree();trn.h=histPut();trSave();trTick();trDraw();
 };
 $("trw").onclick=function(){if(!trn||!trn.e)return;var g=Date.now()-trn.e;trn.s+=g;if(trn.am){trn.am.s+=g;trn.am.e+=g}trn.e=0;trSave();trOpen()};
 $("trb2").addEventListener("click",function(e){
@@ -1262,7 +1361,7 @@ function role(c){
   $("cust").classList.toggle("hide",c);$("coach").classList.toggle("hide",!c);$("tforw").classList.toggle("hide",!c);$("tll").classList.toggle("hide",!c);
   $("tsave").textContent=c?"Aktuellen Plan hier speichern":"Aktuellen Plan speichern";
   $("kdel").classList.toggle("hide",c);
-  drawCode();drawProf();drawT();
+  drawCode();drawProf();drawT();drawHist();
 }
 function coachOn(){
   role(true);$("whoami").textContent=ses.m?"Angemeldet als "+ses.m:"Angemeldet";
@@ -1273,7 +1372,7 @@ function coachOn(){
 }
 /* Konto: Profil, eigene Plaene, eingefuegte Plaene, Haken und Video-Links liegen als ein Datensatz in "accounts".
    Lokal bleibt eine Kopie, damit die App auch ohne Netz laeuft. konto = {u: Benutzer, v: letzter Stand vom Server, d: noch nicht hochgeladen} */
-var AK=["plans","profil","nachrichtplaene","done","vlinks"],konto=null,accT=0,accN=0,accQ=Promise.resolve();
+var AK=["plans","profil","nachrichtplaene","done","vlinks","historie"],konto=null,accT=0,accN=0,accQ=Promise.resolve();
 try{konto=JSON.parse(localStorage.getItem("konto")||"null")}catch(e){}
 function kontoSet(k){konto=k;try{if(k)localStorage.setItem("konto",JSON.stringify(k));else localStorage.removeItem("konto")}catch(e){}}
 function accPut(k,v){localStorage.setItem(k,v);accN++;if(konto){konto.d=1;kontoSet(konto)}clearTimeout(accT);accT=setTimeout(accSync,700)}
@@ -1281,15 +1380,17 @@ function accLocal(){var d={};AK.forEach(function(k){try{var v=JSON.parse(localSt
 function accWipe(){AK.concat(["trainerplaene","foldDays","training","ersetzt"]).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});kontoSet(null)}
 function uid(t){try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub||""}catch(e){return ""}}
 /* Beide Staende zusammenfuehren, bei gleichem Namen gewinnt a */
+/* Historie: je Training gewinnt der zuletzt geaenderte Stand */
+function hMerge(a,b){var h={};a.concat(b).forEach(function(x){if(x&&x.id&&(!h[x.id]||(x.m||0)>(h[x.id].m||0)))h[x.id]=x});return hSort(Object.keys(h).map(function(k){return h[k]}))}
 function accMerge(a,b){
   function li(x){return Array.isArray(x)?x:[]}
   function un(k){var h={};li(a[k]).forEach(function(x){h[x.name]=1});return li(a[k]).concat(li(b[k]).filter(function(x){return !h[x.name]}))}
   var p={};["name","goal","code"].forEach(function(f){p[f]=(a.profil&&a.profil[f])||(b.profil&&b.profil[f])||""});
-  return {plans:un("plans"),nachrichtplaene:un("nachrichtplaene"),profil:p,done:Object.assign({},b.done,a.done),vlinks:Object.assign({},b.vlinks,a.vlinks)};
+  return {plans:un("plans"),nachrichtplaene:un("nachrichtplaene"),profil:p,done:Object.assign({},b.done,a.done),vlinks:Object.assign({},b.vlinks,a.vlinks),historie:hMerge(li(a.historie),li(b.historie))};
 }
 function accApply(d){
   AK.forEach(function(k){try{if(d[k])localStorage.setItem(k,JSON.stringify(d[k]));else localStorage.removeItem(k)}catch(e){}});
-  var oc=prof.code||"";prof=d.profil||{};msgPlans=d.nachrichtplaene||[];wkDone=d.done||{};
+  var oc=prof.code||"";prof=d.profil||{};msgPlans=d.nachrichtplaene||[];wkDone=d.done||{};hist=Array.isArray(d.historie)?d.historie:[];drawHist();
   if((prof.code||"")!==oc){setCo([]);coListen()}
   drawProf();drawCo();drawSaved();if(!$("exlist").querySelector("details[open]"))drawEx2();
 }
