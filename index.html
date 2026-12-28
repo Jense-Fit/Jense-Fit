@@ -276,6 +276,12 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <button class="btn" id="hok">Änderungen speichern</button>
 <button class="btn sec" id="hx" style="width:100%;margin-top:8px;padding:11px">Abbrechen</button>
 </div></div>
+<div id="ssheet" class="sheet hide"><div class="sheetc" role="dialog" aria-modal="true" aria-labelledby="sq">
+<b id="sq">Trainingshistorie mit deinem Trainer teilen?</b>
+<div class="mut" style="margin:6px 0 4px">Dein Trainer sieht dann Datum, Dauer, geschaffte Übungen, Wiederholungen, Gewichte und Runden, auch von früheren Trainings. Deine Notizen sieht er nicht. Du entscheidest das freiwillig und kannst es im Profil jederzeit ändern.</div>
+<button class="btn" id="sy">Ja, teilen</button>
+<button class="btn sec" id="sn" style="width:100%;margin-top:8px;padding:11px">Nein, nicht teilen</button>
+</div></div>
 <div id="wsheet" class="sheet hide"><div class="sheetc" role="dialog" aria-labelledby="wq">
 <b id="wq"></b>
 <div class="mut" id="wt" style="margin:6px 0 4px"></div>
@@ -309,7 +315,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <label>1. Verantwortlich</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Jens Böckmann, In den Barkwiesen 28, 33613 Bielefeld, E-Mail: <a href="mailto:jense-fit@gmx.de" style="color:inherit">jense-fit@gmx.de</a></div>
 <label>2. Das Wichtigste in Kürze</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Für die App brauchst du ein Konto mit E-Mail-Adresse, Passwort und Benutzernamen. Dein Profil und deine Pläne werden in einer Datenbank in Frankfurt am Main gespeichert. Ich sehe als dein Trainer deinen Benutzernamen, deine eigenen Pläne und deine Trainingshistorie, andere Kunden sehen davon nichts. Die App setzt keine Cookies ein und enthält weder Werbung noch Analyse- oder Tracking-Dienste. Dein Konto kannst du jederzeit selbst löschen.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Für die App brauchst du ein Konto mit E-Mail-Adresse, Passwort und Benutzernamen. Dein Profil und deine Pläne werden in einer Datenbank in Frankfurt am Main gespeichert. Ich sehe als dein Trainer deinen Benutzernamen, deine eigenen Pläne und, wenn du zustimmst, deine Trainingshistorie, andere Kunden sehen davon nichts. Die App setzt keine Cookies ein und enthält weder Werbung noch Analyse- oder Tracking-Dienste. Dein Konto kannst du jederzeit selbst löschen.</div>
 <label>3. Aufruf der App</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Die App wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA). Beim Aufruf erhält GitHub technisch notwendige Daten, vor allem deine IP-Adresse, und speichert sie nach eigenen Angaben zu Sicherheitszwecken. Wie lange, legt GitHub fest.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist die sichere und zuverlässige Bereitstellung der App. Dabei können Daten in die USA übertragen werden. GitHub ist nach eigenen Angaben nach dem EU-U.S. Data Privacy Framework zertifiziert und nutzt außerdem Standardvertragsklauseln der EU-Kommission. Näheres steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung von GitHub</a>.</div>
@@ -318,7 +324,8 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Ich brauche diese Daten, um dir das Konto bereitzustellen, deine Pläne auf allen deinen Geräten verfügbar zu machen und dich beim Training zu betreuen. Nutzt du „Passwort vergessen“, wird deine E-Mail-Adresse verwendet, um dir einen Link zu schicken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Die Daten bleiben gespeichert, bis du dein Konto löschst. Das geht jederzeit im Tab „Profil“ über „Konto löschen“.</div>
 <label>5. Was ich als Trainer sehe</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">In meiner Trainer-Ansicht sehe ich deinen Benutzernamen, die Pläne, die du selbst erstellst, und deine Trainingshistorie (Datum, Dauer, erledigte Übungen, Wiederholungen, Gewichte und Runden). So kann ich dein Training besser planen. Deine Pläne kann ich ansehen, als PDF ausgeben und als Vorlage für einen neuen Plan nutzen, dein Original ändere ich nicht. Dein Feedback zu eigenen Plänen, die Haken in deiner Wochenansicht und die Notizen in deiner Trainingshistorie zeigt mir die App nicht an. Als Betreiber der Datenbank habe ich technisch dennoch Zugriff auf alle Kontodaten außer deinem Passwort und nutze ihn nur, wenn es für Betrieb, Fehlersuche oder deine Anfragen nötig ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">In meiner Trainer-Ansicht sehe ich deinen Benutzernamen und die Pläne, die du selbst erstellst. Deine Pläne kann ich ansehen, als PDF ausgeben und als Vorlage für einen neuen Plan nutzen, dein Original ändere ich nicht. Dein Feedback zu eigenen Plänen, die Haken in deiner Wochenansicht und die Notizen in deiner Trainingshistorie zeigt mir die App nicht an. Als Betreiber der Datenbank habe ich technisch dennoch Zugriff auf alle Kontodaten außer deinem Passwort und nutze ihn nur, wenn es für Betrieb, Fehlersuche oder deine Anfragen nötig ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Deine Trainingshistorie (Datum, Dauer, geschaffte Übungen, Wiederholungen, Gewichte und Runden, auch von früheren Trainings) sehe ich nur, wenn du in der App zustimmst. So kann ich dein Training besser planen. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und, soweit sich daraus Angaben zu deiner Gesundheit ergeben, Art. 9 Abs. 2 lit. a DSGVO. Die Zustimmung ist freiwillig, ohne sie kannst du die App genauso nutzen. Du kannst sie jederzeit im Tab „Profil“ mit „Nicht mehr teilen“ für die Zukunft widerrufen, dann sehe ich die Historie nicht mehr. Die App speichert deine Entscheidung mit Zeitpunkt in deinem Konto.</div>
 <label>6. Trainingspläne, die ich für dich schreibe</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Wenn ich dich trainiere, speichere ich deinen Namen oder Benutzernamen, deine Trainingspläne und von mir notiertes Feedback. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag oder dessen Vorbereitung). Pläne, die deinem Konto zugeordnet sind, werden mit deinem Konto gelöscht. Alle anderen lösche ich, wenn ich sie für die Betreuung nicht mehr brauche und keine gesetzlichen Aufbewahrungspflichten bestehen.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Einzelne Pläne können auch in meiner Trainer-Ansicht auf claude.ai gespeichert sein, einem Dienst von Anthropic. Dabei können Daten in die USA übertragen werden.</div>
@@ -370,7 +377,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="card" id="tcard">
 <h2><span class="hi"><svg class="ic"><use href="#i-users"/></svg></span><span id="ttitle">Mein Profil</span></h2>
 <div id="cust">
-<div class="mut">Lege dein Profil an und erstelle eigene Pläne. Beides wird in deinem Konto gespeichert. Deine eigenen Pläne und deine Trainingshistorie kann auch dein Trainer ansehen, andere Kunden sehen davon nichts.</div>
+<div class="mut">Lege dein Profil an und erstelle eigene Pläne. Beides wird in deinem Konto gespeichert. Deine eigenen Pläne kann auch dein Trainer ansehen, deine Trainingshistorie nur, wenn du zustimmst. Andere Kunden sehen davon nichts.</div>
 <div class="blk" id="a2hs" style="margin-top:10px"><b>App auf den Homescreen legen</b><div class="mut">iPhone: In Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen. Android: Im Menü von Chrome „Zum Startbildschirm hinzufügen“ wählen. Öffne die App danach über das Symbol und melde dich dort an.</div></div>
 <label for="prn">Benutzername (sieht dein Trainer)</label><input id="prn" maxlength="30" autocomplete="nickname" spellcheck="false" placeholder="3 bis 30 Zeichen">
 <label for="prg">Trainingsziel (optional)</label><input id="prg" maxlength="140" placeholder="z. B. Kraft aufbauen">
@@ -400,7 +407,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="mut" id="tinfo" style="margin-top:8px"></div>
 <label id="tll">Gespeicherte Pläne</label>
 <div id="tlist"></div>
-<div id="histw"><label id="histl">Trainingshistorie</label><div class="mut" id="histi" role="status"></div><div id="hist"></div></div>
+<div id="histw"><label id="histl">Trainingshistorie</label><div id="shr" class="blk hide" style="margin-bottom:8px"></div><div class="mut" id="histi" role="status"></div><div id="hist"></div></div>
 <div id="ownw" class="hide"><label id="ownl"></label><div id="ownlist"></div><label id="chl"></label><div id="chlist"></div></div>
 <pre id="tshow" class="hide" style="margin-top:10px"></pre>
 <button class="btn sec" id="tdelath" style="margin-top:14px">Kunden löschen</button>
@@ -778,6 +785,22 @@ function trStart(){
    {id, m: zuletzt geaendert, d: Datum ISO, t: Sekunden, n: Plan, x: [{n,eq,ok, s:[[Wdh,kg]] | rn,rd: Runden gesamt/geschafft, de: Text}], a: [{q: Minuten, r: Runden}] AMRAP bzw. {f:"EMOM", r: volle Minuten}, no: Notiz}.
    Gespeichert wird das ganze Training, damit man es nachtraeglich berichtigen kann; angezeigt wird nur Geschafftes (hRows) */
 var hist=[],hAll=false,hEd=null,hDel="";try{hist=JSON.parse(localStorage.getItem("historie")||"[]");if(!Array.isArray(hist))hist=[]}catch(e){}
+/* Zustimmung des Kunden, dass der Trainer die Historie sieht: {v: 1 ja, 0 nein, m: Zeitpunkt}; ohne Eintrag noch nicht gefragt. Die Datenbank prueft das selbst */
+var teilen=null;try{teilen=JSON.parse(localStorage.getItem("teilen")||"null")}catch(e){}
+function shSet(v){teilen={v:v,m:Date.now()};var ok=true;try{accPut("teilen",JSON.stringify(teilen))}catch(e){ok=false}$("ssheet").className="sheet hide";drawShr();$("histi").textContent=!ok?"Speichern war nicht möglich.":v?"Dein Trainer sieht deine Trainingshistorie jetzt.":"Dein Trainer sieht deine Trainingshistorie nicht."}
+function drawShr(){
+  var on=teilen&&teilen.v===1;$("shr").classList.toggle("hide",isCoach);
+  $("shr").innerHTML='<b>Mit Trainer geteilt: '+(on?"Ja":"Nein")+'</b><div class="mut">'+(on?"Dein Trainer sieht deine Trainings, aber nicht deine Notizen.":"Nur du siehst deine Trainings.")+'</div><div class="acts"><button class="btn sec" data-sh="'+(on?0:1)+'">'+(on?"Nicht mehr teilen":"Mit Trainer teilen")+'</button></div>';
+}
+/* Einmal fragen, sobald es ein gespeichertes Training gibt */
+function shAsk(){
+  if(isCoach||!ses||teilen||!hist.length||trn||document.documentElement.classList.contains("locked")||document.querySelector(".sheet:not(.hide)"))return;
+  $("ssheet").className="sheet";$("sy").focus();
+}
+$("sy").onclick=function(){shSet(1)};
+$("sn").onclick=function(){shSet(0)};
+$("shr").addEventListener("click",function(e){var b=e.target.closest("[data-sh]");if(!b)return;if(b.getAttribute("data-sh")==="1")$("ssheet").className="sheet";else shSet(0)});
+$("ssheet").onclick=function(e){if(e.target===this)this.className="sheet hide"};
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function hSort(a){return a.sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:x.id<y.id?1:-1})}
 function hSave(){hSort(hist);while(hist.length>1&&JSON.stringify(hist).length>5e5)hist.pop();var ok=true;try{accPut("historie",JSON.stringify(hist))}catch(e){ok=false}drawHist();return ok}
@@ -809,6 +832,7 @@ function histPut(){
 function hDate(d){var p=String(d).split("-");return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"long",year:"numeric"})}
 function hTime(t){t=Math.max(0,+t||0);return trFmt(t*1000)+(t<3600?" Min.":" Std.")}
 function drawHist(){
+  drawShr();
   var n=hAll?hist.length:Math.min(5,hist.length);
   $("histl").textContent=isCoach?"Deine eigene Trainingshistorie":"Trainingshistorie";
   $("hist").innerHTML=hist.length?hist.slice(0,n).map(function(h){
@@ -864,7 +888,7 @@ function cDraw(){
 function cLoad(id,q){
   $("chl").textContent="Trainingshistorie von "+athName();
   if(!$("chlist").innerHTML)$("chlist").innerHTML='<div class="mut">Wird geladen …</div>';
-  sb("rpc/customer_history",{method:"POST",body:{p_customer:id}}).then(function(w){if(q===ownSeq){cHist=hClean(w);cDraw()}},
+  sb("rpc/customer_history",{method:"POST",body:{p_customer:id}}).then(function(w){if(q!==ownSeq)return;if(w&&w.status){cHist=[];$("chlist").innerHTML='<div class="mut">'+(w.status==="nein"?"Dieser Kunde teilt seine Trainingshistorie nicht mit dir.":"Dieser Kunde hat noch nicht zugestimmt, seine Trainingshistorie mit dir zu teilen. Die App fragt ihn nach seinem nächsten Training.")+'</div>';return}cHist=hClean(w);cDraw()},
     function(){if(q===ownSeq){cHist=[];$("chlist").innerHTML='<div class="mut">Die Trainingshistorie ist gerade nicht erreichbar. Prüfe deine Verbindung.</div>'}});
 }
 $("chlist").addEventListener("click",function(e){
@@ -919,7 +943,7 @@ $("hist").addEventListener("click",function(e){
     hDel="";hist=hist.filter(function(x){return x.id!==id});hSave();$("histi").textContent="Training gelöscht.";
   }
 });
-function trClose(){if(trn&&trn.e)histPut();clearInterval(trInt);trFree();trn=null;trSave();$("trn").className="hide";document.body.style.overflow="";drawWk()}
+function trClose(){if(trn&&trn.e)histPut();clearInterval(trInt);trFree();trn=null;trSave();$("trn").className="hide";document.body.style.overflow="";drawWk();if(!konto||konto.v)shAsk()}
 $("tre").onclick=function(){
   if(!trn)return;
   if(trn.e){trClose();return}
@@ -1439,7 +1463,7 @@ function coachOn(){
 }
 /* Konto: Profil, eigene Plaene, eingefuegte Plaene, Haken und Video-Links liegen als ein Datensatz in "accounts".
    Lokal bleibt eine Kopie, damit die App auch ohne Netz laeuft. konto = {u: Benutzer, v: letzter Stand vom Server, d: noch nicht hochgeladen} */
-var AK=["plans","profil","nachrichtplaene","done","vlinks","historie"],konto=null,accT=0,accN=0,accQ=Promise.resolve();
+var AK=["plans","profil","nachrichtplaene","done","vlinks","historie","teilen"],konto=null,accT=0,accN=0,accQ=Promise.resolve();
 try{konto=JSON.parse(localStorage.getItem("konto")||"null")}catch(e){}
 function kontoSet(k){konto=k;try{if(k)localStorage.setItem("konto",JSON.stringify(k));else localStorage.removeItem("konto")}catch(e){}}
 function accPut(k,v){localStorage.setItem(k,v);accN++;if(konto){konto.d=1;kontoSet(konto)}clearTimeout(accT);accT=setTimeout(accSync,700)}
@@ -1453,11 +1477,11 @@ function accMerge(a,b){
   function li(x){return Array.isArray(x)?x:[]}
   function un(k){var h={};li(a[k]).forEach(function(x){h[x.name]=1});return li(a[k]).concat(li(b[k]).filter(function(x){return !h[x.name]}))}
   var p={};["name","goal","code"].forEach(function(f){p[f]=(a.profil&&a.profil[f])||(b.profil&&b.profil[f])||""});
-  return {plans:un("plans"),nachrichtplaene:un("nachrichtplaene"),profil:p,done:Object.assign({},b.done,a.done),vlinks:Object.assign({},b.vlinks,a.vlinks),historie:hMerge(li(a.historie),li(b.historie))};
+  return {plans:un("plans"),nachrichtplaene:un("nachrichtplaene"),profil:p,done:Object.assign({},b.done,a.done),vlinks:Object.assign({},b.vlinks,a.vlinks),historie:hMerge(li(a.historie),li(b.historie)),teilen:!a.teilen||(b.teilen&&b.teilen.m>a.teilen.m)?b.teilen||null:a.teilen};
 }
 function accApply(d){
   AK.forEach(function(k){try{if(d[k])localStorage.setItem(k,JSON.stringify(d[k]));else localStorage.removeItem(k)}catch(e){}});
-  var oc=prof.code||"";prof=d.profil||{};msgPlans=d.nachrichtplaene||[];wkDone=d.done||{};hist=Array.isArray(d.historie)?d.historie:[];drawHist();
+  var oc=prof.code||"";prof=d.profil||{};msgPlans=d.nachrichtplaene||[];wkDone=d.done||{};hist=Array.isArray(d.historie)?d.historie:[];teilen=d.teilen||null;drawHist();
   if((prof.code||"")!==oc){setCo([]);coListen()}
   drawProf();drawCo();drawSaved();if(!$("exlist").querySelector("details[open]"))drawEx2();
 }
@@ -1476,7 +1500,7 @@ function accRun(){
     if(x&&!konto.d)return true;
     var n=accN,v=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
     return sb("accounts?on_conflict=user_id",{method:"POST",body:{user_id:u,doc:accLocal(),ver:v},prefer:"resolution=merge-duplicates,return=minimal"}).then(function(){konto.v=v;konto.d=n===accN?0:1;kontoSet(konto);return !konto.d});
-  }).then(function(ok){accState(ok);return ok},function(){accState(!konto||!konto.d);return !konto||!konto.d});
+  }).then(function(ok){accState(ok);shAsk();return ok},function(){accState(!konto||!konto.d);return !konto||!konto.d});
 }
 addEventListener("online",function(){if(ses)accSync()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&ses)accSync()});
