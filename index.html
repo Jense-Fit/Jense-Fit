@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Jense–Fit">
 <meta name="application-name" content="Jense–Fit">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(location.protocol==="http:"&&/(^|\.)jense-fit\.de$/.test(location.hostname))location.replace("https:"+location.href.slice(5))</script>
 <script src="jspdf.umd.min.js"></script>
 <script>try{var md=localStorage.getItem("modus");if(md==="light"||md==="dark")document.documentElement.setAttribute("data-mode",md)}catch(e){}try{if(!localStorage.getItem("trainer_session"))document.documentElement.className="locked"}catch(e){document.documentElement.className="locked"}</script>
 <style>
@@ -1122,7 +1123,7 @@ var prof={},coPlans=[],coUnsub=null,coSeq=0;
 try{prof=JSON.parse(localStorage.getItem("profil")||"{}")||{}}catch(e){}
 try{coPlans=JSON.parse(localStorage.getItem("trainerplaene")||"[]")||[]}catch(e){}
 /* Plan-Nachricht: der Plan steckt komplett im Text, ohne Datenbank und ohne Anmeldung. */
-var APP="https://jense-fit.github.io/Jense-Fit/",msgPlans=[];
+var APP="https://www.jense-fit.de/",msgPlans=[];
 try{msgPlans=JSON.parse(localStorage.getItem("nachrichtplaene")||"[]")||[]}catch(e){}
 function msgStore(){try{accPut("nachrichtplaene",JSON.stringify(msgPlans));return true}catch(e){return false}}
 function coAll(){return coPlans.concat(msgPlans)}
