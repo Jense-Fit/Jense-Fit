@@ -1069,6 +1069,7 @@ function fillSels(want){
 var ownP=[],ownSeq=0;
 function ownLoad(){
   var q=++ownSeq,id=cAid,on=isCoach&&athReg(id);
+  $("histw").classList.toggle("hide",isCoach&&id!=="self");
   $("ownw").classList.toggle("hide",!on);if(!on){ownP=[];cHist=[];$("ownlist").innerHTML=$("chlist").innerHTML="";return}
   cLoad(id,q);
   $("ownl").textContent="Eigene Pläne von "+athName();
