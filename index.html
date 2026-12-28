@@ -691,8 +691,11 @@ function amGo(a,q,s,f){
   trn.am={k:k,a:a,q:q,f:f||"AMRAP",s:s,e:s+q*6e4};if(trn.z)delete trn.z[k];trLast=99;trSave();
   amIdx(pl.b,q,f).forEach(function(i){delete wkDone[pl.k+i]});rdPut(k,0);trTone(440,60);trTick();
 }
+/* volle Minuten eines laufenden EMOM */
+function emMin(m){return Math.max(0,Math.min(m.q,Math.floor(((trn.e||Date.now())-m.s)/6e4)))}
 function amEnd(full){
-  var m=trn.am;if(!m)return;trn.am=null;trn.z=trn.z||{};trn.z[m.k]=full?1:2;trSave();
+  var m=trn.am;if(!m)return;trn.am=null;trn.z=trn.z||{};trn.z[m.k]=full?1:2;
+  if(m.f==="EMOM"){trn.mn=trn.mn||{};trn.mn[m.k]=full?m.q:emMin(m)}trSave();
   if(full){beep();var pl=trn.p[m.a];amIdx(pl.b,m.q,m.f).forEach(function(i){wkDone[pl.k+i]=1});doneSave()}else trDraw();
 }
 function amHtml(a,q,pl,many){
@@ -772,7 +775,8 @@ function trStart(){
   trOpen();drawWk();
 }
 /* Trainingshistorie: ein Eintrag je beendetem Training, im Konto unter "historie".
-   {id, m: zuletzt geaendert, d: Datum ISO, t: Sekunden, n: Plan, x: [{n,eq,ok, s:[[Wdh,kg]] | rn,rd: Runden gesamt/geschafft, de: Text}], a: [{q: Minuten, r: Runden}] AMRAP, no: Notiz} */
+   {id, m: zuletzt geaendert, d: Datum ISO, t: Sekunden, n: Plan, x: [{n,eq,ok, s:[[Wdh,kg]] | rn,rd: Runden gesamt/geschafft, de: Text}], a: [{q: Minuten, r: Runden}] AMRAP bzw. {f:"EMOM", r: volle Minuten}, no: Notiz}.
+   Gespeichert wird das ganze Training, damit man es nachtraeglich berichtigen kann; angezeigt wird nur Geschafftes (hRows) */
 var hist=[],hAll=false,hEd=null,hDel="";try{hist=JSON.parse(localStorage.getItem("historie")||"[]");if(!Array.isArray(hist))hist=[]}catch(e){}
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function hSort(a){return a.sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:x.id<y.id?1:-1})}
@@ -790,6 +794,11 @@ function histPut(){
       x.push(o);
     });
     amQs(pl.b).forEach(function(q){var n=rdN(amK(pl.k,q));if(n)ok++;a.push({q:q,r:n})});
+    amQs(pl.b,"EMOM").forEach(function(q){
+      var k=amK(pl.k,q,"EMOM"),m=trn.am,n=m&&m.k===k?emMin(m):(trn.mn||{})[k]||0;
+      if(!n&&amIdx(pl.b,q,"EMOM").every(function(i){return wkDone[pl.k+i]}))n=q;
+      if(n)ok++;a.push({f:"EMOM",q:q,r:n});
+    });
   });
   var old=hist.filter(function(h){return h.id===trn.id})[0];
   if(!ok&&t<60&&!old)return 0;
@@ -803,9 +812,9 @@ function drawHist(){
   var n=hAll?hist.length:Math.min(5,hist.length);
   $("histl").textContent=isCoach?"Deine eigene Trainingshistorie":"Trainingshistorie";
   $("hist").innerHTML=hist.length?hist.slice(0,n).map(function(h){
-    var x=h.x||[],ok=x.filter(function(z){return z.ok}).length,am=(h.a||[]).filter(function(z){return z.r}).map(function(z){return " · AMRAP "+(+z.q)+" Min.: "+(+z.r)+(+z.r===1?" Runde":" Runden")}).join("");
-    return '<div class="blk"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(hDate(h.d))+'</b><b style="white-space:nowrap;font-variant-numeric:tabular-nums">'+hTime(h.t)+'</b></div><div>'+esc(h.n)+'</div><div class="mut">'+ok+" von "+x.length+(x.length===1?" Übung":" Übungen")+" erledigt"+am+'</div>'+(h.no?'<div class="mut">Notiz: '+esc(h.no)+'</div>':'')+
-    '<div class="acts"><button class="btn sec" data-he="'+esc(h.id)+'">Bearbeiten</button><button class="btn sec" data-hd="'+esc(h.id)+'">'+(hDel===h.id?"Wirklich löschen?":"Löschen")+'</button></div></div>';
+    var c=hClean([h])[0];if(!c)return "";
+    return '<div class="blk">'+hHead(c)+(h.no?'<div class="mut">Notiz: '+esc(h.no)+'</div>':'')+
+    '<div class="acts">'+hBtn(c)+'<button class="btn sec" data-he="'+esc(h.id)+'">Bearbeiten</button><button class="btn sec" data-hd="'+esc(h.id)+'">'+(hDel===h.id?"Wirklich löschen?":"Löschen")+'</button></div>'+hDet(c)+'</div>';
   }).join("")+(hist.length>5?'<button class="btn sec" data-ha="1" style="width:100%;padding:11px;margin-top:4px">'+(hAll?"Weniger anzeigen":"Alle "+hist.length+" Trainings anzeigen")+'</button>':''):'<div class="mut">Noch keine Trainings. Starte eines unter „Woche“. Nach „Training beenden“ steht es hier mit deiner Zeit.</div>';
 }
 /* Historie eines Kunden in der Trainer-Ansicht, nur ansehen. Die Daten kommen vom Kunden, daher erst auf bekannte Felder bringen */
@@ -816,19 +825,40 @@ function hClean(w){
   function li(v){return Array.isArray(v)?v.filter(function(z){return z&&typeof z==="object"}).slice(0,200):[]}
   return hSort(li(w).filter(function(h){return /^\d{4}-\d{2}-\d{2}$/.test(h.d)}).map(function(h){return {id:t(h.id),d:h.d,t:n(h.t),n:t(h.n),
     x:li(h.x).map(function(x){return {n:t(x.n),eq:t(x.eq),ok:x.ok?1:0,de:t(x.de),rn:n(x.rn),rd:n(x.rd),s:li(x.s).map(function(z){return [n(z[0]),n(z[1])]})}}),
-    a:li(h.a).map(function(z){return {q:n(z.q),r:n(z.r)}})}}));
+    a:li(h.a).map(function(z){return {f:z.f==="EMOM"?"EMOM":"",q:n(z.q),r:n(z.r)}})}}));
 }
-function hDet(h){
-  return h.x.map(function(x){return '<div class="hx"><b>'+(x.ok?"✓ ":"– ")+esc(x.n)+'</b> <span class="mut">· '+esc(x.eq)+(x.ok?"":" · nicht erledigt")+'</span>'+(x.de?'<div class="mut">'+esc(x.de)+'</div>':'')+
-    (x.s.length?'<div class="mut">'+x.s.map(function(z){return z[1]?z[0]+" × "+z[1]+" kg":z[0]+" Wdh."}).join(" · ")+'</div>':'')+(x.rn?'<div class="mut">'+x.rd+" von "+x.rn+(x.rn===1?" Runde":" Runden")+' geschafft</div>':'')+'</div>'}).join("")+
-    h.a.map(function(z){return '<div class="hx"><b>AMRAP '+z.q+' Min.: '+rdT(z.r)+'</b></div>'}).join("");
+/* Nur Geschafftes als [Name, Zusatz, Einzelheiten]; Uebungen eines AMRAP/EMOM stehen in dessen Zeile */
+function hRows(h){
+  var o=[];
+  function rn(n){return n+(n===1?" Runde":" Runden")}
+  function grp(x){return h.a.filter(function(z){return x.de.indexOf((z.f||"AMRAP")+" "+z.q+" Min.")===0})[0]}
+  h.x.forEach(function(x){
+    if(grp(x)||(!x.ok&&!x.rd))return;
+    var d=x.de;
+    if(x.rn){
+      var n=x.ok?x.rn:Math.min(x.rn,x.rd);
+      d=d.replace(/^\d+ Runden?/,rn(n)).replace(/\d+(?: · \d+)+/g,function(l){var p=l.split(" · ");return p.length===x.rn?p.slice(0,n).join(" · "):l});
+      o.push([x.n,rn(n),x.eq+" · "+d]);
+    }else o.push([x.n,"",x.eq+(x.s.length?" · "+x.s.map(function(z){return z[1]?z[0]+" × "+z[1]+" kg":z[0]+" Wdh."}).join(" · "):d?" · "+d:"")]);
+  });
+  h.a.forEach(function(z){
+    var l=h.x.filter(function(x){return grp(x)===z});if(!z.r&&!l.some(function(x){return x.ok}))return;
+    o.push([(z.f||"AMRAP")+" "+z.q+" Min.",z.r?(z.f?z.r+(z.r===1?" Minute":" Minuten"):rn(z.r)):"",l.map(function(x){return x.n+" ("+x.eq+")"}).join(", ")]);
+  });
+  return o;
+}
+function hDet(h){return '<div class="hide" style="margin-top:10px">'+hRows(h).map(function(r){return '<div class="hx"><b>'+esc(r[0])+(r[1]?": "+esc(r[1]):"")+'</b><div class="mut">'+esc(r[2])+'</div></div>'}).join("")+'</div>'}
+function hBtn(h){return hRows(h).length?'<button class="btn sec" data-cd="1" aria-expanded="false">Details</button>':''}
+function hTog(e){
+  var b=e.target.closest("[data-cd]");if(!b)return false;
+  var h=b.closest(".blk").lastElementChild.classList.toggle("hide");b.textContent=h?"Details":"Schließen";b.setAttribute("aria-expanded",String(!h));return true;
 }
 function hHead(h){
-  var ok=h.x.filter(function(z){return z.ok}).length,am=h.a.filter(function(z){return z.r}).map(function(z){return " · AMRAP "+z.q+" Min.: "+z.r+(z.r===1?" Runde":" Runden")}).join("");
-  return '<div style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(hDate(h.d))+'</b><b style="white-space:nowrap;font-variant-numeric:tabular-nums">'+hTime(h.t)+'</b></div><div>'+esc(h.n)+'</div><div class="mut">'+ok+" von "+h.x.length+(h.x.length===1?" Übung":" Übungen")+" erledigt"+am+'</div>';
+  var l=hRows(h).map(function(r){return r[0]+(r[1]?" ("+r[1]+")":"")}).join(", ");
+  return '<div style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(hDate(h.d))+'</b><b style="white-space:nowrap;font-variant-numeric:tabular-nums">'+hTime(h.t)+'</b></div><div>'+esc(h.n)+'</div><div class="mut">'+(l?"Geschafft: "+esc(l):"Keine Übung abgehakt")+'</div>';
 }
 function cDraw(){
-  $("chlist").innerHTML=cHist.length?cHist.slice(0,cAll?cHist.length:5).map(function(h,i){return '<div class="blk">'+hHead(h)+'<div class="acts"><button class="btn sec" data-cd="'+i+'" aria-expanded="false">Details</button></div><div class="hide" style="margin-top:10px">'+hDet(h)+'</div></div>'}).join("")+
+  $("chlist").innerHTML=cHist.length?cHist.slice(0,cAll?cHist.length:5).map(function(h,i){return '<div class="blk">'+hHead(h)+'<div class="acts">'+hBtn(h)+'</div>'+hDet(h)+'</div>'}).join("")+
     (cHist.length>5?'<button class="btn sec" data-ca="1" style="width:100%;padding:11px;margin-top:4px">'+(cAll?"Weniger anzeigen":"Alle "+cHist.length+" Trainings anzeigen")+'</button>':''):'<div class="mut">Dieser Kunde hat noch kein Training abgeschlossen.</div>';
 }
 function cLoad(id,q){
@@ -840,7 +870,7 @@ function cLoad(id,q){
 $("chlist").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   if(b.hasAttribute("data-ca")){cAll=!cAll;cDraw();return}
-  var h=b.closest(".blk").lastElementChild.classList.toggle("hide");b.textContent=h?"Details":"Schließen";b.setAttribute("aria-expanded",String(!h));
+  hTog(e);
 });
 function hOpen(id){
   var h=hist.filter(function(x){return x.id===id})[0];if(!h)return;
@@ -850,7 +880,7 @@ function hOpen(id){
     return '<div class="hx"><label class="hc"><input type="checkbox" data-ho="'+i+'"'+(x.ok?" checked":"")+'><span>'+esc(x.n)+' <span class="mut">· '+esc(x.eq)+'</span></span></label>'+(x.de?'<div class="mut">'+esc(x.de)+'</div>':'')+
       (x.s||[]).map(function(z,j){return '<div class="srow"><span class="mut">Satz '+(j+1)+'</span>'+f('data-hr="'+i+','+j+'"',z[0],"Wdh.",x.n+", Satz "+(j+1)+", Wiederholungen")+f('data-hk="'+i+','+j+'"',z[1],"kg",x.n+", Satz "+(j+1)+", Gewicht",1)+'</div>'}).join("")+
       (x.rn?'<div class="srow"><span class="mut">Geschafft</span>'+f('data-hn="'+i+'" max="'+(+x.rn)+'"',x.rd,"von "+(+x.rn)+(x.rn===1?" Runde":" Runden"),x.n+", geschaffte Runden")+'</div>':'')+'</div>';
-  }).join("")+(h.a||[]).map(function(z,i){return '<div class="hx"><b>AMRAP '+(+z.q)+' Min.</b><div class="srow"><span class="mut">Geschafft</span>'+f('data-ha="'+i+'"',z.r,"Runden","AMRAP, geschaffte Runden")+'</div></div>'}).join("");
+  }).join("")+(h.a||[]).map(function(z,i){return '<div class="hx"><b>'+(z.f==="EMOM"?"EMOM ":"AMRAP ")+(+z.q)+' Min.</b><div class="srow"><span class="mut">Geschafft</span>'+f('data-ha="'+i+'"',z.r,z.f==="EMOM"?"Minuten":"Runden",z.f==="EMOM"?"EMOM, geschaffte Minuten":"AMRAP, geschaffte Runden")+'</div></div>'}).join("");
   $("hsheet").className="sheet";$("hsheet").firstElementChild.scrollTop=0;
 }
 function hClose(){$("hsheet").className="sheet hide";hEd=null}
@@ -873,12 +903,13 @@ $("hok").onclick=function(){
   all("data-hr",function(p,v){h.x[+p[0]].s[+p[1]][0]=Math.round(v)});
   all("data-hk",function(p,v){h.x[+p[0]].s[+p[1]][1]=v});
   all("data-hn",function(p,v){var x=h.x[+p[0]];x.rd=Math.min(x.rn,Math.round(v))});
-  all("data-ha",function(p,v){h.a[+p[0]].r=Math.round(v)});
+  all("data-ha",function(p,v){var z=h.a[+p[0]];z.r=Math.round(v);if(z.f==="EMOM")z.r=Math.min(z.q,z.r)});
   hist=hist.filter(function(x){return x.id!==hEd}).concat([h]);
   if(!hSave()){$("herr").textContent="Speichern war nicht möglich.";return}
   hClose();$("histi").textContent="Training gespeichert.";
 };
 $("hist").addEventListener("click",function(e){
+  if(hTog(e))return;
   var b=e.target.closest("[data-he],[data-hd],[data-ha]");if(!b)return;$("histi").textContent="";
   if(b.hasAttribute("data-he"))hOpen(b.getAttribute("data-he"));
   else if(b.hasAttribute("data-ha")){hAll=!hAll;drawHist()}
