@@ -380,12 +380,12 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div id="cust">
 <div class="mut">Lege dein Profil an und erstelle eigene Pläne. Beides wird in deinem Konto gespeichert. Deine eigenen Pläne kann auch dein Trainer ansehen, deine Trainingshistorie nur, wenn du zustimmst. Andere Kunden sehen davon nichts.</div>
 <div class="blk" id="a2hs" style="margin-top:10px"><b>App auf den Homescreen legen</b><div class="mut">iPhone: In Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen. Android: Im Menü von Chrome „Zum Startbildschirm hinzufügen“ wählen. Öffne die App danach über das Symbol und melde dich dort an.</div></div>
-<label>Profilbild (optional, sieht dein Trainer)</label>
+<div id="pbw" style="margin-bottom:10px"><label id="pbl">Profilbild (optional, sieht dein Trainer)</label>
 <div style="display:flex;align-items:center;gap:14px"><img id="pb" class="hide" alt="Dein Profilbild"><div id="pbe"><svg class="ic"><use href="#i-user"/></svg></div>
 <div class="acts" style="margin:0"><button class="btn sec" id="pbu">Bild auswählen</button><button class="btn sec hide" id="pbd">Entfernen</button></div></div>
 <input type="file" id="pbf" accept="image/*" class="hide" aria-label="Profilbild auswählen">
 <div id="pbo" class="hide" style="margin-top:6px"><div class="mut">Dieses Bild siehst bisher nur du.</div><button class="btn sec" id="pbs" style="margin-top:6px">Auch meinem Trainer zeigen</button></div>
-<div class="mut" id="pbi" role="status" style="margin-top:6px"></div>
+<div class="mut" id="pbi" role="status" style="margin-top:6px"></div></div>
 <label for="prn">Benutzername (sieht dein Trainer)</label><input id="prn" maxlength="30" autocomplete="nickname" spellcheck="false" placeholder="3 bis 30 Zeichen">
 <label for="prg">Trainingsziel (optional)</label><input id="prg" maxlength="140" placeholder="z. B. Kraft aufbauen">
 <label for="pmt">Plan-Nachricht von deinem Trainer einfügen</label>
@@ -1433,11 +1433,12 @@ function pbUrl(){return pbOk(bild&&bild.d)}
 function pbOk(d){return typeof d==="string"&&d.length<150000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d)?d:""}
 function drawPb(){
   var u=pbUrl();["pb","pbh"].forEach(function(i){if(u)$(i).src=u;else $(i).removeAttribute("src")});
-  $("pb").classList.toggle("hide",!u);$("pbe").classList.toggle("hide",!!u);$("pbd").classList.toggle("hide",!u);$("pbh").classList.toggle("hide",!u||isCoach);
+  $("pb").classList.toggle("hide",!u);$("pbe").classList.toggle("hide",!!u);$("pbd").classList.toggle("hide",!u);$("pbh").classList.toggle("hide",!u);
   $("pbu").textContent=u?"Anderes Bild":"Bild auswählen";
-  $("pbo").classList.toggle("hide",!u||bild.t===1);
+  $("pbo").classList.toggle("hide",!u||isCoach||bild.t===1);
+  $("pbl").textContent=isCoach?"Dein Profilbild (optional, nur für dich sichtbar)":"Profilbild (optional, sieht dein Trainer)";
 }
-function pbSet(d){bild={d:d,m:Date.now(),t:1};var ok=true;try{accPut("bild",JSON.stringify(bild))}catch(e){ok=false}drawPb();$("pbi").textContent=!ok?"Das Bild konnte nicht gespeichert werden.":d?"Profilbild gespeichert.":"Profilbild entfernt."}
+function pbSet(d){bild={d:d,m:Date.now(),t:isCoach?0:1};var ok=true;try{accPut("bild",JSON.stringify(bild))}catch(e){ok=false}drawPb();$("pbi").textContent=!ok?"Das Bild konnte nicht gespeichert werden.":d?"Profilbild gespeichert.":"Profilbild entfernt."}
 $("pbu").onclick=function(){$("pbf").click()};
 $("pbd").onclick=function(){pbSet("")};
 $("pbs").onclick=function(){var u=pbUrl();if(u){pbSet(u);$("pbi").textContent="Dein Trainer sieht dein Profilbild jetzt."}};
@@ -1501,6 +1502,8 @@ function nameMsg(x){return x==="taken"?"Dieser Benutzername ist schon vergeben. 
 function nameGet(t){return sbFetch("/rest/v1/profiles?select=username",{token:t}).then(function(w){return w&&w[0]?w[0].username:""})}
 function role(c){
   isCoach=c;
+  /* ein Bildfeld fuer beide Ansichten */
+  if(c)$("coach").insertBefore($("pbw"),$("coach").firstChild);else $("cust").insertBefore($("pbw"),document.querySelector('label[for="prn"]'));
   $("navk").textContent=c?"Kunden":"Profil";$("ttitle").textContent=c?"Kunden":"Mein Profil";
   $("cust").classList.toggle("hide",c);$("coach").classList.toggle("hide",!c);$("tforw").classList.toggle("hide",!c);$("tll").classList.toggle("hide",!c);
   $("tsave").textContent=c?"Aktuellen Plan hier speichern":"Aktuellen Plan speichern";
