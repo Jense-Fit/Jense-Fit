@@ -147,7 +147,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 [data-mode="light"] .card ::placeholder{color:#5b6472}
 [data-mode="light"] .card :is(.btn:not(.sec),.chip.on){background:#fb923c;border-color:#fb923c}
 #modeb{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
-.top>div:nth-of-type(1){min-width:0}#pbh{border-radius:50%;object-fit:cover;flex:none}#pb,#pbe{width:84px;height:84px;border-radius:50%;flex:none;border:2px solid var(--ac);object-fit:cover}#pbe{display:flex;align-items:center;justify-content:center;border-style:dashed;border-color:var(--bd);color:var(--mut)}#pbe.hide{display:none}#pbe .ic{width:36px;height:36px}
+.top>div:nth-of-type(1){min-width:0}#pbh{border-radius:50%;object-fit:cover;flex:none}#pb,#pbe,#cpb{width:84px;height:84px;border-radius:50%;flex:none;border:2px solid var(--ac);object-fit:cover}#pbe{display:flex;align-items:center;justify-content:center;border-style:dashed;border-color:var(--bd);color:var(--mut)}#pbe.hide{display:none}#pbe .ic{width:36px;height:36px}
 #whoami{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:400px){.top{gap:9px}.top h1{font-size:1.08rem}}
 </style>
@@ -318,7 +318,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <label>1. Verantwortlich</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Jens Böckmann, In den Barkwiesen 28, 33613 Bielefeld, E-Mail: <a href="mailto:jense-fit@gmx.de" style="color:inherit">jense-fit@gmx.de</a></div>
 <label>2. Das Wichtigste in Kürze</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">Für die App brauchst du ein Konto mit E-Mail-Adresse, Passwort und Benutzernamen. Dein Profil und deine Pläne werden in einer Datenbank in Frankfurt am Main gespeichert. Ich sehe als dein Trainer deinen Benutzernamen, deine eigenen Pläne und, wenn du zustimmst, deine Trainingshistorie, andere Kunden sehen davon nichts. Die App setzt keine Cookies ein und enthält weder Werbung noch Analyse- oder Tracking-Dienste. Dein Konto kannst du jederzeit selbst löschen.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">Für die App brauchst du ein Konto mit E-Mail-Adresse, Passwort und Benutzernamen. Dein Profil und deine Pläne werden in einer Datenbank in Frankfurt am Main gespeichert. Ich sehe als dein Trainer deinen Benutzernamen, dein Profilbild, deine eigenen Pläne und, wenn du zustimmst, deine Trainingshistorie, andere Kunden sehen davon nichts. Die App setzt keine Cookies ein und enthält weder Werbung noch Analyse- oder Tracking-Dienste. Dein Konto kannst du jederzeit selbst löschen.</div>
 <label>3. Aufruf der App</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Die App wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA). Beim Aufruf erhält GitHub technisch notwendige Daten, vor allem deine IP-Adresse, und speichert sie nach eigenen Angaben zu Sicherheitszwecken. Wie lange, legt GitHub fest.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist die sichere und zuverlässige Bereitstellung der App. Dabei können Daten in die USA übertragen werden. GitHub ist nach eigenen Angaben nach dem EU-U.S. Data Privacy Framework zertifiziert und nutzt außerdem Standardvertragsklauseln der EU-Kommission. Näheres steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener" style="color:inherit">Datenschutzerklärung von GitHub</a>.</div>
@@ -327,7 +327,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Ich brauche diese Daten, um dir das Konto bereitzustellen, deine Pläne auf allen deinen Geräten verfügbar zu machen und dich beim Training zu betreuen. Nutzt du „Passwort vergessen“, wird deine E-Mail-Adresse verwendet, um dir einen Link zu schicken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Die Daten bleiben gespeichert, bis du dein Konto löschst. Das geht jederzeit im Tab „Profil“ über „Konto löschen“.</div>
 <label>5. Was ich als Trainer sehe</label>
-<div class="mut" style="font-size:.9rem;margin-bottom:6px">In meiner Trainer-Ansicht sehe ich deinen Benutzernamen und die Pläne, die du selbst erstellst. Deine Pläne kann ich ansehen, als PDF ausgeben und als Vorlage für einen neuen Plan nutzen, dein Original ändere ich nicht. Dein Feedback zu eigenen Plänen, dein Profilbild, die Haken in deiner Wochenansicht und die Notizen in deiner Trainingshistorie zeigt mir die App nicht an. Als Betreiber der Datenbank habe ich technisch dennoch Zugriff auf alle Kontodaten außer deinem Passwort und nutze ihn nur, wenn es für Betrieb, Fehlersuche oder deine Anfragen nötig ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
+<div class="mut" style="font-size:.9rem;margin-bottom:6px">In meiner Trainer-Ansicht sehe ich deinen Benutzernamen, dein Profilbild, falls du eines hochlädst, und die Pläne, die du selbst erstellst. Deine Pläne kann ich ansehen, als PDF ausgeben und als Vorlage für einen neuen Plan nutzen, dein Original ändere ich nicht. Dein Feedback zu eigenen Plänen, die Haken in deiner Wochenansicht und die Notizen in deiner Trainingshistorie zeigt mir die App nicht an. Als Betreiber der Datenbank habe ich technisch dennoch Zugriff auf alle Kontodaten außer deinem Passwort und nutze ihn nur, wenn es für Betrieb, Fehlersuche oder deine Anfragen nötig ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</div>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Deine Trainingshistorie (Datum, Dauer, geschaffte Übungen, Wiederholungen, Gewichte und Runden, auch von früheren Trainings) sehe ich nur, wenn du in der App zustimmst. So kann ich dein Training besser planen. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und, soweit sich daraus Angaben zu deiner Gesundheit ergeben, Art. 9 Abs. 2 lit. a DSGVO. Die Zustimmung ist freiwillig, ohne sie kannst du die App genauso nutzen. Du kannst sie jederzeit im Tab „Profil“ mit „Nicht mehr teilen“ für die Zukunft widerrufen, dann sehe ich die Historie nicht mehr. Die App speichert deine Entscheidung mit Zeitpunkt in deinem Konto.</div>
 <label>6. Trainingspläne, die ich für dich schreibe</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Wenn ich dich trainiere, speichere ich deinen Namen oder Benutzernamen, deine Trainingspläne und von mir notiertes Feedback. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag oder dessen Vorbereitung). Pläne, die deinem Konto zugeordnet sind, werden mit deinem Konto gelöscht. Alle anderen lösche ich, wenn ich sie für die Betreuung nicht mehr brauche und keine gesetzlichen Aufbewahrungspflichten bestehen.</div>
@@ -380,10 +380,11 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div id="cust">
 <div class="mut">Lege dein Profil an und erstelle eigene Pläne. Beides wird in deinem Konto gespeichert. Deine eigenen Pläne kann auch dein Trainer ansehen, deine Trainingshistorie nur, wenn du zustimmst. Andere Kunden sehen davon nichts.</div>
 <div class="blk" id="a2hs" style="margin-top:10px"><b>App auf den Homescreen legen</b><div class="mut">iPhone: In Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen. Android: Im Menü von Chrome „Zum Startbildschirm hinzufügen“ wählen. Öffne die App danach über das Symbol und melde dich dort an.</div></div>
-<label>Profilbild (optional, nur für dich sichtbar)</label>
+<label>Profilbild (optional, sieht dein Trainer)</label>
 <div style="display:flex;align-items:center;gap:14px"><img id="pb" class="hide" alt="Dein Profilbild"><div id="pbe"><svg class="ic"><use href="#i-user"/></svg></div>
 <div class="acts" style="margin:0"><button class="btn sec" id="pbu">Bild auswählen</button><button class="btn sec hide" id="pbd">Entfernen</button></div></div>
 <input type="file" id="pbf" accept="image/*" class="hide" aria-label="Profilbild auswählen">
+<div id="pbo" class="hide" style="margin-top:6px"><div class="mut">Dieses Bild siehst bisher nur du.</div><button class="btn sec" id="pbs" style="margin-top:6px">Auch meinem Trainer zeigen</button></div>
 <div class="mut" id="pbi" role="status" style="margin-top:6px"></div>
 <label for="prn">Benutzername (sieht dein Trainer)</label><input id="prn" maxlength="30" autocomplete="nickname" spellcheck="false" placeholder="3 bis 30 Zeichen">
 <label for="prg">Trainingsziel (optional)</label><input id="prg" maxlength="140" placeholder="z. B. Kraft aufbauen">
@@ -403,7 +404,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="row"><div><input id="anew" placeholder="Name des Kunden"></div><div style="flex:none"><button class="btn" id="aadd" style="margin-top:0">Anlegen</button></div></div></div>
 <label>Kunde</label>
 <select id="tsel"></select>
-<div id="codebox" class="blk hide" style="margin-top:10px"></div>
+<div class="blk hide" id="cbw" style="margin-top:10px"><div style="display:flex;align-items:center;gap:14px"><img id="cpb" class="hide" alt=""><div id="codebox" style="min-width:0"></div></div></div>
 </div>
 <button class="btn sec" id="tsave" style="width:100%;margin-top:10px">Aktuellen Plan hier speichern</button>
 <div class="mut" id="tinfo" style="margin-top:8px"></div>
@@ -1335,9 +1336,16 @@ function sbTable(tab,idCol,base,pack,unpack){
 var planTabs={};
 function planTab(cid){return planTabs[cid]||(planTabs[cid]=sbTable("plans","key",{customer_id:cid},function(v){return {doc:v}},function(x){return x.doc}))}
 function athReg(id){return aths.some(function(x){return x.id===id&&x.reg})}
+/* Profilbild des gewaehlten Kunden; je Kunde gemerkt, bei jedem Aufruf neu geholt */
+var cPics={};
+function cPic(a){
+  function show(){var u=a?pbOk(cPics[a.id]):"";if(u){$("cpb").src=u;$("cpb").alt="Profilbild von "+a.name}else $("cpb").removeAttribute("src");$("cpb").classList.toggle("hide",!u)}
+  show();if(!a)return;
+  sb("rpc/customer_picture",{method:"POST",body:{p_customer:a.id}}).then(function(u){cPics[a.id]=u;if(cAid===a.id)show()},function(){});
+}
 function drawCode(){
   var b=$("codebox"),a=aths.filter(function(x){return x.id===cAid})[0];
-  b.classList.toggle("hide",!isCoach||!a);if(!a)return;
+  $("cbw").classList.toggle("hide",!isCoach||!a);cPic(isCoach&&a&&a.reg?a:null);if(!a)return;
   b.innerHTML=a.reg?'<b>'+esc(a.name)+' ist registriert</b><div class="mut">Pläne, die du hier speicherst, erscheinen automatisch in diesem Konto.</div>'
     :'<b>'+esc(a.name)+' hat kein Konto</b><div class="mut">Verschick gespeicherte Pläne über „Plan verschicken“. Registriert sich dein Kunde in der App, erscheint er hier als eigener Eintrag und bekommt Pläne automatisch.</div>';
 }
@@ -1419,17 +1427,20 @@ function msgTake(){
 $("pmb").onclick=msgTake;
 $("pmt").addEventListener("input",function(){$("pminfo").textContent="";if(msgDec(this.value))msgTake()});
 function uname(){return (konto&&konto.n)||prof.name||""}
-/* Profilbild: im Browser auf 256 x 256 verkleinert (entfernt auch Aufnahmeort u. Ae.), als JPEG im Konto unter "bild" = {d: Daten-URL oder "", m: Zeitpunkt} */
+/* Profilbild: im Browser auf 256 x 256 verkleinert (entfernt auch Aufnahmeort u. Ae.), als JPEG im Konto unter "bild" = {d: Daten-URL oder "", m: Zeitpunkt, t: 1 = mit dem Hinweis hochgeladen, dass der Trainer es sieht} */
 var bild=null;try{bild=JSON.parse(localStorage.getItem("bild")||"null")}catch(e){}
-function pbUrl(){var d=bild&&bild.d;return typeof d==="string"&&d.length<150000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d)?d:""}
+function pbUrl(){return pbOk(bild&&bild.d)}
+function pbOk(d){return typeof d==="string"&&d.length<150000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d)?d:""}
 function drawPb(){
   var u=pbUrl();["pb","pbh"].forEach(function(i){if(u)$(i).src=u;else $(i).removeAttribute("src")});
   $("pb").classList.toggle("hide",!u);$("pbe").classList.toggle("hide",!!u);$("pbd").classList.toggle("hide",!u);$("pbh").classList.toggle("hide",!u||isCoach);
   $("pbu").textContent=u?"Anderes Bild":"Bild auswählen";
+  $("pbo").classList.toggle("hide",!u||bild.t===1);
 }
-function pbSet(d){bild={d:d,m:Date.now()};var ok=true;try{accPut("bild",JSON.stringify(bild))}catch(e){ok=false}drawPb();$("pbi").textContent=!ok?"Das Bild konnte nicht gespeichert werden.":d?"Profilbild gespeichert.":"Profilbild entfernt."}
+function pbSet(d){bild={d:d,m:Date.now(),t:1};var ok=true;try{accPut("bild",JSON.stringify(bild))}catch(e){ok=false}drawPb();$("pbi").textContent=!ok?"Das Bild konnte nicht gespeichert werden.":d?"Profilbild gespeichert.":"Profilbild entfernt."}
 $("pbu").onclick=function(){$("pbf").click()};
 $("pbd").onclick=function(){pbSet("")};
+$("pbs").onclick=function(){var u=pbUrl();if(u){pbSet(u);$("pbi").textContent="Dein Trainer sieht dein Profilbild jetzt."}};
 $("pbf").onchange=function(){
   var f=this.files&&this.files[0];this.value="";if(!f)return;
   if(f.type&&f.type.indexOf("image/")!==0||f.size>30e6){$("pbi").textContent="Wähle bitte ein Bild mit höchstens 30 MB.";return}
