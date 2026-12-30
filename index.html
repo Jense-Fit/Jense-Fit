@@ -147,7 +147,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 [data-mode="light"] .card ::placeholder{color:#5b6472}
 [data-mode="light"] .card :is(.btn:not(.sec),.chip.on){background:#fb923c;border-color:#fb923c}
 #modeb{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
-.top>div:nth-of-type(1){min-width:0}#pbh{border-radius:50%;object-fit:cover;flex:none}#pb,#pbe,#cpb{width:84px;height:84px;border-radius:50%;flex:none;border:2px solid var(--ac);object-fit:cover}#pbe{display:flex;align-items:center;justify-content:center;border-style:dashed;border-color:var(--bd);color:var(--mut)}#pbe.hide{display:none}#pbe .ic{width:36px;height:36px}
+.top>div:nth-of-type(1){min-width:0}#pbh{border-radius:50%;object-fit:cover;flex:none}#pb,#pbe,#cpb,#tpb{width:84px;height:84px;border-radius:50%;flex:none;border:2px solid var(--ac);object-fit:cover}#tpb{width:64px;height:64px}#pbe{display:flex;align-items:center;justify-content:center;border-style:dashed;border-color:var(--bd);color:var(--mut)}#pbe.hide{display:none}#pbe .ic{width:36px;height:36px}
 #whoami{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:400px){.top{gap:9px}.top h1{font-size:1.08rem}}
 </style>
@@ -394,7 +394,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="mut" id="pminfo" role="status" style="margin-top:8px"></div>
 <button class="btn sec" id="prs" style="margin-top:12px">Profil speichern</button>
 <div class="mut" id="prinfo" role="status" style="margin-top:8px"></div>
-<label>Pläne von deinem Trainer</label>
+<div style="display:flex;align-items:center;gap:12px;margin:14px 0 8px"><img id="tpb" class="hide" alt="Dein Trainer"><label style="margin:0">Pläne von deinem Trainer</label></div>
 <div id="colist"></div>
 <label>Meine eigenen Pläne</label>
 </div>
@@ -1436,7 +1436,7 @@ function drawPb(){
   $("pb").classList.toggle("hide",!u);$("pbe").classList.toggle("hide",!!u);$("pbd").classList.toggle("hide",!u);$("pbh").classList.toggle("hide",!u);
   $("pbu").textContent=u?"Anderes Bild":"Bild auswählen";
   $("pbo").classList.toggle("hide",!u||isCoach||bild.t===1);
-  $("pbl").textContent=isCoach?"Dein Profilbild (optional, nur für dich sichtbar)":"Profilbild (optional, sieht dein Trainer)";
+  $("pbl").textContent=isCoach?"Dein Profilbild (optional, sehen deine Kunden)":"Profilbild (optional, sieht dein Trainer)";
 }
 function pbSet(d){bild={d:d,m:Date.now(),t:isCoach?0:1};var ok=true;try{accPut("bild",JSON.stringify(bild))}catch(e){ok=false}drawPb();$("pbi").textContent=!ok?"Das Bild konnte nicht gespeichert werden.":d?"Profilbild gespeichert.":"Profilbild entfernt."}
 $("pbu").onclick=function(){$("pbf").click()};
@@ -1475,9 +1475,14 @@ $("colist").addEventListener("click",function(e){
   if(p){var x=coAll()[+p.getAttribute("data-cop")];if(x)sharePdf(x.name,x.blocks,uname())}
   var dd=e.target.closest("[data-cod]");if(dd){msgPlans.splice(+dd.getAttribute("data-cod"),1);msgStore();drawCo()}
 });
+/* Bild des Trainers ueber seinen Plaenen */
+function tPic(){
+  sb("rpc/my_coach_picture",{method:"POST",body:{}}).then(function(u){u=isCoach?"":pbOk(u);if(u)$("tpb").src=u;else $("tpb").removeAttribute("src");$("tpb").classList.toggle("hide",!u)},function(){});
+}
 function coListen(){
   var q=++coSeq;
   if(isCoach||!ses)return;
+  tPic();
   if(!coPlans.length)drawCo("Pl\u00e4ne werden geladen \u2026");
   function li(p){var a=[];(p||[]).forEach(function(v){try{a.push({name:v.name,target:v.target||0,blocks:JSON.parse(v.bj||"[]"),ts:v.ts||0,wk:wkOf(v)})}catch(e){}});return a}
   sb("rpc/my_plans",{method:"POST",body:{}}).then(function(z){
