@@ -1601,9 +1601,10 @@ function genMake(o){
   });
   var gear=es.some(function(q){return q!=="Körpergewicht"}),all=pool;pool=pool.filter(function(e){return e.l<=lv});
   if(!pool.length)return null;
-  function pick(p,day,cond){
-    var c=pool.filter(function(e){return e.p===p&&day.indexOf(e.n)<0&&!(cond&&e.q==="Langhantel")});if(!c.length)return null;
-    c.forEach(function(e){e.s=(used[e.q+e.n]||0)*10+(e.q!=="Körpergewicht"||p==="c"||!gear?0:p==="r"?3:g==="kraft"||g==="muskel"?16:6)+(lv-e.l)+Math.random()*3});
+  /* p: Muster ("" = jedes ausser x), rep: Uebungen der anderen Tage duerfen wiederkommen */
+  function pick(p,day,cond,rep,low){
+    var c=pool.filter(function(e){return (p?e.p===p:e.p!=="x"||rep)&&day.indexOf(e.n)<0&&(rep||!used[e.n]&&hold.indexOf(e.n)<0)&&!(cond&&e.q==="Langhantel")});if(!c.length)return null;
+    c.forEach(function(e){e.s=(used[e.n]||0)*100+(low&&e.q!=="Körpergewicht"?30:0)+(e.q!=="Körpergewicht"||p==="c"||!gear?0:p==="r"?3:g==="kraft"||g==="muskel"?16:6)+(lv-e.l)+Math.random()*3});
     c.sort(function(a,b){return a.s-b.s});return c[0];
   }
   var nd=o.days.length?o.days:[[0],[0,3],[0,2,4],[0,1,3,4],[0,1,2,3,4],[0,1,2,3,4,5],[0,1,2,3,4,5,6]][Math.min(7,Math.max(1,o.n||3))-1];
@@ -1612,18 +1613,23 @@ function genMake(o){
   /* Wuensche: erste passende Fassung, auch ueber dem Niveau, denn sie sind ausdruecklich genannt */
   var wish=[];o.wish.forEach(function(n){
     var c=all.filter(function(e){return e.n===n}).sort(function(a,b){return b.m-a.m})[0];if(c){wish.push(c);if(c.l>lv)notes.push(n+" ist für dieses Niveau technisch anspruchsvoll.")}else notes.push(n+" passt nicht zu den übrigen Angaben und fehlt.")});
-  var thin=0,out=[],first=Math.floor(Math.random()*3);
+  var thin=0,out=[],first=Math.floor(Math.random()*3),twice=[],hold=wish.map(function(w){return w.n});
+  /* Jede Uebung nur einmal im Plan: verfuegbare Namen gleichmaessig auf die Tage verteilen */
+  var tps=nd.map(function(d,i){return foc.length?foc[i%foc.length][1]+full[i%3]:split?(i%2?"khckhc":"prsaprac"):full[(i+first)%3]});
+  function names(p,gr){var u={};pool.forEach(function(e){if((!p||e.p===p)&&(!gr||e.q!=="Körpergewicht"))u[e.n]=1});return Object.keys(u).length}
+  var cap8=Math.min(8,Math.max(3,Math.floor(names("")/nd.length))),pc={},pg={};
+  "khpsrca".split("").forEach(function(p){var z=tps.filter(function(t){return t.indexOf(p)>-1}).length;pc[p]=Math.max(1,Math.ceil(names(p)/Math.max(1,z)));pg[p]=Math.max(1,Math.ceil(names(p,1)/Math.max(1,z)))});
   nd.forEach(function(di,i){
-    var day=[],t=0,d=DAYS[di],tp=foc.length?foc[i%foc.length][1]+full[i%3]:split?(i%2?"khckhc":"prsaprac"):full[(i+first)%3];
+    var day=[],t=0,d=DAYS[di],tp=tps[i],pn={},gn={};
     var ff=o.fm.filter(function(f){return f!=="Standard"}),std=o.fm.indexOf("Standard")>-1||!o.fm.length,fin=ff.length?ff[i%ff.length]:"";
     if(!fin&&!o.fm.length){if(g==="fett"||(g==="fit"&&i%2))fin="AMRAP";else if(g==="ausd")fin=i%2?"EMOM":"AMRAP"}
-    function add(e,b){used[e.q+e.n]=(used[e.q+e.n]||0)+1;day.push(e.n);b.name=e.n;b.eq=e.q;b.d=d;out.push(b)}
+    function add(e,b){if(used[e.n]&&twice.indexOf(e.n)<0)twice.push(e.n);used[e.n]=(used[e.n]||0)+1;day.push(e.n);b.name=e.n;b.eq=e.q;b.d=d;out.push(b)}
     /* Zeit fuer den Konditionsteil zuerst abziehen */
     var ft=0;
     if(fin==="AMRAP")ft=Math.min(20,o.fm.length&&!std?bud:g==="ausd"?Math.max(10,bud*.5):Math.max(6,bud*.3));
     if(fin==="EMOM")ft=Math.min(lv?20:12,o.fm.length&&!std?bud:g==="ausd"?Math.max(8,bud*.5):Math.max(6,bud*.3));
     ft=Math.floor(ft);
-    var ws=wish.filter(function(w,j){return j%nd.length===i}),room=bud-ft,rnd=fin==="Runden",n=0;
+    var ws=wish.filter(function(w,j){return j%nd.length===i}),room=bud-ft,rnd=fin==="Runden",n=0,ps=fin==="EMOM"?(lv?"xc":"x"):"xhc",fc=ft?Math.min(ps.length,Math.max(1,cap8-2)):0;
     function std1(e){
       var c=e.p==="c"||e.p==="a",big=n<2&&!c,S,R,P;
       if(rnd){S=lv?4:3;return {fm:"Runden",rounds:S,rmin:1,rest:lv?20:30,reps:cap(e,e.p==="x"||e.p==="c"?15:lv?12:10)}}
@@ -1637,23 +1643,28 @@ function genMake(o){
     }
     function put(e){var b=std1(e),z=calc(b).t;while(b.fm==="Standard"&&t+z>room&&b.sets>2&&!n){b.sets--;delete b.sl;z=calc(b).t}delete b.sl;if(t+z>room+.01)return false;add(e,b);t+=z;n++;return true}
     ws.forEach(function(e){if(e.p!=="x"||!ft)put(e)});
-    for(var j=0;j<tp.length*2&&n<8;j++){var e=pick(tp[j%tp.length],day,false);if(e)put(e)}
+    for(var j=0;j<tp.length*2&&n<cap8-fc;j++){var q=tp[j%tp.length];if((pn[q]||0)>=pc[q])continue;var e=pick(q,day,false,false,(gn[q]||0)>=pg[q]);if(e&&put(e)){pn[q]=(pn[q]||0)+1;if(e.q!=="Körpergewicht")gn[q]=(gn[q]||0)+1}}
+    while(n<cap8-fc){var e2=pick("",day,false)||(!ft&&pick("x",day,false));if(!e2||!put(e2))break}
+    while(n+fc<3){var e3=pick("x",day,false)||pick("",day,false,true);if(!e3||!put(e3))break}
     /* uebrige Zeit: erst einen, dann (ab Mittelstufe) zwei Saetze mehr je Uebung */
     var mine=out.filter(function(b){return b.d===d});
     for(var up=0;up<(lv?2:1);up++)mine.forEach(function(b){
       var f=b.fm==="Standard"?"sets":"rounds",z0=calc(b).t;delete b.sl;if(b[f]>=(lv?5:4))return;b[f]++;var z=calc(b).t;delete b.sl;if(t+z-z0>room+.01)b[f]--;else t+=z-z0});
+    if(ft)ft=Math.max(ft,Math.min(fin==="EMOM"&&!lv?12:20,Math.floor(bud-t)));
     if(t+ft<tm*.6)thin=1;
     if(ft){
-      var ps=fin==="EMOM"?(lv?"xc":"x"):n<2?"xkpc":"xhc",cn=0;
-      ws.filter(function(e){return e.p==="x"&&day.indexOf(e.n)<0}).concat(ps.split("")).forEach(function(p){
-        if(cn>=ps.length)return;
-        var e=typeof p==="string"?pick(p,day,true)||(p==="x"?pick("h",day,true)||pick("k",day,true)||pick("c",day,true):null):p;if(!e)return;
+      if(fin!=="EMOM"&&n<2){ps="xkpc";fc=Math.min(4,Math.max(fc,cap8-n))}
+      var cn=0;
+      ws.filter(function(e){return e.p==="x"&&day.indexOf(e.n)<0}).concat(ps.split("").concat(["",""])).forEach(function(p){
+        if(cn>=fc)return;
+        var e=typeof p==="string"?pick(p,day,true)||(day.length<3?pick("",day,true)||pick("x",day,true)||pick("",day)||pick("",day,true,true):null):p;if(!e)return;
         var R=fin==="EMOM"?(ps.length>1?(e.q==="Körpergewicht"?8:6):8):lv?12:8;
         add(e,{fm:fin,min:ft,reps:cap(e,R),kg:e.k[Math.max(0,lv-1)]});cn++;
       });
     }
   });
   if(!pool.some(function(e){return e.p==="r"}))notes.push("Mit diesen Angaben passt keine Zugübung für den Rücken. Ergänze sie bei Bedarf selbst.");
+  if(twice.length)notes.push("Für "+nd.length+" Tage gibt es mit diesen Angaben zu wenige verschiedene Übungen. Es wiederholen sich: "+twice.join(", ")+". Mit mehr Equipment oder weniger Tagen vermeidest du das.");
   if(thin)notes.push("Der Plan füllt die "+tm+" Minuten nicht ganz aus. Ergänze bei Bedarf Übungen oder Sätze.");
   if(nd.length===7)notes.push("Es ist kein Ruhetag eingeplant.");
   if(o.min&&o.min!==tm)notes.push("Möglich sind 15 bis 120 Minuten pro Tag, geplant sind "+tm+".");
