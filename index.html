@@ -59,7 +59,7 @@ details.blk>summary{cursor:pointer;list-style:none}
 details.blk>summary::-webkit-details-marker{display:none}
 details.blk[open]>summary{margin-bottom:6px}
 .dh{display:inline-flex;align-items:center;gap:6px}
-.pfh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.pfh>span{min-width:0;overflow-wrap:anywhere}.pfh .chev{flex:none}.pf.c>:not(.pfh){display:none}
+.pfh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.pfh>span{flex:1;min-width:0;overflow-wrap:anywhere}.pfh .chev{flex:none}.pf.c>:not(.pfh),#histw.c>:is(#hist,#shr){display:none}
 h3.pfs{margin:14px 0 6px}.pfs .pfh{padding:6px 0;font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 .chev{width:18px;height:18px;color:var(--mut);transition:transform .15s;vertical-align:0}.chev.c{transform:rotate(-90deg)}
 h2.fold{cursor:pointer;margin:0;user-select:none;-webkit-user-select:none}
@@ -420,8 +420,8 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="mut" id="tinfo" style="margin-top:8px"></div>
 <h3 id="tll" class="pfs"><button class="pfh" data-ps="t"><svg class="ic chev"><use href="#i-chev"/></svg><span></span></button></h3>
 <div id="tlist"></div>
-<div id="histw"><label id="histl">Trainingshistorie</label><div id="shr" class="blk hide" style="margin-bottom:8px"></div><div class="mut" id="histi" role="status"></div><div id="hist"></div></div>
-<div id="ownw" class="hide"><h3 id="ownl" class="pfs"><button class="pfh" data-ps="o"><svg class="ic chev"><use href="#i-chev"/></svg><span></span></button></h3><div id="ownlist"></div><label id="chl"></label><div id="chlist"></div></div>
+<div id="histw"><h3 id="histl" class="pfs"><button class="pfh" data-ps="h"><svg class="ic chev"><use href="#i-chev"/></svg><span></span></button></h3><div id="shr" class="blk hide" style="margin-bottom:8px"></div><div class="mut" id="histi" role="status"></div><div id="hist"></div></div>
+<div id="ownw" class="hide"><h3 id="ownl" class="pfs"><button class="pfh" data-ps="o"><svg class="ic chev"><use href="#i-chev"/></svg><span></span></button></h3><div id="ownlist"></div><h3 id="chl" class="pfs"><button class="pfh" data-ps="k"><svg class="ic chev"><use href="#i-chev"/></svg><span></span></button></h3><div id="chlist"></div></div>
 <pre id="tshow" class="hide" style="margin-top:10px"></pre>
 <button class="btn sec" id="tdelath" style="margin-top:14px">Kunden löschen</button>
 <div class="mut" id="syncst" role="status" style="margin-top:12px"></div>
@@ -884,13 +884,12 @@ function histPut(){
 function hDate(d){var p=String(d).split("-");return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"long",year:"numeric"})}
 function hTime(t){t=Math.max(0,+t||0);return trFmt(t*1000)+(t<3600?" Min.":" Std.")}
 function drawHist(){
-  drawShr();
+  drawShr();pfHead();
   var n=hAll?hist.length:Math.min(5,hist.length);
-  $("histl").textContent=isCoach?"Deine eigene Trainingshistorie":"Trainingshistorie";
   $("hist").innerHTML=hist.length?hist.slice(0,n).map(function(h){
     var c=hClean([h])[0];if(!c)return "";
-    return '<div class="blk">'+hHead(c)+(h.no?'<div class="mut">Notiz: '+esc(h.no)+'</div>':'')+
-    '<div class="acts">'+hBtn(c)+'<button class="btn sec" data-he="'+esc(h.id)+'">Bearbeiten</button><button class="btn sec" data-hd="'+esc(h.id)+'">'+(hDel===h.id?"Wirklich löschen?":"Löschen")+'</button></div>'+hDet(c)+'</div>';
+    return pfRow("h|"+h.id,hHead(c),hDone(c)+(h.no?'<div class="mut">Notiz: '+esc(h.no)+'</div>':'')+
+    '<div class="acts">'+hBtn(c)+'<button class="btn sec" data-he="'+esc(h.id)+'">Bearbeiten</button><button class="btn sec" data-hd="'+esc(h.id)+'">'+(hDel===h.id?"Wirklich löschen?":"Löschen")+'</button></div>'+hDet(c));
   }).join("")+(hist.length>5?'<button class="btn sec" data-ha="1" style="width:100%;padding:11px;margin-top:4px">'+(hAll?"Weniger anzeigen":"Alle "+hist.length+" Trainings anzeigen")+'</button>':''):'<div class="mut">Noch keine Trainings. Starte eines unter „Woche“. Nach „Training beenden“ steht es hier mit deiner Zeit.</div>';
 }
 /* Historie eines Kunden in der Trainer-Ansicht, nur ansehen. Die Daten kommen vom Kunden, daher erst auf bekannte Felder bringen */
@@ -930,18 +929,22 @@ function hTog(e){
   var h=b.closest(".blk").lastElementChild.classList.toggle("hide");b.textContent=h?"Details":"Schließen";b.setAttribute("aria-expanded",String(!h));return true;
 }
 function hHead(h){
+  return '<span style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(hDate(h.d))+'</b><b style="white-space:nowrap;font-variant-numeric:tabular-nums">'+hTime(h.t)+'</b></span><span style="display:block">'+esc(h.n)+'</span>';
+}
+function hDone(h){
   var l=hRows(h).map(function(r){return r[0]+(r[1]?" ("+r[1]+")":"")}).join(", ");
-  return '<div style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(hDate(h.d))+'</b><b style="white-space:nowrap;font-variant-numeric:tabular-nums">'+hTime(h.t)+'</b></div><div>'+esc(h.n)+'</div><div class="mut">'+(l?"Geschafft: "+esc(l):"Keine Übung abgehakt")+'</div>';
+  return '<div class="mut" style="margin-top:6px">'+(l?"Geschafft: "+esc(l):"Keine Übung abgehakt")+'</div>';
 }
 function cDraw(){
-  $("chlist").innerHTML=cHist.length?cHist.slice(0,cAll?cHist.length:5).map(function(h,i){return '<div class="blk">'+hHead(h)+'<div class="acts">'+hBtn(h)+'</div>'+hDet(h)+'</div>'}).join("")+
+  pfHead();
+  $("chlist").innerHTML=cHist.length?cHist.slice(0,cAll?cHist.length:5).map(function(h){return pfRow("k|"+[h.d,h.t,h.n].join("|"),hHead(h),hDone(h)+'<div class="acts">'+hBtn(h)+'</div>'+hDet(h))}).join("")+
     (cHist.length>5?'<button class="btn sec" data-ca="1" style="width:100%;padding:11px;margin-top:4px">'+(cAll?"Weniger anzeigen":"Alle "+cHist.length+" Trainings anzeigen")+'</button>':''):'<div class="mut">Dieser Kunde hat noch kein Training abgeschlossen.</div>';
 }
 function cLoad(id,q){
-  $("chl").textContent="Trainingshistorie von "+athName();
+  pfHead();
   if(!$("chlist").innerHTML)$("chlist").innerHTML='<div class="mut">Wird geladen …</div>';
-  sb("rpc/customer_history",{method:"POST",body:{p_customer:id}}).then(function(w){if(q!==ownSeq)return;if(w&&w.status){cHist=[];$("chlist").innerHTML='<div class="mut">'+(w.status==="nein"?"Dieser Kunde teilt seine Trainingshistorie nicht mit dir.":"Dieser Kunde hat noch nicht zugestimmt, seine Trainingshistorie mit dir zu teilen. Die App fragt ihn nach seinem nächsten Training.")+'</div>';return}cHist=hClean(w);cDraw()},
-    function(){if(q===ownSeq){cHist=[];$("chlist").innerHTML='<div class="mut">Die Trainingshistorie ist gerade nicht erreichbar. Prüfe deine Verbindung.</div>'}});
+  sb("rpc/customer_history",{method:"POST",body:{p_customer:id}}).then(function(w){if(q!==ownSeq)return;if(w&&w.status){cHist=[];pfHead();$("chlist").innerHTML='<div class="mut">'+(w.status==="nein"?"Dieser Kunde teilt seine Trainingshistorie nicht mit dir.":"Dieser Kunde hat noch nicht zugestimmt, seine Trainingshistorie mit dir zu teilen. Die App fragt ihn nach seinem nächsten Training.")+'</div>';return}cHist=hClean(w);cDraw()},
+    function(){if(q===ownSeq){cHist=[];pfHead();$("chlist").innerHTML='<div class="mut">Die Trainingshistorie ist gerade nicht erreichbar. Prüfe deine Verbindung.</div>'}});
 }
 $("chlist").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
@@ -1166,9 +1169,11 @@ function pfRow(k,h,rest){
   return '<div class="blk pf'+(o?'':' c')+'"><button class="pfh" data-pf="'+esc(k)+'" aria-expanded="'+o+'"><svg class="ic chev'+(o?'':' c')+'"><use href="#i-chev"/></svg><span>'+h+'</span></button>'+rest+'</div>';
 }
 function pfHead(){
-  [["t","tll","tlist",isCoach?"Gespeicherte Pläne":"Meine eigenen Pläne",cPlans.length],["c","cll","colist","Pläne von deinem Trainer",isCoach?0:coAll().length],["o","ownl","ownlist","Eigene Pläne von "+athName(),(ownP||[]).length]].forEach(function(q){
+  [["t","tll","tlist",isCoach?"Gespeicherte Pläne":"Meine eigenen Pläne",cPlans.length],["c","cll","colist","Pläne von deinem Trainer",isCoach?0:coAll().length],["o","ownl","ownlist","Eigene Pläne von "+athName(),(ownP||[]).length],["h","histl","hist",isCoach?"Deine eigene Trainingshistorie":"Trainingshistorie",(hist||[]).length],["k","chl","chlist","Trainingshistorie von "+athName(),(cHist||[]).length]].forEach(function(q){
     var c=!!pfS[q[0]],b=$(q[1]).firstElementChild;b.setAttribute("aria-expanded",!c);b.firstElementChild.classList.toggle("c",c);
     b.lastElementChild.textContent=q[3]+(q[4]?" ("+q[4]+")":"");$(q[2]).classList.toggle("hide",c)});
+  /* die offene Frage zum Teilen bleibt auch bei zugeklappter Historie sichtbar */
+  $("histw").classList.toggle("c",!!pfS.h&&!!teilen);
 }
 $("tlist").parentNode.addEventListener("click",function(e){
   var s=e.target.closest("[data-ps]"),p=e.target.closest("[data-pf]");
@@ -1733,7 +1738,7 @@ function coachOn(){
   $("syncst").textContent="Kundenpl\u00e4ne werden online gespeichert. \u201eMeine Pl\u00e4ne\u201c liegen in deinem Konto.";
   var t=sbTable("customers","id",{},function(v){return v},function(x){return x}),rl=t.reload;
   function users(){return sb("rpc/sync_users",{method:"POST",body:{}}).catch(function(){})}
-  t.reload=function(){users().then(rl);if(!$("ownlist").querySelector("pre:not(.hide)")&&!$("chlist").querySelector('[aria-expanded="true"]'))ownLoad()};initTrainer(t);t.reload();
+  t.reload=function(){users().then(rl);if(!$("ownlist").querySelector("pre:not(.hide)")&&!$("chlist").querySelector('[data-cd][aria-expanded="true"]'))ownLoad()};initTrainer(t);t.reload();
 }
 /* Konto: Profil, eigene Plaene, eingefuegte Plaene, Haken und Video-Links liegen als ein Datensatz in "accounts".
    Lokal bleibt eine Kopie, damit die App auch ohne Netz laeuft. konto = {u: Benutzer, v: letzter Stand vom Server, d: noch nicht hochgeladen} */
