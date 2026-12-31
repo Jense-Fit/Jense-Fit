@@ -405,9 +405,8 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="mut" id="pminfo" role="status" style="margin-top:8px"></div>
 <button class="btn sec" id="prs" style="margin-top:12px">Profil speichern</button>
 <div class="mut" id="prinfo" role="status" style="margin-top:8px"></div>
-<div style="display:flex;align-items:center;gap:12px;margin:14px 0 8px"><img id="tpb" class="hide" alt="Dein Trainer"><label style="margin:0">Pläne von deinem Trainer</label></div>
+<div style="display:flex;align-items:center;gap:12px;margin:14px 0 8px"><img id="tpb" class="hide" alt="Dein Trainer"><h3 id="cll" class="pfs" style="flex:1;margin:0"><button class="pfh" data-ps="c"><svg class="ic chev"><use href="#i-chev"/></svg><span></span></button></h3></div>
 <div id="colist"></div>
-<label>Meine eigenen Pläne</label>
 </div>
 <div id="coach" class="hide">
 <div class="mut">Registrierte Kunden erscheinen hier automatisch mit ihrem Benutzernamen. „Meine Pläne“ sind deine eigenen.</div>
@@ -1160,16 +1159,15 @@ var cAid="self",cUnsub=null,cPlans=[],aths=[],aRef=null,delArm=0,pend="";
 function athName(){var r=aths.filter(function(a){return a.id===cAid})[0];return r?r.name:""}
 function ownList(){return load().map(function(x){return {name:x.name,target:x.target,blocks:x.blocks,key:x.name,fb:x.fb||[],wk:wkOf(x)}})}
 function drawSaved(){drawWk();if(cAid==="self"){cPlans=ownList();drawT()}}
-/* Trainer: Planlisten einklappen. pfS = ganze Liste zu (gemerkt), pfO = einzelne Plaene offen (nur diese Sitzung) */
+/* Planlisten einklappen (Trainer und Kunde). pfS = ganze Liste zu (gemerkt), pfO = einzelne Plaene offen (nur diese Sitzung) */
 var pfS={},pfO={};try{pfS=JSON.parse(localStorage.getItem("foldPlans")||"{}")||{}}catch(e){}
 function pfRow(k,h,rest){
-  if(!isCoach)return '<div class="blk">'+h+rest+'</div>';
   k=cAid+"|"+k;var o=!!pfO[k];
   return '<div class="blk pf'+(o?'':' c')+'"><button class="pfh" data-pf="'+esc(k)+'" aria-expanded="'+o+'"><svg class="ic chev'+(o?'':' c')+'"><use href="#i-chev"/></svg><span>'+h+'</span></button>'+rest+'</div>';
 }
 function pfHead(){
-  [["t","tll","tlist","Gespeicherte Pläne",cPlans.length],["o","ownl","ownlist","Eigene Pläne von "+athName(),(ownP||[]).length]].forEach(function(q){
-    var c=isCoach&&!!pfS[q[0]],b=$(q[1]).firstElementChild;b.setAttribute("aria-expanded",!c);b.firstElementChild.classList.toggle("c",c);
+  [["t","tll","tlist",isCoach?"Gespeicherte Pläne":"Meine eigenen Pläne",cPlans.length],["c","cll","colist","Pläne von deinem Trainer",isCoach?0:coAll().length],["o","ownl","ownlist","Eigene Pläne von "+athName(),(ownP||[]).length]].forEach(function(q){
+    var c=!!pfS[q[0]],b=$(q[1]).firstElementChild;b.setAttribute("aria-expanded",!c);b.firstElementChild.classList.toggle("c",c);
     b.lastElementChild.textContent=q[3]+(q[4]?" ("+q[4]+")":"");$(q[2]).classList.toggle("hide",c)});
 }
 $("tlist").parentNode.addEventListener("click",function(e){
@@ -1495,7 +1493,7 @@ function drawProf(){
   if(!isCoach)$("whoami").textContent=uname()?"Profil: "+uname():(ses&&ses.m)||"";
 }
 function drawCo(m){
-  $("colist").innerHTML=coAll().map(function(x,i){return '<div class="blk"><span class="tag">TRAINER</span><b>'+esc(x.name)+'</b> <span class="mut">· '+x.blocks.length+' Übungen'+wkTxt(x)+'</span><div class="acts"><button class="btn sec" data-col="'+i+'">Laden</button><button class="btn sec" data-cop="'+i+'">Als PDF</button>'+(i>=coPlans.length?'<button class="btn sec" data-cod="'+(i-coPlans.length)+'">L\u00f6schen</button>':'')+'</div></div>'}).join("")+(m||!coAll().length?'<div class="mut">'+esc(m||"Noch keine Pläne von deinem Trainer. Sobald er einen für dich speichert, erscheint er hier.")+'</div>':"");
+  pfHead();$("colist").innerHTML=coAll().map(function(x,i){return pfRow((i>=coPlans.length?"m|":"c|")+x.name,'<span class="tag">TRAINER</span><b>'+esc(x.name)+'</b> <span class="mut">· '+x.blocks.length+' Übungen'+wkTxt(x)+'</span>','<div class="acts"><button class="btn sec" data-col="'+i+'">Laden</button><button class="btn sec" data-cop="'+i+'">Als PDF</button>'+(i>=coPlans.length?'<button class="btn sec" data-cod="'+(i-coPlans.length)+'">L\u00f6schen</button>':'')+'</div>')}).join("")+(m||!coAll().length?'<div class="mut">'+esc(m||"Noch keine Pläne von deinem Trainer. Sobald er einen für dich speichert, erscheint er hier.")+'</div>':"");
 }
 function setCo(p){coPlans=p;try{localStorage.setItem("trainerplaene",JSON.stringify(p))}catch(e){}drawWk()}
 $("colist").addEventListener("click",function(e){
@@ -1725,7 +1723,7 @@ function role(c){
   /* ein Bildfeld fuer beide Ansichten */
   if(c)$("coach").insertBefore($("pbw"),$("coach").firstChild);else $("cust").insertBefore($("pbw"),document.querySelector('label[for="prn"]'));
   $("navk").textContent=c?"Kunden":"Profil";$("ttitle").textContent=c?"Kunden":"Mein Profil";
-  $("cust").classList.toggle("hide",c);$("coach").classList.toggle("hide",!c);$("tforw").classList.toggle("hide",!c);$("gen").classList.toggle("hide",!c);if(!c)genOff();$("tll").classList.toggle("hide",!c);
+  $("cust").classList.toggle("hide",c);$("coach").classList.toggle("hide",!c);$("tforw").classList.toggle("hide",!c);$("gen").classList.toggle("hide",!c);if(!c)genOff();
   $("tsave").textContent=c?"Aktuellen Plan hier speichern":"Aktuellen Plan speichern";
   $("kdel").classList.toggle("hide",c);
   drawCode();drawProf();drawT();drawHist();
