@@ -200,6 +200,14 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 
 <div class="card">
 <h2><span class="hi"><svg class="ic"><use href="#i-plus"/></svg></span>Übung hinzufügen</h2>
+<!-- Plan-Generator (nur Trainer): Anfang -->
+<details class="blk hide" id="gen"><summary style="cursor:pointer"><svg class="ic"><use href="#i-chev"/></svg> <b>Plan-Generator</b> <span class="mut">· Plan aus Schlagwörtern</span></summary>
+<label for="pgtx">Schlagwörter</label>
+<textarea id="pgtx" rows="3" maxlength="400" placeholder="z. B. Fettabbau, 3 Tage, Kettlebell, Anfänger, 45 Minuten"></textarea>
+<div class="mut" style="margin-top:6px">Möglich sind Ziel, Tage, Minuten, Niveau, Equipment, Format, Schwerpunkt, einzelne Übungen, „ohne …“ und Beschwerden an Knie, Rücken, Schulter oder Handgelenk. Die Eingabe wird weder gespeichert noch verschickt.</div>
+<button class="btn" id="pgbx">Plan erstellen</button>
+<div class="mut" id="pgix" role="status" style="margin-top:6px"></div></details>
+<!-- Plan-Generator: Ende -->
 <label>Trainingstage (mehrere möglich)</label>
 <div class="chips" id="dy"></div>
 <label>Equipment</label>
@@ -236,6 +244,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <div class="card">
 <h2><span class="hi"><svg class="ic"><use href="#i-cal"/></svg></span>Trainingsplan (ganze Woche)</h2>
 <div class="mut hide" id="edn" role="status"></div>
+<div class="blk hide" id="pgrx" role="status"></div>
 <label>Name des Plans</label>
 <input id="pname" placeholder="z. B. Ganzkörper Montag">
 <label>Zeitrahmen pro Trainingstag (Minuten)</label>
@@ -353,7 +362,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var
 <label>15. Änderungen</label>
 <div class="mut" style="font-size:.9rem;margin-bottom:6px">Ändert sich die App, passe ich diese Erklärung an. Es gilt die hier veröffentlichte Fassung. Stand: 30. Dezember 2026</div>
 </div></div>
-<div id="ssheet" class="sheet hide"><div class="sheetc">
+<div id="psheet" class="sheet hide"><div class="sheetc">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2><span class="hi"><svg class="ic"><use href="#i-timer"/></svg></span><span id="stitle">Stoppuhr</span></h2><button class="btn sec" id="sclose" aria-label="Schließen"><svg class="ic"><use href="#i-x"/></svg></button></div>
 <div id="sdisp" style="font-size:2.8rem;font-weight:700;text-align:center;margin:8px 0;font-variant-numeric:tabular-nums">00:00.0</div>
 <div class="row"><div><button class="btn" id="sgo" style="margin-top:0">Pause</button></div><div><button class="btn sec" id="srs" style="width:100%;padding:11px">Zurücksetzen</button></div></div>
@@ -549,7 +558,7 @@ $("add").onclick=function(){
 };
 $("target").oninput=render;
 $("pname").oninput=drawWk;
-$("clr").onclick=function(){$("edn").classList.add("hide");blocks=[];wkWho="";ldW=null;ldMix=true;ldEx=false;render()};
+$("clr").onclick=function(){GB=null;$("pgrx").classList.add("hide");$("edn").classList.add("hide");blocks=[];wkWho="";ldW=null;ldMix=true;ldEx=false;render()};
 $("txt").onclick=function(){
   var s=($("pname").value||"Trainingsplan")+" ("+$("stime").textContent+" Min., "+$("svol").textContent+" kg)\n\n";
   s+=blocks.slice().sort(function(a,b){return DAYS.indexOf(dayOf(a))-DAYS.indexOf(dayOf(b))}).map(function(b){return dayOf(b).slice(0,2)+" – "+b.name+" ["+b.eq+"] "+desc(b)}).join("\n");
@@ -639,14 +648,14 @@ function swDraw(){var t=Math.floor(swNow()/100),s=Math.floor(t/10)%60,m=Math.flo
 function swStart(){swT=Date.now();swRun=true;clearInterval(swInt);swInt=setInterval(swDraw,100);$("sgo").textContent="Pause"}
 function swPause(){swAcc=swNow();swRun=false;clearInterval(swInt);swDraw();$("sgo").textContent="Weiter"}
 function swOpen(n){
-  $("ssheet").className="sheet";
+  $("psheet").className="sheet";
   if(swName!==n||(!swRun&&swAcc===0)){swName=n;swAcc=0;swRun=false;$("stitle").textContent=n;swStart()}
   swDraw();
 }
 $("sgo").onclick=function(){if(swRun)swPause();else swStart()};
 $("srs").onclick=function(){swRun=false;clearInterval(swInt);swAcc=0;swDraw();$("sgo").textContent="Start"};
-$("sclose").onclick=function(){$("ssheet").className="sheet hide"};
-$("ssheet").onclick=function(e){if(e.target===this)this.className="sheet hide"};
+$("sclose").onclick=function(){$("psheet").className="sheet hide"};
+$("psheet").onclick=function(e){if(e.target===this)this.className="sheet hide"};
 $("gods").addEventListener("click",function(e){var b=e.target.closest("[data-sw]");if(b)swOpen(b.getAttribute("data-sw"))});
 function ymd(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function isoWeek(d){var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);var y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
@@ -1025,7 +1034,7 @@ function planList(sn){var a=[];sn.docs.forEach(function(d){var v=d.data()||{};tr
 /* who: Name des Kunden, wenn der Trainer dessen eigenen Plan ansieht */
 var wkWho="";
 /* ed: zum Bearbeiten geoeffnet, andere Plaene der Woche bleiben stehen und die Woche bleibt gewaehlt */
-function loadPlan(x,who,ed){if(!x)return;wkWho=who||"";edB=null;$("edn").classList.add("hide");var wo=wkOff;
+function loadPlan(x,who,ed){if(!x)return;wkWho=who||"";edB=null;GB=null;$("pgrx").classList.add("hide");$("edn").classList.add("hide");var wo=wkOff;
   var w=wkNext(x);ldW=w.length?wkOf(x):[];ldMix=!who&&cAid==="self";ldEx=ldMix&&(!ed||!w.length);if(ldEx)hidSet(x.name,ldW);wkOff=w.length?Math.round((wkDate(w[0])-monday())/6048e5):0;
   if(ed&&w.indexOf(ymd(monday(wo)))>-1)wkOff=wo;
   $("pname").value=x.name;$("target").value=x.target;blocks=JSON.parse(JSON.stringify(x.blocks));render();window.scrollTo(0,0)}
@@ -1220,7 +1229,7 @@ function savePlanTo(n){
   $("wt").textContent=(cAid==="self"?"":"Für "+athName()+". ")+ka+" ist "+f(a)+" bis "+f(sun(a))+", "+kb+" ist "+f(b)+" bis "+f(sun(b)).replace(/\.$/,"")+".";
   $("wy").textContent="Ja, für "+ka+" und "+kb;$("wn").textContent="Nein, nur für "+ka;
   wkCb=function(both){
-    $("edn").classList.add("hide");
+    $("edn").classList.add("hide");GB=null;$("pgrx").classList.add("hide");
     var x=ymd(a),y=ymd(b),lim=monday(-12),old=(cAid==="self"||!aRef?load():cPlans).filter(function(z){return z.name===n})[0];
     var w=wkOf(old).filter(function(k){return k!==x&&k!==y&&wkDate(k)>=lim}).concat(both?[x,y]:[x]);
     ldW=w;ldMix=cAid==="self";wkWho="";planPut(n,w,both?" für "+ka+" und "+kb:" für "+ka);
@@ -1505,12 +1514,185 @@ $("prs").onclick=function(){
 function nameSet(n){n=n.trim().replace(/\s+/g," ");return sb("rpc/set_username",{method:"POST",body:{p_name:n}}).then(function(x){if(x==="ok"){konto.n=n;kontoSet(konto)}return x})}
 function nameMsg(x){return x==="taken"?"Dieser Benutzername ist schon vergeben. Wähle einen anderen.":"Der Benutzername braucht 3 bis 30 Zeichen. Erlaubt sind Buchstaben, Zahlen, Leerzeichen, Punkt, Binde- und Unterstrich."}
 function nameGet(t){return sbFetch("/rest/v1/profiles?select=username",{token:t}).then(function(w){return w&&w[0]?w[0].username:""})}
+/* ===== Plan-Generator (nur Trainer): Anfang. Baut nach festen Regeln einen Wochenplan aus Schlagwoertern, ohne KI und ohne Netz. =====
+   Uebung: [Name, Muster, ab Niveau 0-2, Merkmale, kg je Niveau]. Muster: k Knie/Beine, h Huefte, p Brust, s Schulter, r Zug, c Bauch, a Arme, x Kondition.
+   Merkmale: K Knie, R Ruecken, S Schulter, W Handgelenk belastet, B braucht Stange/Box, J Sprung. */
+var GEX={
+"Langhantel":[["Backsquats","k",1,"KR",[20,50,80]],["Frontsquats","k",2,"KRW",[20,40,60]],["Kreuzheben","h",1,"R",[30,60,90]],["Rumänisches Kreuzheben","h",1,"R",[20,50,80]],["Hip Thrusts","h",0,"",[20,50,90]],["Bankdrücken","p",0,"S",[20,40,70]],["Schrägbankdrücken","p",1,"S",[20,35,60]],["Schulterdrücken","s",1,"S",[15,30,45]],["Rudern","r",0,"R",[20,40,60]],["Bizepscurls","a",0,"",[10,20,30]],["Trizepsdrücken","a",0,"S",[10,20,30]],["Thruster","x",2,"KRS",[20,30,40]],["Power Clean","x",2,"RSW",[20,40,60]],["Snatch","x",2,"RSW",[20,30,45]],["Clean & Jerk","x",2,"RSW",[20,40,55]]],
+"Kurzhantel":[["Goblet Squat","k",0,"K",[8,16,24]],["Backsquats","k",0,"K",[6,12,20]],["Ausfallschritte","k",1,"K",[5,10,16]],["Bulgarian Split Squats","k",2,"K",[5,8,14]],["Rumänisches Kreuzheben","h",0,"R",[8,16,24]],["Kreuzheben","h",0,"R",[10,16,26]],["Bankdrücken","p",0,"S",[8,16,26]],["Schrägbankdrücken","p",0,"S",[6,12,22]],["Schulterdrücken","s",0,"S",[5,10,16]],["Arnold Press","s",1,"S",[4,8,14]],["Seitheben","s",0,"S",[3,6,10]],["Rudern","r",0,"R",[8,14,24]],["Bizepscurls","a",0,"",[5,10,14]],["Hammer Curls","a",0,"",[5,10,14]],["Trizepsdrücken","a",0,"S",[5,10,16]],["Thruster","x",1,"KS",[4,8,14]]],
+"Kettlebell":[["Goblet Squat","k",0,"K",[8,16,24]],["Swing","h",0,"R",[12,16,24]],["Shoulderpress","s",0,"S",[8,12,20]],["Clean & Press","s",1,"RS",[8,12,20]],["Rudern","r",0,"R",[8,16,24]],["Around the World","c",0,"",[8,12,16]],["Halo","c",0,"S",[8,8,12]],["Pullover","c",0,"S",[8,8,12]],["Turkish Get-up","c",2,"KSW",[8,12,16]],["Windmill","c",2,"RS",[8,12,16]],["Clean","x",1,"R",[8,16,20]],["Thruster","x",1,"KS",[8,12,16]],["Snatch","x",2,"RS",[8,12,20]],["Clean & Jerk","x",2,"RS",[8,12,20]],["Manmaker","x",2,"KRSW",[8,8,12]]],
+"Körpergewicht":[["Squats","k",0,"K"],["Lunges","k",0,"K"],["Glute Bridge","h",0,""],["Push Ups","p",0,"SW"],["Dips","p",2,"SB"],["Pike Push Ups","s",1,"SW"],["Handstand Push Ups","s",2,"SW"],["Inverted Rows","r",0,"B"],["Chin Ups","r",1,"SB"],["Pull Ups","r",2,"SB"],["Crunches","c",0,""],["Sit Ups","c",0,"R"],["Leg Raises","c",1,"R"],["Hanging Knee Raises","c",1,"SB"],["Mountain Climbers","x",0,"SW"],["Jumping Jacks","x",0,"KJ"],["High Knees","x",0,"KJ"],["Burpees","x",1,"KSWJ"],["Jump Squats","x",1,"KJ"],["Box Jumps","x",1,"KBJ"]]};
+var GZ={fett:"Fettabbau",kraft:"Kraft",muskel:"Muskelaufbau",ausd:"Ausdauer",fit:"Fitness"},GN=["Anfänger","Mittelstufe","Fortgeschritten"],GB=null;
+function gNorm(t){return t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")}
+/* Liest die Schlagwoerter; jedes erkannte Stueck wird aus dem Text genommen, der Rest gilt als nicht verstanden. */
+function genRead(txt){
+  var t=" "+gNorm(txt).replace(/[–—]/g,"-")+" ",o={eq:[],fm:[],av:"",no:[],noEq:[],wish:[],foc:[],warn:[]},m;
+  function eat(re,fn){var hit=false;t=t.replace(re,function(){hit=true;if(fn)fn.apply(null,arguments);return " | "});return hit}
+  var ZW={ein:1,eine:1,einen:1,einmal:1,zwei:2,zweimal:2,drei:3,dreimal:3,vier:4,viermal:4,fuenf:5,fuenfmal:5,sechs:6,sechsmal:6,sieben:7};
+  var EQR=[["Langhantel","langhantel\\w*|barbell"],["Kurzhantel","kurzhantel\\w*|dumbbells?|hanteln?"],["Kettlebell","kettle ?bells?|kugelhanteln?"],["Körpergewicht","koerpergewicht\\w*|eigengewicht\\w*|bodyweight|calisthenics"]];
+  var ex=[];EQ.forEach(function(q){GEX[q].forEach(function(e){if(!ex.some(function(z){return z===e[0]}))ex.push(e[0])})});
+  ex.sort(function(a,b){return b.length-a.length});
+  function exRe(n){return gNorm(n).replace(/s$/,"").replace(/[ -]/g,"[ -]?").replace("&","(?:&|and|und)")+"(?:s|es)?"}
+  var item="(?:"+EQR.map(function(q){return q[1]}).concat(ex.map(exRe),["spr(?:ue|u)ng\\w*","springen","jumps?"]).join("|")+")";
+  /* Ausschluesse zuerst */
+  eat(/\b(?:ohne|keine?n?)\s+(?:geraete?n?|equipment|hilfsmittel|gewichte?n?)\b/g,function(){o.eq=["Körpergewicht"];o.home=1});
+  eat(new RegExp("\\b(?:ohne|keine?n?|nicht)\\s+"+item+"(?:\\s*(?:und|oder)\\s+(?:ohne\\s+|keine?\\s+)?"+item+")*\\b","g"),function(a){
+    EQR.forEach(function(q){if(new RegExp("\\b(?:"+q[1]+")\\b").test(a))o.noEq.push(q[0])});
+    if(/spr(ue|u)ng|springen|\bjumps?\b/.test(a))o.av+="J";
+    ex.forEach(function(n){var re=new RegExp("\\b"+exRe(n)+"\\b","g");if(re.test(a)){o.no.push(n);a=a.replace(re," ")}});
+  });
+  /* Beschwerden */
+  var bad="(?:schmerz\\w*|problem\\w*|beschwerden|verletz\\w*|leiden|op\\b|kaputt\\w*|empfindlich\\w*|vorfall|arthrose|entzuendung\\w*)";
+  [["K","knie\\w*?","Knie"],["R","(?:ruecken|bandscheiben?|lws|ischias)\\w*?","Rücken"],["S","schulter\\w*?","Schulter"],["W","handgelenk\\w*?","Handgelenk"]].forEach(function(q){
+    var re=new RegExp("\\b(?:"+bad+"\\s+(?:an|am|im|in|mit)?\\s*(?:der|dem|den|die|das)?\\s*"+q[1]+"|"+q[1]+"[ -]?"+bad+")(?![a-z])"+(q[0]==="K"?"|\\bknien?\\b":q[0]==="W"?"|\\bhandgelenke?\\b":q[0]==="R"?"|\\bbandscheiben?\\b|\\bischias\\b|\\blws\\b":""),"g");
+    if(eat(re)){o.av+=q[0];o.warn.push(q[2])}
+  });
+  eat(/\b(?:schwanger\w*|herz\w*|bluthochdruck|hoher blutdruck|asthma|diabetes|hueft\w*(?:schmerz|problem)\w*|nacken\w*(?:schmerz|problem)\w*|ellenbogen\w*|sprunggelenk\w*|krank\w*|schmerz\w*|verletz\w*|bandscheibenvorfall|arthrose)\b/g,function(a){o.ill=1});
+  /* Zeit und Tage */
+  eat(/\b(?:eine\s+halbe|halbe|1\/2)\s+(?:stunde|std)\b/g,function(){o.min=30});
+  eat(/\b(eineinhalb|anderthalb|eine|ein|\d(?:[.,]\d+)?)\s*(?:stunden?|std\.?|h)\b/g,function(a,n){o.min=Math.round((/inhalb|derthalb/.test(n)?1.5:/^ein/.test(n)?1:parseFloat(n.replace(",",".")))*60)});
+  eat(/\b(\d{1,3})\s*-?\s*(?:minuten|minuetig\w*|min\b\.?|')/g,function(a,n){o.min=+n});
+  eat(/\b(\d|zwei|drei|vier|fuenf|sechs|sieben|einen?)(?:\s*(?:-|bis)\s*(\d))?\s*-?\s*(?:trainings)?(?:tage?n?|einheiten|workouts)\b(?:\s*(?:pro|die|in der|\/|je)\s*woche)?/g,function(a,n){o.n=ZW[n]||+n});
+  eat(/\b(\d)\s*(?:x|mal)\b(?:\s*(?:pro|die|in der|\/|je)?\s*(?:woche|woechentlich))?|\b((?:ein|zwei|drei|vier|fuenf|sechs)mal)\b(?:\s*(?:pro|die|in der)?\s*(?:woche|woechentlich))?/g,function(a,n,w){o.n=w?ZW[w]:+n});
+  eat(/\btaeglich\b|\bjeden tag\b/g,function(){o.n=7});
+  var D=DAYS.map(gNorm),dd=[];
+  eat(/\b(mo|di|mi|do|fr|sa|so)[a-z]*\.?\s*(?:-|bis)\s*(mo|di|mi|do|fr|sa|so)(?:ntag|enstag|ttwoch|nnerstag|eitag|mstag|nntag)?\b\.?/g,function(a,x,y){
+    var i=D.findIndex(function(d){return d.indexOf(x)===0}),j=D.findIndex(function(d){return d.indexOf(y)===0});for(;i<=j;i++)dd.push(i)});
+  D.forEach(function(d,i){eat(new RegExp("\\b"+d+"s?\\b","g"),function(){dd.push(i)})});
+  var sh=t.match(/\b(?:mo|di|mi|do|fr|sa|so)\b/g)||[];
+  if(sh.length>1||dd.length)eat(/\b(mo|di|mi|do|fr|sa|so)\b\.?/g,function(a,x){dd.push(D.findIndex(function(d){return d.indexOf(x)===0}))});
+  o.days=dd.filter(function(x,i){return dd.indexOf(x)===i}).sort();
+  /* Niveau, Ziel */
+  eat(/\b(?:absolute\w*\s+)?(?:anfaenger\w*|(?:wieder)?einsteiger\w*|beginner|untrainiert\w*|neuling\w*)\b/g,function(){o.lv=0});
+  eat(/\b(?:mittelstufe|mittel|mittleres niveau|geuebt\w*)\b/g,function(){o.lv=1});
+  eat(/\b(?:sehr\s+)?(?:fortgeschritten\w*|profi\w*|erfahren\w*|trainierte?\w*|leistungssport\w*)\b/g,function(){o.lv=2});
+  var g=[];[["ausd","kraftausdauer|ausdauer\\w*|kondition\\w*|cardio\\w*|hiit|stoffwechsel\\w*"],["fett","fett\\w*|abnehm\\w*|abspeck\\w*|gewichtsverlust|definition|definieren|schlank\\w*|diaet"],["muskel","muskel\\w*|masse\\w*|hypertrophie|bodybuilding"],["kraft","(?:maximal)?kraft\\w*|staerke\\w*|stark|powerlifting"],["fit","(?:allgemeine\\s+)?fitness|fit|gesundheit"]].forEach(function(q){
+    t=t.replace(new RegExp("\\b(?:"+q[1]+")\\b(?:\\s*(?:aufbau\\w*|training|werden|verlieren|verbrennen))?","g"),function(a,p){g.push([p,q[0]]);return a.replace(/[^\s]/g,"|")})});
+  g.sort(function(a,b){return a[0]-b[0]});o.g=g.length?g[0][1]:"";
+  /* Format, Ort, Schwerpunkt, Equipment, Uebungen */
+  eat(/\bamraps?\b/g,function(){o.fm.push("AMRAP")});eat(/\bemoms?\b/g,function(){o.fm.push("EMOM")});
+  eat(/\b(?:runden|zirkel\w*|circuit)\b/g,function(){o.fm.push("Runden")});eat(/\b(?:standard|saetze?n?|klassisch\w*)\b/g,function(){o.fm.push("Standard")});
+  var bar=eat(/\b(?:klimmzugstange|reckstange)\b/g);
+  var q9=eat(/\b(?:zu ?hause|daheim|home\w*|hotel\w*|draussen|outdoor|unterwegs)\b/g);eat(/\b(?:fitness)?studio|\bgym\b/g,function(){o.gym=1});
+  ex.forEach(function(n){eat(new RegExp("\\b"+exRe(n)+"\\b","g"),function(){o.wish.push(n)})});
+  EQR.forEach(function(q){eat(new RegExp("\\b(?:"+q[1]+")\\b","g"),function(){if(o.eq.indexOf(q[0])<0)o.eq.push(q[0])})});
+  if(q9){o.home=1;if(!o.eq.length)o.eq=["Körpergewicht"]}
+  if(o.eq.length===1&&o.eq[0]==="Körpergewicht"&&!o.gym)o.home=1;
+  /* Klimmzugstange und Box nur, wenn Studio, Langhantel oder Stange zu erwarten sind */
+  if(o.eq.length&&o.eq.indexOf("Langhantel")<0&&!o.gym)o.home=1;
+  if(bar)o.home=0;
+  [["Ganzkörper","ganzkoerper\\w*|full ?body",""],["Beine","beine?\\w*|oberschenkel|unterkoerper","khkhc"],["Po","po|gesaess|glutes|hintern","hkhkc"],["Oberkörper","oberkoerper\\w*","prsac"],["Rücken","ruecken\\w*","rhrc"],["Brust","brust\\w*","prpa"],["Schultern","schultern?\\w*","srsc"],["Arme","arme?|bizeps|trizeps|oberarme?","aapr"],["Bauch","bauch\\w*|core|rumpf\\w*|sixpack","cckpc"]].forEach(function(q){
+    if(eat(new RegExp("\\b(?:"+q[1]+")\\b","g")))o.foc.push([q[0],q[2]])});
+  /* Rest */
+  var stop=" und oder mit fuer ohne kein keine der die das den dem ein eine einen einer pro die woche wochen in an auf im am zum zur training trainings trainingsplan plan workout uebung uebungen bitte nur viel mehr wenig etwas ich will moechte soll sollen haben hat ist bin er sie es niveau ziel zeit dauer tag tage minuten je bis ca etwa equipment geraete kunde kundin schwerpunkt fokus format aufbau aufbauen werden abbau abbauen verlieren als leicht nach von sich schnell gut gerne auch ";
+  o.un=t.replace(/[^a-z0-9& -]/g," ").split(/\s+/).filter(function(w,i,a){return w.length>1&&!/^\W+$/.test(w)&&stop.indexOf(" "+w+" ")<0&&a.indexOf(w)===i});
+  return o;
+}
+function genMake(o){
+  var lv=o.lv==null?1:o.lv,g=o.g||"fit",tm=Math.min(120,Math.max(15,o.min||45));
+  var bud=tm-(tm>=40?8:tm>=25?5:3),es=(o.eq.length?o.eq:EQ).filter(function(q){return o.noEq.indexOf(q)<0});
+  var bw=o.noEq.indexOf("Körpergewicht")<0,pool=[],used={},notes=[];
+  EQ.forEach(function(q){
+    var main=es.indexOf(q)>-1;if(!main&&!(q==="Körpergewicht"&&bw))return;
+    GEX[q].forEach(function(e){
+      if(o.no.indexOf(e[0])>-1||e[3].split("").some(function(f){return o.av.indexOf(f)>-1})||(o.home&&e[3].indexOf("B")>-1))return;
+      pool.push({n:e[0],q:q,p:e[1],l:e[2],f:e[3],k:e[4]||[0,0,0],m:main});
+    });
+  });
+  var gear=es.some(function(q){return q!=="Körpergewicht"}),all=pool;pool=pool.filter(function(e){return e.l<=lv});
+  if(!pool.length)return null;
+  function pick(p,day,cond){
+    var c=pool.filter(function(e){return e.p===p&&day.indexOf(e.n)<0&&!(cond&&e.q==="Langhantel")});if(!c.length)return null;
+    c.forEach(function(e){e.s=(used[e.q+e.n]||0)*10+(e.q!=="Körpergewicht"||p==="c"||!gear?0:p==="r"?3:g==="kraft"||g==="muskel"?16:6)+(lv-e.l)+Math.random()*3});
+    c.sort(function(a,b){return a.s-b.s});return c[0];
+  }
+  var nd=o.days.length?o.days:[[0],[0,3],[0,2,4],[0,1,3,4],[0,1,2,3,4],[0,1,2,3,4,5],[0,1,2,3,4,5,6]][Math.min(7,Math.max(1,o.n||3))-1];
+  var full=["kprcha","hsrckp","kprahc"],split=nd.length>3&&(g==="kraft"||g==="muskel"),foc=o.foc.filter(function(f){return f[1]});
+  function cap(e,R){return e.n==="Turkish Get-up"?Math.min(R,3):e.l>1&&(e.p==="x"||e.p==="c")?Math.min(R,6):R}
+  /* Wuensche: erste passende Fassung, auch ueber dem Niveau, denn sie sind ausdruecklich genannt */
+  var wish=[];o.wish.forEach(function(n){
+    var c=all.filter(function(e){return e.n===n}).sort(function(a,b){return b.m-a.m})[0];if(c){wish.push(c);if(c.l>lv)notes.push(n+" ist für dieses Niveau technisch anspruchsvoll.")}else notes.push(n+" passt nicht zu den übrigen Angaben und fehlt.")});
+  var thin=0,out=[],first=Math.floor(Math.random()*3);
+  nd.forEach(function(di,i){
+    var day=[],t=0,d=DAYS[di],tp=foc.length?foc[i%foc.length][1]+full[i%3]:split?(i%2?"khckhc":"prsaprac"):full[(i+first)%3];
+    var ff=o.fm.filter(function(f){return f!=="Standard"}),std=o.fm.indexOf("Standard")>-1||!o.fm.length,fin=ff.length?ff[i%ff.length]:"";
+    if(!fin&&!o.fm.length){if(g==="fett"||(g==="fit"&&i%2))fin="AMRAP";else if(g==="ausd")fin=i%2?"EMOM":"AMRAP"}
+    function add(e,b){used[e.q+e.n]=(used[e.q+e.n]||0)+1;day.push(e.n);b.name=e.n;b.eq=e.q;b.d=d;out.push(b)}
+    /* Zeit fuer den Konditionsteil zuerst abziehen */
+    var ft=0;
+    if(fin==="AMRAP")ft=Math.min(20,o.fm.length&&!std?bud:g==="ausd"?Math.max(10,bud*.5):Math.max(6,bud*.3));
+    if(fin==="EMOM")ft=Math.min(lv?20:12,o.fm.length&&!std?bud:g==="ausd"?Math.max(8,bud*.5):Math.max(6,bud*.3));
+    ft=Math.floor(ft);
+    var ws=wish.filter(function(w,j){return j%nd.length===i}),room=bud-ft,rnd=fin==="Runden",n=0;
+    function std1(e){
+      var c=e.p==="c"||e.p==="a",big=n<2&&!c,S,R,P;
+      if(rnd){S=lv?4:3;return {fm:"Runden",rounds:S,rmin:1,rest:lv?20:30,reps:cap(e,e.p==="x"||e.p==="c"?15:lv?12:10)}}
+      if(g==="kraft"){S=big?(lv?4:3):3;R=big?(lv?5:8):c?12:8;P=big?(lv?150:120):75}
+      else if(g==="muskel"){S=big&&lv?4:3;R=c?12:10;P=c?60:90}
+      else if(g==="fett"||g==="ausd"){S=3;R=lv?15:12;P=45}
+      else{S=3;R=c?12:10;P=60}
+      var k=e.k[lv];if(R>=12&&!c)k=e.k[Math.max(0,lv-1)];
+      if(e.q==="Körpergewicht"){k=0;if(e.p==="r"||/Dips|Handstand|Pike/.test(e.n))R=Math.min(R,lv?8:6);else if(!c&&e.p!=="p")R=Math.max(R,12)}
+      return {fm:"Standard",sets:S,reps:cap(e,R),kg:k,rest:P};
+    }
+    function put(e){var b=std1(e),z=calc(b).t;while(b.fm==="Standard"&&t+z>room&&b.sets>2&&!n){b.sets--;delete b.sl;z=calc(b).t}delete b.sl;if(t+z>room+.01)return false;add(e,b);t+=z;n++;return true}
+    ws.forEach(function(e){if(e.p!=="x"||!ft)put(e)});
+    for(var j=0;j<tp.length*2&&n<8;j++){var e=pick(tp[j%tp.length],day,false);if(e)put(e)}
+    /* uebrige Zeit: erst einen, dann (ab Mittelstufe) zwei Saetze mehr je Uebung */
+    var mine=out.filter(function(b){return b.d===d});
+    for(var up=0;up<(lv?2:1);up++)mine.forEach(function(b){
+      var f=b.fm==="Standard"?"sets":"rounds",z0=calc(b).t;delete b.sl;if(b[f]>=(lv?5:4))return;b[f]++;var z=calc(b).t;delete b.sl;if(t+z-z0>room+.01)b[f]--;else t+=z-z0});
+    if(t+ft<tm*.6)thin=1;
+    if(ft){
+      var ps=fin==="EMOM"?(lv?"xc":"x"):n<2?"xkpc":"xhc",cn=0;
+      ws.filter(function(e){return e.p==="x"&&day.indexOf(e.n)<0}).concat(ps.split("")).forEach(function(p){
+        if(cn>=ps.length)return;
+        var e=typeof p==="string"?pick(p,day,true)||(p==="x"?pick("h",day,true)||pick("k",day,true)||pick("c",day,true):null):p;if(!e)return;
+        var R=fin==="EMOM"?(ps.length>1?(e.q==="Körpergewicht"?8:6):8):lv?12:8;
+        add(e,{fm:fin,min:ft,reps:cap(e,R),kg:e.k[Math.max(0,lv-1)]});cn++;
+      });
+    }
+  });
+  if(!pool.some(function(e){return e.p==="r"}))notes.push("Mit diesen Angaben passt keine Zugübung für den Rücken. Ergänze sie bei Bedarf selbst.");
+  if(thin)notes.push("Der Plan füllt die "+tm+" Minuten nicht ganz aus. Ergänze bei Bedarf Übungen oder Sätze.");
+  if(nd.length===7)notes.push("Es ist kein Ruhetag eingeplant.");
+  if(o.min&&o.min!==tm)notes.push("Möglich sind 15 bis 120 Minuten pro Tag, geplant sind "+tm+".");
+  var nm=GZ[g]+" "+(foc.length?foc.map(function(f){return f[0]}).join("/")+" ":"")+nd.length+(nd.length>1?" Tage":" Tag");
+  return {b:out,tm:tm,free:tm-bud,name:nm,notes:notes,es:es.length?es.concat(out.some(function(b){return es.indexOf(b.eq)<0})?["ergänzt um Körpergewicht"]:[]):["Körpergewicht"],lv:lv,g:g,n:nd};
+}
+function genOff(){GB=null;$("pgrx").classList.add("hide");$("pgtx").value="";$("pgix").textContent=""}
+function genRun(){
+  var txt=$("pgtx").value.trim();if(!txt){$("pgix").textContent="Gib zuerst ein paar Schlagwörter ein.";$("pgtx").focus();return}
+  var o=genRead(txt),x=genMake(o);
+  if(!x||!x.b.length){$("pgix").textContent="Zu diesen Angaben passt keine Übung. Nimm einen Ausschluss heraus oder ergänze Equipment.";return}
+  $("pgix").textContent="";
+  if(!GB)GB={b:blocks,n:$("pname").value,t:$("target").value,w:wkWho,l:ldW,m:ldMix,e:ldEx};
+  /* freier Name, damit beim Speichern kein vorhandener Plan ersetzt wird */
+  var has=load().concat(cPlans||[]).map(function(p){return p.name}),nm=x.name,i=2;while(has.indexOf(nm)>-1)nm=x.name+" ("+i+++")";
+  wkWho="";ldW=null;ldMix=true;ldEx=false;edB=null;$("edn").classList.add("hide");
+  x.n.forEach(function(d){fd[DAYS[d]]=false});blocks=x.b;$("pname").value=nm;$("target").value=x.tm;render();
+  var df=[];if(!o.g)df.push("Ziel");if(!o.n&&!o.days.length)df.push("Tage");if(!o.min)df.push("Minuten");if(o.lv==null)df.push("Niveau");if(!o.eq.length)df.push("Equipment");
+  $("pgrx").innerHTML="<b>Vorschlag erstellt</b><div class=\"mut\">"+esc([GZ[x.g],x.n.map(function(d){return DAYS[d].slice(0,2)}).join(", "),x.tm+" Min.",GN[x.lv],x.es.join(", ")].concat(o.fm,o.foc.map(function(f){return "Schwerpunkt "+f[0]}),o.no.concat(o.noEq).map(function(n){return "ohne "+n}),o.av.indexOf("J")>-1?["ohne Sprünge"]:[]).join(" · "))+"</div>"+
+    (df.length?'<div class="mut">Nicht angegeben, daher Standardwert: '+df.join(", ")+".</div>":"")+
+    (o.un.length?'<div style="margin-top:6px"><b>Nicht verstanden:</b> '+esc(o.un.join(", "))+"</div>":"")+
+    (o.warn.length?'<div style="margin-top:6px"><b>'+o.warn.join(", ")+":</b> Übungen, die dort stark belasten, sind weggelassen. Prüfe trotzdem jede Übung.</div>":"")+
+    (o.ill?'<div style="margin-top:6px"><b>Achtung:</b> Eine genannte Beschwerde oder Erkrankung kann der Generator nicht berücksichtigen. Lass das Training ärztlich abklären.</div>':"")+
+    x.notes.map(function(n){return '<div style="margin-top:6px">'+esc(n)+"</div>"}).join("")+
+    '<div class="mut" style="margin-top:6px">Mindestens '+x.free+' Min. pro Tag bleiben fürs Aufwärmen frei. Die Gewichte sind grobe Startwerte: Prüfe sie, bevor du den Plan speicherst.</div>'+
+    '<div class="acts"><button class="btn sec" id="pgnx">Anderer Vorschlag</button><button class="btn sec" id="pgux">Rückgängig</button><button class="btn sec" id="pgcx">Ausblenden</button></div>';
+  $("pgrx").classList.remove("hide");$("pgrx").parentNode.scrollIntoView();window.scrollBy(0,-90);
+  $("pgnx").onclick=genRun;
+  $("pgcx").onclick=function(){GB=null;$("pgrx").classList.add("hide")};
+  $("pgux").onclick=function(){var u=GB;GB=null;$("pgrx").classList.add("hide");if(!u)return;blocks=u.b;$("pname").value=u.n;$("target").value=u.t;wkWho=u.w;ldW=u.l;ldMix=u.m;ldEx=u.e;edB=null;render()};
+}
+$("pgbx").onclick=genRun;
+/* ===== Plan-Generator: Ende ===== */
 function role(c){
   isCoach=c;
   /* ein Bildfeld fuer beide Ansichten */
   if(c)$("coach").insertBefore($("pbw"),$("coach").firstChild);else $("cust").insertBefore($("pbw"),document.querySelector('label[for="prn"]'));
   $("navk").textContent=c?"Kunden":"Profil";$("ttitle").textContent=c?"Kunden":"Mein Profil";
-  $("cust").classList.toggle("hide",c);$("coach").classList.toggle("hide",!c);$("tforw").classList.toggle("hide",!c);$("tll").classList.toggle("hide",!c);
+  $("cust").classList.toggle("hide",c);$("coach").classList.toggle("hide",!c);$("tforw").classList.toggle("hide",!c);$("gen").classList.toggle("hide",!c);if(!c)genOff();$("tll").classList.toggle("hide",!c);
   $("tsave").textContent=c?"Aktuellen Plan hier speichern":"Aktuellen Plan speichern";
   $("kdel").classList.toggle("hide",c);
   drawCode();drawProf();drawT();drawHist();
